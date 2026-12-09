@@ -20,12 +20,17 @@
 
 ## Roadmap highlights
 
-- **Discover & Define:** Discovery quality depends on who runs the call, and the risks that derail go-lives are the ones clients don't volunteer. The goal: surface them consistently, with evidence.
-- **Decide:** An adaptive interview beat a static questionnaire and a notes summarizer, because risks are missed in the asking, not the summarizing.
-- **Develop:** The copilot asks one question at a time and scores six risk domains through a structured tool call; simulated clients with hidden fact sheets made recall measurable.
-- **Launch:** A one-quarter pilot on two implementation teams with a lead on every call, gated on held-out recall and zero unsupported claims.
-- **Measure:** v3 found 11 of 11 planted risks on the tuning clients and produced every kickoff plan; the judge model gave identical verdicts across 3 runs (evaluation).
-- **Iterate:** Held-out clients exposed the recall gain as tuning to the test (5 of 6 for v1 and v3), so the win I report is reliability: complete interviews and kickoff plans.
+The project began in **Discover & Define**, with the observation that discovery quality depends on who runs the call, and that the risks that derail go-lives are the ones clients don't volunteer. The goal was to surface those risks consistently, with evidence.
+
+In the **Decide** phase, an adaptive interview beat a static questionnaire and a notes summarizer, because risks are missed in the asking, not the summarizing.
+
+During **Develop**, I built a copilot that asks one question at a time and scores six risk domains through a structured tool call, and simulated clients with hidden fact sheets made it possible to measure what it found.
+
+For **Launch**, the plan is a one-quarter pilot on two implementation teams with a lead on every call, gated on held-out recall and zero unsupported claims.
+
+When it came to **Measure**, v3 found 11 of 11 planted risks on the tuning clients and produced every kickoff plan, and the judge model gave identical verdicts across three runs (evaluation).
+
+Finally, in **Iterate**, held-out clients showed that the recall gain came from tuning to the test (5 of 6 for both v1 and v3), so the improvement I report is reliability: complete interviews and kickoff plans.
 
 ## Discover & Define
 
