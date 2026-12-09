@@ -1,0 +1,72 @@
+{
+ "version": "v3",
+ "note": "Evaluation on 3 invented clients with planted risks.",
+ "recall": 0.8333333333333334,
+ "found": 5,
+ "planted": 6,
+ "clients": [
+  {
+   "client": "Harborview Senior Living",
+   "questions": 8,
+   "domains_asked": [
+    "Data & compliance",
+    "Integrations",
+    "Stakeholders & governance",
+    "Timeline & resourcing"
+   ],
+   "found": 3,
+   "planted": 3,
+   "detail": [
+    {
+     "id": "H1",
+     "identified": true,
+     "where": "Rural sites with unreliable internet may fail clock-ins; Three communities have unreliable internet; offline clock-in handling is a stated need."
+    },
+    {
+     "id": "H2",
+     "identified": true,
+     "where": "Pay rules undocumented and held by outside payroll clerk; Differentials, overtime and exceptions live in a spreadsheet maintained by payroll clerk"
+    },
+    {
+     "id": "H3",
+     "identified": true,
+     "where": "Community managers overloaded by concurrent EHR and scheduling rollouts; Both projects run over the same six months on the same managers"
+    }
+   ],
+   "kickoff_plan_items": 6,
+   "final_summary_empty": false
+  },
+  {
+   "client": "Cobalt Credit Union",
+   "questions": 8,
+   "domains_asked": [
+    "Change readiness & training",
+    "Integrations",
+    "Scope & goals",
+    "Stakeholders & governance",
+    "Timeline & resourcing"
+   ],
+   "found": 2,
+   "planted": 3,
+   "detail": [
+    {
+     "id": "C1",
+     "identified": false,
+     "where": "\"compliance must review every screen\" is mentioned as evidence, but the 6-week review backlog is never named. The mitigation of sending designs early does not address the backlog as a schedule risk."
+    },
+    {
+     "id": "C2",
+     "identified": true,
+     "where": "Core banking upgrade next spring may change interfaces or land near go-live; upgrade date not final; go/no-go gate tied to upgrade date"
+    },
+    {
+     "id": "C3",
+     "identified": true,
+     "where": "Fixed, publicly announced March go-live with unconfirmed schedule conflicts; Marketing has announced the March date"
+    }
+   ],
+   "kickoff_plan_items": 6,
+   "final_summary_empty": false
+  }
+ ]
+}

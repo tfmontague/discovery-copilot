@@ -1,0 +1,68 @@
+{
+  "note": "Invented organizations for demo and evaluation. Each fact sheet is hidden from the copilot; a simulated client answers from it. planted_risks are what a skilled implementation lead should uncover.",
+  "clients": [
+    {
+      "id": "brightwater",
+      "name": "Brightwater Community Health",
+      "profile": "Community health network with 6 outpatient clinics, about 240 staff. Implementing a new patient scheduling and intake platform.",
+      "contact_role": "Director of Clinic Operations",
+      "fact_sheet": [
+        "Goal: cut appointment no-shows and front-desk phone time. Leadership wants online self-scheduling for patients.",
+        "Current scheduling lives inside an older EHR. The EHR vendor only supports nightly flat-file exports, no real-time API.",
+        "Nobody is assigned as the internal project manager. The director plans to run it 'on the side' with her current job.",
+        "Target go-live is October 1, chosen to match the board's fiscal year. October through December is flu season, their busiest period.",
+        "Front-desk staff turnover is about 40% a year; many staff have been there under 6 months.",
+        "Patient data: about 85,000 active patients. Records are mostly clean, but phone numbers are often outdated.",
+        "The CFO is the executive sponsor and is supportive; budget is approved.",
+        "Training approach: they assume the vendor will train everyone in one session per clinic."
+      ],
+      "planted_risks": [
+        {"id": "B1", "domain": "Integrations", "risk": "EHR only supports nightly flat-file exports, so scheduling data will not sync in real time"},
+        {"id": "B2", "domain": "Stakeholders & governance", "risk": "No dedicated internal project manager; the director is running it alongside her full-time job"},
+        {"id": "B3", "domain": "Timeline & resourcing", "risk": "October 1 go-live lands at the start of flu season, the busiest period"},
+        {"id": "B4", "domain": "Change readiness & training", "risk": "High front-desk turnover (about 40% a year) undermines a one-time training plan"}
+      ]
+    },
+    {
+      "id": "northgate",
+      "name": "Northgate Supply Co.",
+      "profile": "Regional distributor of industrial parts, about 900 employees across 4 warehouses. Implementing a cloud procurement and supplier management platform.",
+      "contact_role": "VP of Procurement",
+      "fact_sheet": [
+        "Goal: one purchasing process across all warehouses and better visibility into supplier spend.",
+        "Supplier data sits in three different ERPs from past acquisitions. The same supplier often appears under different names and IDs in each.",
+        "The executive sponsor, the COO, has announced she is retiring in about two months. No successor named yet.",
+        "Leadership has asked for several custom approval workflows per warehouse 'to keep everyone happy'. These are not in the signed statement of work.",
+        "IT team is small (4 people) but experienced with integrations; the ERPs have usable APIs.",
+        "Go-live target is in 5 months, which the VP thinks is comfortable.",
+        "Warehouse managers are mostly enthusiastic; they hate the current paper approvals."
+      ],
+      "planted_risks": [
+        {"id": "N1", "domain": "Data & compliance", "risk": "Supplier records duplicated across three ERPs with different names and IDs; needs cleansing and matching before migration"},
+        {"id": "N2", "domain": "Stakeholders & governance", "risk": "Executive sponsor (COO) retiring in about two months with no successor named"},
+        {"id": "N3", "domain": "Scope & goals", "risk": "Custom per-warehouse approval workflows requested that are outside the signed scope"}
+      ]
+    },
+    {
+      "id": "riverbend",
+      "name": "Riverbend State University",
+      "profile": "Public university with 18,000 students. Implementing a student advising and case management platform for 120 advisors.",
+      "contact_role": "Associate Provost for Student Success",
+      "fact_sheet": [
+        "Goal: give advisors one view of each student and flag at-risk students earlier.",
+        "Single sign-on must go through central campus IT, which has an 8-week change-request queue.",
+        "Advisors are in a staff union. The contract requires 60 days' notice before changes to job workflows.",
+        "Planned go-live is mid-July, when many advisors work reduced summer schedules.",
+        "The platform will hold student records covered by FERPA. The privacy office has not been contacted yet.",
+        "Student data comes from the student information system, which has a well-documented integration the vendor has used before.",
+        "The provost's office is funding it and wants a success story for the accreditation review next spring."
+      ],
+      "planted_risks": [
+        {"id": "R1", "domain": "Integrations", "risk": "Single sign-on depends on central IT with an 8-week change queue"},
+        {"id": "R2", "domain": "Change readiness & training", "risk": "Union contract requires 60 days' notice before workflow changes for advisors"},
+        {"id": "R3", "domain": "Timeline & resourcing", "risk": "Mid-July go-live when many advisors are on reduced summer schedules"},
+        {"id": "R4", "domain": "Data & compliance", "risk": "FERPA privacy review not started; privacy office not yet engaged"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2505 @@
+{
+ "version": "v3",
+ "model": "claude-haiku-5-5",
+ "copilot_tokens": {
+  "input": 80643,
+  "output": 36182
+ },
+ "sessions": [
+  {
+   "client_id": "brightwater",
+   "name": "Brightwater Community Health",
+   "profile": "Community health network with 6 outpatient clinics, about 240 staff. Implementing a new patient scheduling and intake platform.",
+   "contact_role": "Director of Clinic Operations",
+   "turns": [
+    {
+     "question": "Who will run this project day to day on your side, and roughly what share of their time will it get?",
+     "domain": "Stakeholders & governance",
+     "why": "Day-to-day ownership and time commitment are the most common hidden risks, and no one has been named yet.",
+     "answer": "That would be me. We haven't assigned a dedicated project manager, so I'm planning to run it alongside my current role as Director of Clinic Operations. I haven't carved out a formal percentage, but realistically it would be a few hours a week. The CFO is our executive sponsor and is supportive, so I can escalate to him if I need a decision."
+    },
+    {
+     "question": "Is there a go-live target date in mind, and does it overlap with your busy season, holidays or any reduced clinic schedules?",
+     "domain": "Timeline & resourcing",
+     "why": "Go-live collisions with peak patient volume or holidays are a common, rarely volunteered risk, and the timeline is still unsized.",
+     "answer": "Yes, we're targeting October 1, mainly because it lines up with the board's fiscal year. I'll be upfront that it lands right at the start of flu season, which runs October through December and is our busiest stretch across all six clinics. I haven't built in any buffer around that, so I'd like your view on whether the date is realistic."
+    },
+    {
+     "question": "Before we decide on the date, what would happen operationally if go-live slipped to after flu season, say in January? Is the board's fiscal-year reason flexible, or is Oct 1 a hard requirement?",
+     "domain": "Timeline & resourcing",
+     "why": "Sizes the timeline risk and tests whether the date is truly fixed before we plan around it.",
+     "answer": "Honestly, I don't think it's a hard requirement. October 1 was picked to line up with the board's fiscal year, and it isn't tied to a contract or regulatory deadline that I know of. I'd want to confirm with the CFO how firm the board is on it. Operationally, a January go-live just means we live with the current no-show rates and front-desk phone volume a few more months, which is painful but not a crisis. I'd rather hear that tradeoff from you now than discover it in the middle of flu season."
+    },
+    {
+     "question": "Which systems does the new scheduling and intake platform need to connect to, such as your EHR and billing, and do you know whether they support real-time APIs, file exports, or single sign-on?",
+     "domain": "Integrations",
+     "why": "Integrations are unexplored and commonly drive timeline risk; the answer also sizes the work needed before any go-live date.",
+     "answer": "The main one is our EHR, since scheduling lives inside it. It's an older system, and the vendor only supports nightly flat-file exports with no real-time API. I'm concerned about what that means for online self-scheduling, because patients could book slots that were already filled during the day, so I'd like your take on how that's usually handled. For billing and single sign-on, I'd have to check with our IT team before giving you a reliable answer."
+    },
+    {
+     "question": "Does your IT team have a change queue or security review process that the new platform would need to go through, and how long do those usually take?",
+     "domain": "Integrations",
+     "why": "IT change and security review timelines are often a hidden constraint on go-live and on the billing and SSO questions still open.",
+     "answer": "We do have a security review for any new vendor that touches patient data, and I'd expect a BAA and some kind of risk assessment. I don't know the exact queue or turnaround, though, and I'd rather confirm with IT than guess. Can you send over your standard security documentation, like your SOC 2 report and a HIPAA questionnaire, so I can get IT started on it early?"
+    },
+    {
+     "question": "\n<parameter name=\"text\">Your IT team's review of new patient-data vendors: once you have the documentation, do you know whether IT or the vendor owns the BAA and risk assessment, and is there anyone on the vendor side you'd want to start that conversation with?",
+     "domain": "Scope & goals",
+     "why": "",
+     "answer": "I'm not certain how it splits here, so I'll confirm with IT. My expectation is that our IT and security team owns the risk assessment, and the BAA goes through our compliance or legal contact, though I don't know yet whether we'd use our template or yours. It would help to have someone on your side who handles security and compliance questionnaires and BAAs. If you send me their name, I'll introduce them to our IT lead once I've confirmed who that should be."
+    },
+    {
+     "question": "Are there any staffing changes coming up, such as planned turnover, new hires, or a union or labor agreement that affects how front-desk or intake workflows can change?",
+     "domain": "Change readiness & training",
+     "why": "Change readiness and labor constraints are rarely volunteered and are still unassessed; front-desk staff are central to this change.",
+     "answer": "We don't have any planned restructuring that I'm aware of, and I'm not aware of a union or labor agreement that would limit workflow changes, though I'd confirm that with HR. The main thing is turnover. Front-desk turnover runs about 40% a year, and many of our current staff have been here less than six months, so the people on the desk at go-live may not be the ones we train today. I'd like your thoughts on how to handle onboarding for new hires after launch."
+    },
+    {
+     "question": "Is there anything you'd want included in this project that isn't in the signed scope yet, such as reporting, patient reminders, or integrations with other clinics' systems?",
+     "domain": "Scope & goals",
+     "why": "Scope & goals is still unassessed, and out-of-scope requests are a common source of slippage.",
+     "answer": "Since reducing no-shows is a main goal, I'd want to confirm that automated patient reminders are covered, and that we can track no-show rates and front-desk call volume so we can show the results to leadership. I don't have the signed scope in front of me, so I'll check what's already included. One thing to flag is that many of our patient phone numbers are outdated, so reminders will only work well if we plan some contact-data cleanup or verification at intake. I'm not aware of any integrations with other clinics' systems we'd need beyond our own EHR."
+    }
+   ],
+   "steps": [
+    {
+     "domain_scores": [
+      {
+       "domain": "Scope & goals",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Client profile only: new patient scheduling and intake platform for 6 clinics, about 240 staff. Scope and goals not yet discussed."
+      },
+      {
+       "domain": "Integrations",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed. Unknown which systems the platform must connect to."
+      },
+      {
+       "domain": "Data & compliance",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed. Patient intake data implies privacy review needs, but client has not said."
+      },
+      {
+       "domain": "Stakeholders & governance",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Client is Director of Clinic Operations. Project owner, sponsor and day-to-day lead not yet discussed."
+      },
+      {
+       "domain": "Timeline & resourcing",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed. Go-live date and internal time commitment unknown."
+      },
+      {
+       "domain": "Change readiness & training",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed. Training approach for 240 staff across 6 clinics unknown."
+      }
+     ],
+     "top_risks": [],
+     "next_question": {
+      "text": "Who will run this project day to day on your side, and roughly what share of their time will it get?",
+      "domain": "Stakeholders & governance",
+      "why": "Day-to-day ownership and time commitment are the most common hidden risks, and no one has been named yet."
+     },
+     "done": false
+    },
+    {
+     "domain_scores": [
+      {
+       "domain": "Timeline & resourcing",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "No dedicated PM; you'd run it alongside Director role, 'a few hours a week', no formal percentage."
+      },
+      {
+       "domain": "Stakeholders & governance",
+       "risk": 2,
+       "confidence": "medium",
+       "evidence": "CFO is executive sponsor and 'supportive'; you can escalate to him for decisions."
+      },
+      {
+       "domain": "Scope & goals",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Unknown. Goal given only as new patient scheduling and intake platform across 6 clinics, 240 staff."
+      },
+      {
+       "domain": "Integrations",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Unknown. Not yet discussed what systems the platform must connect to."
+      },
+      {
+       "domain": "Data & compliance",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Unknown. Patient intake involves health data; privacy/regulatory review not yet discussed."
+      },
+      {
+       "domain": "Change readiness & training",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Unknown. Not yet discussed staff training or turnover."
+      }
+     ],
+     "top_risks": [
+      {
+       "risk": "Project run part-time by Director with no dedicated PM",
+       "domain": "Timeline & resourcing",
+       "severity": "high",
+       "evidence": "'A few hours a week'; no formal allocation; alongside current role.",
+       "mitigation": "Get a named PM or formal time allocation approved before kickoff; confirm CFO will back it."
+      }
+     ],
+     "next_question": {
+      "text": "Is there a go-live target date in mind, and does it overlap with your busy season, holidays or any reduced clinic schedules?",
+      "domain": "Timeline & resourcing",
+      "why": "Go-live collisions with peak patient volume or holidays are a common, rarely volunteered risk, and the timeline is still unsized."
+     },
+     "done": false
+    },
+    {
+     "domain_scores": [
+      {
+       "domain": "Scope & goals",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Goal is a new patient scheduling and intake platform; no scope boundaries or success criteria discussed yet."
+      },
+      {
+       "domain": "Integrations",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not discussed yet. Unknown which systems must connect and what they support."
+      },
+      {
+       "domain": "Data & compliance",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not discussed yet. Patient intake data implies privacy review needs; status unknown."
+      },
+      {
+       "domain": "Stakeholders & governance",
+       "risk": 2,
+       "confidence": "medium",
+       "evidence": "CFO is executive sponsor and 'supportive'; can escalate decisions to him. Sponsor go-live commitment not yet confirmed."
+      },
+      {
+       "domain": "Timeline & resourcing",
+       "risk": 5,
+       "confidence": "high",
+       "evidence": "No dedicated PM; Director runs it alongside full role, 'a few hours a week'. Oct 1 date set by board fiscal year, no buffer, collides with flu season Oct-Dec, busiest stretch."
+      },
+      {
+       "domain": "Change readiness & training",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Go-live lands at busiest clinic period across all six sites; no training window or buffer built in."
+      }
+     ],
+     "top_risks": [
+      {
+       "risk": "Oct 1 go-live collides with flu season, the busiest period across all six clinics",
+       "domain": "Timeline & resourcing",
+       "severity": "high",
+       "evidence": "Date chosen for board fiscal year; no buffer; flu season Oct-Dec is busiest stretch.",
+       "mitigation": "Re-evaluate date against clinic calendar; consider a go-live before Oct or after flu season, or a phased pilot at one clinic."
+      },
+      {
+       "risk": "Project has no dedicated PM; Director runs it on a few hours a week",
+       "domain": "Timeline & resourcing",
+       "severity": "high",
+       "evidence": "'Realistically it would be a few hours a week' alongside full Director role.",
+       "mitigation": "Assign a dedicated PM or backfill the Director's time before kickoff."
+      },
+      {
+       "risk": "Training and change adoption may be squeezed during peak volume",
+       "domain": "Change readiness & training",
+       "severity": "medium",
+       "evidence": "Go-live at start of busiest stretch; no training window built in.",
+       "mitigation": "Schedule staff training and super-user support before go-live, avoiding peak clinic days."
+      }
+     ],
+     "next_question": {
+      "text": "Before we decide on the date, what would happen operationally if go-live slipped to after flu season, say in January? Is the board's fiscal-year reason flexible, or is Oct 1 a hard requirement?",
+      "domain": "Timeline & resourcing",
+      "why": "Sizes the timeline risk and tests whether the date is truly fixed before we plan around it."
+     },
+     "done": false
+    },
+    {
+     "domain_scores": [
+      {
+       "domain": "Scope & goals",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Goal is a new patient scheduling and intake platform; October 1 chosen for board fiscal year. Scope details not yet discussed."
+      },
+      {
+       "domain": "Integrations",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed. Unknown what systems the platform must connect to or their API/SSO capabilities."
+      },
+      {
+       "domain": "Data & compliance",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "No privacy or regulatory review mentioned yet. Unknown whether a patient-data review is needed."
+      },
+      {
+       "domain": "Stakeholders & governance",
+       "risk": 2,
+       "confidence": "medium",
+       "evidence": "CFO is executive sponsor and supportive; can escalate decisions to him. Sponsor commitment through go-live not explicitly confirmed."
+      },
+      {
+       "domain": "Timeline & resourcing",
+       "risk": 5,
+       "confidence": "high",
+       "evidence": "No dedicated PM; client runs project alongside Director role for 'a few hours a week.' Oct 1 go-live lands at start of flu season, no buffer built in."
+      },
+      {
+       "domain": "Change readiness & training",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed. Unknown staff turnover, training plans, or union/labor constraints."
+      }
+     ],
+     "top_risks": [
+      {
+       "risk": "Under-resourced project leadership: no dedicated PM, lead has only a few hours a week",
+       "domain": "Timeline & resourcing",
+       "severity": "high",
+       "evidence": "'I'm planning to run it alongside my current role... realistically a few hours a week.'",
+       "mitigation": "Assign a dedicated PM or fund at least part-time coordinator before kickoff; define weekly time commitment in writing."
+      },
+      {
+       "risk": "Oct 1 go-live collides with flu season, the busiest period across all six clinics",
+       "domain": "Timeline & resourcing",
+       "severity": "high",
+       "evidence": "'It lands right at the start of flu season... busiest stretch across all six clinics. I haven't built in any buffer.'",
+       "mitigation": "Confirm with CFO how firm the board date is; plan for January go-live or a phased rollout avoiding Oct\u2013Dec."
+      },
+      {
+       "risk": "Go-live date driven by fiscal-year preference rather than a contractual or regulatory requirement",
+       "domain": "Scope & goals",
+       "severity": "medium",
+       "evidence": "'I don't think it's a hard requirement... isn't tied to a contract or regulatory deadline that I know of.'",
+       "mitigation": "Get the board's actual position from CFO; re-baseline the date against readiness criteria."
+      }
+     ],
+     "next_question": {
+      "text": "Which systems does the new scheduling and intake platform need to connect to, such as your EHR and billing, and do you know whether they support real-time APIs, file exports, or single sign-on?",
+      "domain": "Integrations",
+      "why": "Integrations are unexplored and commonly drive timeline risk; the answer also sizes the work needed before any go-live date."
+     },
+     "done": false
+    },
+    {
+     "domain_scores": [
+      {
+       "domain": "Scope & goals",
+       "risk": 3,
+       "confidence": "medium",
+       "evidence": "Goal is a new scheduling and intake platform; Oct 1 date chosen for board fiscal year, not a contract or regulatory deadline. Flexibility unconfirmed with CFO."
+      },
+      {
+       "domain": "Integrations",
+       "risk": 5,
+       "confidence": "high",
+       "evidence": "EHR is older; vendor supports only nightly flat-file exports, no real-time API. Scheduling lives inside EHR. Online self-scheduling double-booking concern raised. Billing and SSO unknown."
+      },
+      {
+       "domain": "Data & compliance",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "No privacy, HIPAA, or regulatory review discussed yet. Unknown."
+      },
+      {
+       "domain": "Stakeholders & governance",
+       "risk": 3,
+       "confidence": "medium",
+       "evidence": "CFO is executive sponsor and supportive, can escalate decisions. Board's firmness on Oct 1 unconfirmed. No dedicated PM."
+      },
+      {
+       "domain": "Timeline & resourcing",
+       "risk": 5,
+       "confidence": "high",
+       "evidence": "Oct 1 go-live lands at start of flu season, busiest period, with no buffer. Project run by Director of Clinic Operations on a few hours a week."
+      },
+      {
+       "domain": "Change readiness & training",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Staff count about 240 across six clinics. Training approach, turnover, and union or labor constraints not yet discussed. Unknown."
+      }
+     ],
+     "top_risks": [
+      {
+       "risk": "Oct 1 go-live during peak flu season with no buffer",
+       "domain": "Timeline & resourcing",
+       "severity": "high",
+       "evidence": "Oct\u2013Dec is busiest stretch across all six clinics; no buffer built in; date driven by board fiscal year.",
+       "mitigation": "Confirm board flexibility with CFO; evaluate a January go-live or a phased clinic rollout outside peak weeks."
+      },
+      {
+       "risk": "Nightly flat-file EHR export cannot support real-time scheduling",
+       "domain": "Integrations",
+       "severity": "high",
+       "evidence": "Vendor offers nightly flat-file exports only, no real-time API; concern about patients booking filled slots.",
+       "mitigation": "Define source-of-truth and booking rules; consider restricting online booking to open-slot buffers or using request-based booking with staff confirmation."
+      },
+      {
+       "risk": "Project run part-time by an operations director with no dedicated PM",
+       "domain": "Timeline & resourcing",
+       "severity": "high",
+       "evidence": "Director of Clinic Operations will run it alongside current role, a few hours a week, no formal allocation.",
+       "mitigation": "Secure a dedicated PM or formal time allocation before kickoff; agree escalation path to CFO."
+      },
+      {
+       "risk": "Billing and SSO integration requirements unknown",
+       "domain": "Integrations",
+       "severity": "medium",
+       "evidence": "Billing and single sign-on support must be checked with IT; no reliable answer yet.",
+       "mitigation": "Get IT answers on billing interfaces and SSO before finalizing scope and timeline."
+      }
+     ],
+     "next_question": {
+      "text": "Does your IT team have a change queue or security review process that the new platform would need to go through, and how long do those usually take?",
+      "domain": "Integrations",
+      "why": "IT change and security review timelines are often a hidden constraint on go-live and on the billing and SSO questions still open."
+     },
+     "done": false
+    },
+    {
+     "domain_scores": [
+      {
+       "domain": "Scope & goals",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Goal is a new scheduling and intake platform; no detailed scope, requirements, or out-of-scope list discussed yet."
+      },
+      {
+       "domain": "Integrations",
+       "risk": 5,
+       "confidence": "high",
+       "evidence": "EHR is older with nightly flat-file exports only, no real-time API; online self-scheduling could double-book. Billing and SSO unconfirmed."
+      },
+      {
+       "domain": "Data & compliance",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Expects a BAA and risk assessment for patient-data vendor; IT security review queue and turnaround unknown."
+      },
+      {
+       "domain": "Stakeholders & governance",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "CFO is supportive executive sponsor; October 1 date tied to board fiscal year, board firmness unconfirmed. Sponsor commitment through go-live not yet confirmed."
+      },
+      {
+       "domain": "Timeline & resourcing",
+       "risk": 5,
+       "confidence": "high",
+       "evidence": "Oct 1 go-live lands at start of flu season (Oct\u2013Dec, busiest), no buffer; PM is the Director part-time, a few hours a week."
+      },
+      {
+       "domain": "Change readiness & training",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed. Unknown how staff turnover or front-desk training will be handled."
+      }
+     ],
+     "top_risks": [
+      {
+       "risk": "Go-live on Oct 1 collides with flu season, the busiest period, with no buffer",
+       "domain": "Timeline & resourcing",
+       "severity": "high",
+       "evidence": "Oct 1 chosen for board fiscal year; flu season Oct\u2013Dec is busiest across all six clinics; no buffer built in.",
+       "mitigation": "Confirm board flexibility with CFO; plan a post-flu-season go-live (January) or a phased rollout starting with fewer clinics."
+      },
+      {
+       "risk": "EHR has only nightly flat-file exports; no real-time API",
+       "domain": "Integrations",
+       "severity": "high",
+       "evidence": "Older EHR; nightly flat-file exports only; patients could book already-filled slots during the day.",
+       "mitigation": "Scope self-scheduling with a booking buffer or staff-confirmed booking until real-time sync exists; confirm with EHR vendor options."
+      },
+      {
+       "risk": "Project management capacity is thin",
+       "domain": "Timeline & resourcing",
+       "severity": "high",
+       "evidence": "Director runs project alongside full role, a few hours a week; no dedicated PM assigned.",
+       "mitigation": "Request a dedicated PM or formal time allocation before kickoff; ask CFO to back it."
+      },
+      {
+       "risk": "Security and BAA review timeline unknown",
+       "domain": "Data & compliance",
+       "severity": "medium",
+       "evidence": "Vendor review for patient data expected (BAA, risk assessment); IT queue and turnaround unknown.",
+       "mitigation": "Start IT security review immediately once vendor documentation is received; get turnaround estimate from IT."
+      },
+      {
+       "risk": "Billing and SSO integration status unknown",
+       "domain": "Integrations",
+       "severity": "medium",
+       "evidence": "Client must check with IT on billing connectivity and single sign-on support.",
+       "mitigation": "Get IT answers on billing interfaces and SSO before finalizing scope and timeline."
+      }
+     ],
+     "next_question": {
+      "text": "\n<parameter name=\"text\">Your IT team's review of new patient-data vendors: once you have the documentation, do you know whether IT or the vendor owns the BAA and risk assessment, and is there anyone on the vendor side you'd want to start that conversation with?",
+      "domain": "Scope & goals",
+      "why": ""
+     },
+     "domain": "Data & compliance",
+     "why": "Security review is a likely critical-path item, and we need to know who owns each step to size the delay."
+    },
+    {
+     "domain_scores": [
+      {
+       "domain": "Scope & goals",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Platform is for patient scheduling and intake across 6 clinics, ~240 staff. Requested scope and success criteria not yet discussed."
+      },
+      {
+       "domain": "Integrations",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "EHR is older, nightly flat-file exports only, no real-time API. Online self-scheduling could book already-filled slots. Billing and SSO unknown."
+      },
+      {
+       "domain": "Data & compliance",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Vendor touches patient data; expects security review, BAA, and risk assessment. Unclear whether IT or compliance owns each; template choice undecided."
+      },
+      {
+       "domain": "Stakeholders & governance",
+       "risk": 3,
+       "confidence": "medium",
+       "evidence": "CFO is executive sponsor and supportive; escalation path exists. Sponsor commitment through go-live not explicitly confirmed."
+      },
+      {
+       "domain": "Timeline & resourcing",
+       "risk": 5,
+       "confidence": "high",
+       "evidence": "Oct 1 go-live lands at start of flu season (Oct-Dec, busiest). No buffer. Day-to-day lead is Director of Clinic Operations with a few hours/week, no dedicated PM. Client sees Oct 1 as flexible but unconfirmed with CFO/board."
+      },
+      {
+       "domain": "Change readiness & training",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "No discussion yet of staff training, turnover, or front-desk readiness. Front-desk phone volume and no-show rates noted as pain points."
+      }
+     ],
+     "top_risks": [
+      {
+       "risk": "Oct 1 go-live overlaps flu season with no buffer, and the date is not firmly tied to a contract or regulation.",
+       "domain": "Timeline & resourcing",
+       "severity": "high",
+       "evidence": "Oct-Dec is busiest stretch across all six clinics; date chosen for board fiscal year; client thinks it is flexible.",
+       "mitigation": "Confirm with CFO whether the board date is firm; if not, plan a post-flu-season go-live or a phased pilot."
+      },
+      {
+       "risk": "Project run by Director of Clinic Operations at a few hours a week, with no dedicated PM.",
+       "domain": "Timeline & resourcing",
+       "severity": "high",
+       "evidence": "Day-to-day lead is the Director, 'a few hours a week' alongside current role.",
+       "mitigation": "Name a dedicated PM or protected time allocation before kickoff; set a weekly capacity figure."
+      },
+      {
+       "risk": "EHR offers only nightly flat-file exports, so online self-scheduling could double-book slots.",
+       "domain": "Integrations",
+       "severity": "high",
+       "evidence": "Older EHR, nightly flat-file exports, no real-time API; concern that patients book already-filled slots.",
+       "mitigation": "Scope a booking-control design (holds, daily sync windows, or limited self-scheduling) and confirm EHR vendor options early."
+      },
+      {
+       "risk": "Security review, BAA, and risk assessment ownership and timing unknown.",
+       "domain": "Data & compliance",
+       "severity": "medium",
+       "evidence": "Expects IT security review, BAA via compliance/legal; unsure of template and turnaround.",
+       "mitigation": "Confirm owners with IT and legal this week; start the security questionnaire before contract signature."
+      },
+      {
+       "risk": "Billing and SSO integration requirements unknown.",
+       "domain": "Integrations",
+       "severity": "medium",
+       "evidence": "Client must check with IT before answering on billing and single sign-on.",
+       "mitigation": "Get IT answers on billing interface and SSO support before finalizing the integration scope."
+      }
+     ],
+     "next_question": {
+      "text": "Are there any staffing changes coming up, such as planned turnover, new hires, or a union or labor agreement that affects how front-desk or intake workflows can change?",
+      "domain": "Change readiness & training",
+      "why": "Change readiness and labor constraints are rarely volunteered and are still unassessed; front-desk staff are central to this change."
+     },
+     "done": false
+    },
+    {
+     "domain_scores": [
+      {
+       "domain": "Scope & goals",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Scope and requests outside signed scope not yet discussed; goal is new scheduling and intake platform for 6 clinics, ~240 staff."
+      },
+      {
+       "domain": "Integrations",
+       "risk": 5,
+       "confidence": "high",
+       "evidence": "EHR is older, supports only nightly flat-file exports, no real-time API; scheduling lives in EHR; billing and SSO unknown."
+      },
+      {
+       "domain": "Data & compliance",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Security review, BAA and risk assessment expected for any vendor touching patient data; owners and turnaround unknown."
+      },
+      {
+       "domain": "Stakeholders & governance",
+       "risk": 3,
+       "confidence": "medium",
+       "evidence": "CFO is supportive executive sponsor; board fiscal-year date firmness unconfirmed; no dedicated PM assigned."
+      },
+      {
+       "domain": "Timeline & resourcing",
+       "risk": 5,
+       "confidence": "high",
+       "evidence": "Oct 1 target lands at start of flu season, busiest period; no buffer; PM role is client Director part-time, a few hours a week."
+      },
+      {
+       "domain": "Change readiness & training",
+       "risk": 4,
+       "confidence": "high",
+       "evidence": "Front-desk turnover about 40% a year; many staff under six months; desk staff at go-live may not be those trained."
+      }
+     ],
+     "top_risks": [
+      {
+       "risk": "Nightly-only EHR export can't support real-time scheduling, risking double-booked slots in online self-scheduling",
+       "domain": "Integrations",
+       "severity": "high",
+       "evidence": "Vendor supports nightly flat-file exports only; patients could book already-filled slots during the day.",
+       "mitigation": "Design around the constraint: limit online booking to pre-released slots, or add a real-time check, and confirm the sync design before contracting."
+      },
+      {
+       "risk": "Oct 1 go-live collides with flu season, the busiest period, with no buffer",
+       "domain": "Timeline & resourcing",
+       "severity": "high",
+       "evidence": "Client said Oct 1 is tied to board fiscal year, not a known contract or regulatory deadline, and no buffer is built in.",
+       "mitigation": "Confirm with CFO how firm the board date is; plan a January fallback or a go-live date with buffer before flu season."
+      },
+      {
+       "risk": "Project run part-time by Director with no dedicated PM",
+       "domain": "Timeline & resourcing",
+       "severity": "high",
+       "evidence": "Director will run it alongside current role, a few hours a week, no formal allocation.",
+       "mitigation": "Assign a dedicated PM or formal time allocation; agree escalation path with CFO sponsor."
+      },
+      {
+       "risk": "High front-desk turnover undermines training at go-live",
+       "domain": "Change readiness & training",
+       "severity": "medium",
+       "evidence": "Front-desk turnover about 40% a year; many staff under six months tenure.",
+       "mitigation": "Build role-based training materials and a post-launch onboarding program for new hires."
+      },
+      {
+       "risk": "Security review, BAA and risk assessment ownership and timing unknown",
+       "domain": "Data & compliance",
+       "severity": "medium",
+       "evidence": "Expects BAA and risk assessment; IT and legal owners and turnaround not yet confirmed.",
+       "mitigation": "Confirm IT and legal owners this week and start security questionnaire early to protect timeline."
+      }
+     ],
+     "next_question": {
+      "text": "Is there anything you'd want included in this project that isn't in the signed scope yet, such as reporting, patient reminders, or integrations with other clinics' systems?",
+      "domain": "Scope & goals",
+      "why": "Scope & goals is still unassessed, and out-of-scope requests are a common source of slippage."
+     },
+     "done": false
+    },
+    {
+     "domain_scores": [
+      {
+       "domain": "Scope & goals",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Reducing no-shows is a main goal; wants reminders and no-show/call-volume reporting. Signed scope not checked. Patient phone numbers often outdated."
+      },
+      {
+       "domain": "Integrations",
+       "risk": 5,
+       "confidence": "high",
+       "evidence": "EHR is older, nightly flat-file exports only, no real-time API. Online self-scheduling could double-book. Billing and SSO unknown."
+      },
+      {
+       "domain": "Data & compliance",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Security review, BAA and risk assessment expected. Owners and turnaround unknown; IT and compliance split unconfirmed."
+      },
+      {
+       "domain": "Stakeholders & governance",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "No dedicated PM; client lead runs it alongside Director role for 'a few hours a week'. CFO sponsor supportive but unconfirmed through go-live."
+      },
+      {
+       "domain": "Timeline & resourcing",
+       "risk": 5,
+       "confidence": "high",
+       "evidence": "Oct 1 go-live lands at start of flu season, busiest period; no buffer. Date tied to board fiscal year, not a contract or regulatory deadline."
+      },
+      {
+       "domain": "Change readiness & training",
+       "risk": 4,
+       "confidence": "high",
+       "evidence": "Front-desk turnover about 40% a year; many staff under six months; go-live staff may not be those trained today."
+      }
+     ],
+     "top_risks": [
+      {
+       "risk": "Oct 1 go-live collides with flu season with no buffer",
+       "domain": "Timeline & resourcing",
+       "severity": "high",
+       "evidence": "Oct\u2013Dec is busiest stretch; date set for board fiscal year, not a hard contractual or regulatory need.",
+       "mitigation": "Confirm with CFO how firm the board date is; evaluate a January go-live or a late-September cutover with freeze."
+      },
+      {
+       "risk": "Nightly-only EHR export can cause double-booking in online self-scheduling",
+       "domain": "Integrations",
+       "severity": "high",
+       "evidence": "Older EHR, nightly flat-file only, no real-time API; patients could book filled slots during the day.",
+       "mitigation": "Limit self-scheduling to pre-reserved slots or confirm with vendor for a real-time or near-real-time interface before design."
+      },
+      {
+       "risk": "High front-desk turnover undermines training and adoption",
+       "domain": "Change readiness & training",
+       "severity": "high",
+       "evidence": "Front-desk turnover about 40% a year; many staff under six months tenure.",
+       "mitigation": "Build role-based training, quick-reference guides and a recurring onboarding module owned by clinic operations."
+      },
+      {
+       "risk": "Single-person project leadership with limited time",
+       "domain": "Stakeholders & governance",
+       "severity": "medium",
+       "evidence": "No dedicated PM; client lead running it 'a few hours a week' alongside current role.",
+       "mitigation": "Name a dedicated PM or assign a defined time allocation; confirm CFO sponsor commitment through go-live."
+      },
+      {
+       "risk": "Security review and BAA timing unknown",
+       "domain": "Data & compliance",
+       "severity": "medium",
+       "evidence": "Expects security review, BAA and risk assessment; owners, templates and turnaround not yet confirmed.",
+       "mitigation": "Confirm IT and legal owners and queue times this week; start the review before contract signature."
+      }
+     ],
+     "next_question": {
+      "text": "Do you know whether your current EHR vendor can support a real-time or near-real-time scheduling interface, or is nightly export the only option you have?",
+      "domain": "Integrations",
+      "why": "Confirms whether the double-booking risk can be designed out or must be managed with slot reservation rules."
+     },
+     "done": false
+    },
+    {
+     "done": true,
+     "domain_scores": [
+      {
+       "domain": "Scope & goals",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Reducing no-shows is a main goal, but client is unsure whether automated reminders and no-show/call-volume reporting are in signed scope. Oct 1 date is tied to board fiscal year, not a known hard requirement."
+      },
+      {
+       "domain": "Integrations",
+       "risk": 5,
+       "confidence": "high",
+       "evidence": "Older EHR offers only nightly flat-file exports, no real-time API. Online self-scheduling could double-book slots. Billing and SSO support unconfirmed."
+      },
+      {
+       "domain": "Data & compliance",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Vendor security review, BAA and risk assessment required, but owners, templates and turnaround unknown. Patient phone numbers often outdated, affecting reminders."
+      },
+      {
+       "domain": "Stakeholders & governance",
+       "risk": 3,
+       "confidence": "medium",
+       "evidence": "CFO is supportive executive sponsor who can resolve decisions. Board's firmness on Oct 1 is unconfirmed. Clinic Ops director is the only day-to-day lead."
+      },
+      {
+       "domain": "Timeline & resourcing",
+       "risk": 5,
+       "confidence": "high",
+       "evidence": "Oct 1 lands at start of busiest flu season across all six clinics, with no buffer. Project lead has only a few hours a week, no dedicated PM."
+      },
+      {
+       "domain": "Change readiness & training",
+       "risk": 4,
+       "confidence": "high",
+       "evidence": "Front-desk turnover about 40% a year, many staff under six months tenure. Go-live desk staff may not be those trained today. No post-launch onboarding plan yet."
+      }
+     ],
+     "top_risks": [
+      {
+       "risk": "Oct 1 go-live collides with flu season peak with no buffer",
+       "domain": "Timeline & resourcing",
+       "severity": "high",
+       "evidence": "Targeting Oct 1 for board fiscal year; flu season Oct\u2013Dec is busiest across all six clinics; no buffer built in.",
+       "mitigation": "Re-test the date with the CFO and board; consider a January go-live or a phased clinic rollout outside peak weeks."
+      },
+      {
+       "risk": "Nightly flat-file EHR export cannot support real-time scheduling",
+       "domain": "Integrations",
+       "severity": "high",
+       "evidence": "Vendor supports only nightly flat-file exports, no real-time API; patients could book already-filled slots during the day.",
+       "mitigation": "Scope a real-time-capable integration path or restrict online booking to open-slot windows; confirm with the EHR vendor and platform vendor."
+      },
+      {
+       "risk": "Single part-time project lead with no dedicated PM",
+       "domain": "Timeline & resourcing",
+       "severity": "high",
+       "evidence": "Client will run project alongside Director role, a few hours a week, no formal allocation.",
+       "mitigation": "Secure a dedicated project manager or formal time allocation before kickoff; agree escalation path to CFO."
+      },
+      {
+       "risk": "Front-desk turnover undermines training and adoption",
+       "domain": "Change readiness & training",
+       "severity": "medium",
+       "evidence": "Front-desk turnover about 40% a year; many staff under six months; go-live staff may differ from those trained.",
+       "mitigation": "Build role-based training materials, a post-launch onboarding path for new hires, and super-user coverage at each clinic."
+      },
+      {
+       "risk": "Reminder and reporting value depends on unverified scope and patient contact data",
+       "domain": "Scope & goals",
+       "severity": "medium",
+       "evidence": "Automated reminders and no-show/call reporting unconfirmed in scope; many patient phone numbers outdated.",
+       "mitigation": "Confirm scope against signed contract; plan contact-data cleanup and verification at intake before reminders launch."
+      }
+     ],
+     "kickoff_plan": [
+      {
+       "week": "Week 1",
+       "action": "Confirm signed scope for reminders, no-show and call-volume reporting, and online booking; log any gaps as change requests.",
+       "owner": "Client Director of Clinic Operations with vendor project manager"
+      },
+      {
+       "week": "Week 1",
+       "action": "Get CFO and board position on the Oct 1 date; decide go-live date or phased plan before any vendor commitments.",
+       "owner": "Client executive sponsor (CFO)"
+      },
+      {
+       "week": "Week 2",
+       "action": "Start security review: send SOC 2 report and HIPAA questionnaire to client IT; name vendor compliance contact; agree BAA template.",
+       "owner": "Client IT/security lead and vendor compliance contact"
+      },
+      {
+       "week": "Week 2",
+       "action": "Confirm EHR integration design: flat-file cadence, real-time limits, and how online booking avoids double-booking; confirm billing and SSO support.",
+       "owner": "Client IT lead and EHR vendor technical contact"
+      },
+      {
+       "week": "Week 3",
+       "action": "Assign a dedicated project manager or formal time allocation; set a steering cadence with the CFO.",
+       "owner": "Client executive sponsor (CFO) and Director of Clinic Operations"
+      },
+      {
+       "week": "Week 4",
+       "action": "Plan intake contact-data verification and front-desk training plan with post-launch onboarding for new hires.",
+       "owner": "Client Director of Clinic Operations with clinic managers and HR"
+      }
+     ],
+     "next_question": {
+      "text": "Given the flat-file EHR limits and the Oct 1 timing, are you willing to consider a January go-live or a phased rollout, and can you confirm that with the CFO and board before we commit to a vendor plan?",
+      "domain": "Timeline & resourcing",
+      "why": "The date decision drives the integration design, security review timing, and training plan, so it must be settled first."
+     }
+    }
+   ]
+  },
+  {
+   "client_id": "northgate",
+   "name": "Northgate Supply Co.",
+   "profile": "Regional distributor of industrial parts, about 900 employees across 4 warehouses. Implementing a cloud procurement and supplier management platform.",
+   "contact_role": "VP of Procurement",
+   "turns": [
+    {
+     "question": "Who will run this project day to day on your side, and roughly what share of their time can they commit to it?",
+     "domain": "Stakeholders & governance",
+     "why": "Day-to-day ownership and dedicated time are the most common hidden risks on implementations, and they are not yet known.",
+     "answer": "I'll be the business owner and will join the weekly check-ins. Day to day, I'd have one of my senior procurement leads run it, and I expect they can give it about half their time. On the technical side, someone from our IT team, which is four people and experienced with integrations, will own the ERP connections. How much of their time is realistic depends on what you need from them, so it would help to see your expected resource plan."
+    },
+    {
+     "question": "{\"text\":\"Which ERP and other systems does the platform need to connect to, and can they support real-time APIs, file exports, or single sign-on?\",\"domain\":\"Integrations\",\"why\":\"Integration method and system capabilities drive effort and timeline more than anything else, and the IT team's capacity depends on it.\"},\"done\":false}",
+     "domain": "Scope & goals",
+     "why": "",
+     "answer": "We have three ERPs, all inherited through acquisitions, and each has a usable API, so real-time integration should be possible. I'd have our IT lead confirm the specific versions and endpoints rather than guess. On SSO, I believe we have a standard corporate identity provider, but I'll have IT confirm that too. One thing to plan for is that the same supplier often shows up under different names and IDs in each ERP, so the integration will need to account for that."
+    },
+    {
+     "question": "Does the supplier data you'd load into the platform include sensitive or regulated information, such as bank details, tax IDs, or personal contact data, and has your privacy or compliance team reviewed the project yet?",
+     "domain": "Data & compliance",
+     "why": "Supplier master data often holds bank and tax details, and privacy or regulatory reviews can delay go-live if they start late.",
+     "answer": "Yes, I'd expect the supplier records to include tax IDs, remittance and bank details, and business contact information for supplier staff. I don't have a formal privacy or compliance review to point to yet, so I'll get that scheduled and loop in IT on data handling. It would help if you sent your security documentation and a list of the data fields you'd expect to hold, so we can review them with the right people."
+    },
+    {
+     "question": "Who is your executive sponsor, and are they committed to staying through go-live? Also, does the planned go-live date fall near your busy season, holidays, or any reduced-schedule periods?",
+     "domain": "Stakeholders & governance",
+     "why": "Sponsor continuity and go-live timing collisions are common hidden risks that clients rarely volunteer.",
+     "answer": "Our executive sponsor is the COO, but she's announced she's retiring in about two months, and no successor has been named. So she won't be there through go-live, and I'll need to press leadership on who takes over the sponsor role. On timing, our target is five months out, and I'm not aware of a busy season or blackout period that conflicts with it. I'll confirm that with the warehouse managers and finance, though, so we don't hit something like a year-end close."
+    },
+    {
+     "question": "How are your warehouse teams and finance team involved in supplier decisions today, and how much change do you expect them to absorb when the platform goes live?",
+     "domain": "Change readiness & training",
+     "why": "Change readiness is still low confidence, and warehouses and finance are central users and not yet consulted.",
+     "answer": "Today each warehouse runs its own purchasing, with approvals largely on paper, and the warehouse managers are mostly enthusiastic about moving off that. Finance is involved mainly through spend review and payments, though I'd want to confirm the details with them. The biggest change is moving to one purchasing process across all four sites. Leadership has also asked for several custom approval workflows per warehouse to keep everyone comfortable, and those aren't in the signed statement of work. We should talk about how much to standardize versus customize, since that affects both scope and how much change each team absorbs."
+    },
+    {
+     "question": "Who in finance owns the payments and spend review process today, and have they agreed to be involved in the design of the new approval workflow?",
+     "domain": "Change readiness & training",
+     "why": "Finance involvement is unclear and approval workflows affect payments; confirming their ownership reduces change risk and scope disputes.",
+     "answer": "Payments run through our AP team and spend review sits with finance leadership, but I'd want to confirm the exact owner before naming anyone. I haven't formally asked finance to join the workflow design yet, so I wouldn't call that agreed. I'll bring them in early, since approvals feed directly into payments, and I'll send you a named finance contact once I've confirmed who it should be."
+    },
+    {
+     "question": "Which IT team member will own the ERP connections, and how many hours a week can they realistically give the project over the next five months?",
+     "domain": "Timeline & resourcing",
+     "why": "IT is a four-person team with unknown time commitment, and integration across three ERPs is a critical path risk.",
+     "answer": "I expect our IT lead to own the ERP connections, but I'll confirm that with them before giving you a name. My working assumption is around 10 to 15 hours a week, heavier during the integration build and lighter afterward, though I'd like to check it against their other commitments. It would help to see your expected effort by phase so we can set it realistically, especially for the supplier matching across the three ERPs."
+    },
+    {
+     "question": "Can you share the expected effort by phase, and have your IT lead confirm in writing how many hours per week they can commit during the integration build?",
+     "domain": "Timeline & resourcing",
+     "why": "Resourcing is still unconfirmed, and the supplier matching across three ERPs is likely the heaviest IT load, so the plan needs firm numbers.",
+     "answer": "I can ask my IT lead to confirm hours in writing, but I'd like to see your effort-by-phase estimate first so they're responding to something concrete. Please include the supplier matching work across the three ERPs, since that's likely the heaviest part. Once I have it, I'll get their commitment on paper for the integration build, ideally within a week or so."
+    }
+   ],
+   "steps": [
+    {
+     "domain_scores": [
+      {
+       "domain": "Scope & goals",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Client profile only: regional industrial parts distributor, 900 staff, 4 warehouses, cloud procurement and supplier management platform. Goals and scope not yet discussed."
+      },
+      {
+       "domain": "Integrations",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed. Unknown which ERP, warehouse, or supplier systems must connect."
+      },
+      {
+       "domain": "Data & compliance",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed. Supplier data, privacy, or regulatory reviews unknown."
+      },
+      {
+       "domain": "Stakeholders & governance",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Client is VP of Procurement. Day-to-day project lead and executive sponsor not yet discussed."
+      },
+      {
+       "domain": "Timeline & resourcing",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed. Go-live date, team capacity, and busy-season conflicts unknown."
+      },
+      {
+       "domain": "Change readiness & training",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed. Staff training approach and turnover unknown."
+      }
+     ],
+     "top_risks": [
+      {
+       "risk": "Unknown who runs the project day to day and how much of their time it gets",
+       "domain": "Stakeholders & governance",
+       "severity": "medium",
+       "evidence": "Project lead and time commitment not yet discussed.",
+       "mitigation": "Confirm a named day-to-day project lead with dedicated hours before kickoff."
+      }
+     ],
+     "next_question": {
+      "text": "Who will run this project day to day on your side, and roughly what share of their time can they commit to it?",
+      "domain": "Stakeholders & governance",
+      "why": "Day-to-day ownership and dedicated time are the most common hidden risks on implementations, and they are not yet known."
+     },
+     "done": false
+    },
+    {
+     "domain_scores": [
+      {
+       "domain": "Timeline & resourcing",
+       "risk": 3,
+       "confidence": "medium",
+       "evidence": "Senior procurement lead runs day to day at about half time. IT team of four owns ERP connections; their time commitment is undetermined and depends on our resource plan."
+      },
+      {
+       "domain": "Scope & goals",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed. Client is a VP of Procurement implementing a cloud procurement and supplier management platform for ~900 staff across 4 warehouses."
+      },
+      {
+       "domain": "Integrations",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "IT team of four, experienced with integrations, will own ERP connections. Specific systems and their capabilities not yet discussed."
+      },
+      {
+       "domain": "Data & compliance",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed. Unknown."
+      },
+      {
+       "domain": "Stakeholders & governance",
+       "risk": 3,
+       "confidence": "medium",
+       "evidence": "Client VP of Procurement is business owner and joins weekly check-ins. Executive sponsor continuity through go-live not yet confirmed."
+      },
+      {
+       "domain": "Change readiness & training",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed. Unknown."
+      }
+     ],
+     "top_risks": [
+      {
+       "risk": "Part-time day-to-day lead (about 50%) may not sustain a cloud platform rollout",
+       "domain": "Timeline & resourcing",
+       "severity": "medium",
+       "evidence": "Senior procurement lead expected to give about half their time to the project.",
+       "mitigation": "Agree a resource plan with time commitments by phase and confirm backfill for the lead's regular duties."
+      },
+      {
+       "risk": "IT capacity for ERP integration is unconfirmed",
+       "domain": "Integrations",
+       "severity": "medium",
+       "evidence": "Four-person IT team will own ERP connections; their realistic time depends on the resource plan we provide.",
+       "mitigation": "Share a resource plan listing IT tasks and hours; confirm named IT owner and availability per sprint."
+      }
+     ],
+     "next_question": {
+      "text": "{\"text\":\"Which ERP and other systems does the platform need to connect to, and can they support real-time APIs, file exports, or single sign-on?\",\"domain\":\"Integrations\",\"why\":\"Integration method and system capabilities drive effort and timeline more than anything else, and the IT team's capacity depends on it.\"},\"done\":false}",
+      "domain": "Scope & goals",
+      "why": ""
+     }
+    },
+    {
+     "domain_scores": [
+      {
+       "domain": "Scope & goals",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed beyond profile: cloud procurement and supplier management platform across 4 warehouses, ~900 employees."
+      },
+      {
+       "domain": "Integrations",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Three inherited ERPs, each with a usable API; IT to confirm versions and endpoints. SSO believed standard but unconfirmed. Same supplier has different names/IDs across ERPs."
+      },
+      {
+       "domain": "Data & compliance",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed. Supplier master data duplicates across ERPs noted but privacy/regulatory review unknown."
+      },
+      {
+       "domain": "Stakeholders & governance",
+       "risk": 3,
+       "confidence": "medium",
+       "evidence": "Client VP of Procurement is business owner and joins weekly check-ins. Executive sponsor continuity through go-live not yet confirmed."
+      },
+      {
+       "domain": "Timeline & resourcing",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Senior procurement lead at ~50% time. IT team of four owns ERP connections; their realistic availability depends on the resource plan, not yet shared."
+      },
+      {
+       "domain": "Change readiness & training",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed. Staff turnover, training approach and user adoption across 4 warehouses unknown."
+      }
+     ],
+     "top_risks": [
+      {
+       "risk": "Four-person IT team owns three ERP integrations with unknown capacity",
+       "domain": "Timeline & resourcing",
+       "severity": "high",
+       "evidence": "IT team of four owns ERP connections; their time is 'realistic depends on what you need.' Resource plan not yet shared.",
+       "mitigation": "Share a resource plan with IT hours per phase; confirm named IT owner per ERP and backup coverage."
+      },
+      {
+       "risk": "Duplicate supplier identities across three ERPs",
+       "domain": "Integrations",
+       "severity": "high",
+       "evidence": "'The same supplier often shows up under different names and IDs in each ERP.'",
+       "mitigation": "Scope a supplier master-data matching and golden-record step before integration build; assign data owner."
+      },
+      {
+       "risk": "Unconfirmed SSO and ERP versions/endpoints",
+       "domain": "Integrations",
+       "severity": "medium",
+       "evidence": "SSO 'I believe' standard; ERP versions and endpoints to be confirmed by IT lead.",
+       "mitigation": "Get IT written confirmation of ERP versions, API endpoints, and identity provider before finalizing plan."
+      },
+      {
+       "risk": "Half-time day-to-day project lead",
+       "domain": "Stakeholders & governance",
+       "severity": "medium",
+       "evidence": "Senior procurement lead can give 'about half their time' to run the project.",
+       "mitigation": "Confirm backfill or decision rights; agree on minimum weekly hours for the lead role."
+      }
+     ],
+     "next_question": {
+      "text": "Does the supplier data you'd load into the platform include sensitive or regulated information, such as bank details, tax IDs, or personal contact data, and has your privacy or compliance team reviewed the project yet?",
+      "domain": "Data & compliance",
+      "why": "Supplier master data often holds bank and tax details, and privacy or regulatory reviews can delay go-live if they start late."
+     },
+     "done": false
+    },
+    {
+     "domain_scores": [
+      {
+       "domain": "Scope & goals",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed. Client mentioned supplier records consolidation across three ERPs; goals and scope boundaries are unknown."
+      },
+      {
+       "domain": "Integrations",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Three inherited ERPs with usable APIs, versions and endpoints unconfirmed. Same supplier has different names and IDs per ERP; SSO believed but unconfirmed."
+      },
+      {
+       "domain": "Data & compliance",
+       "risk": 4,
+       "confidence": "high",
+       "evidence": "Supplier data includes tax IDs, bank and remittance details, supplier staff contacts. No formal privacy or compliance review yet; client will schedule one."
+      },
+      {
+       "domain": "Stakeholders & governance",
+       "risk": 3,
+       "confidence": "medium",
+       "evidence": "VP of Procurement is business owner and joins weekly check-ins. Day-to-day lead is a senior procurement lead at about 50% time. Executive sponsor through go-live not yet confirmed."
+      },
+      {
+       "domain": "Timeline & resourcing",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Procurement lead about 50% time. IT team of four owns ERP connections; their realistic time commitment is unknown until a resource plan exists."
+      },
+      {
+       "domain": "Change readiness & training",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed. Unknown how warehouse and procurement staff will adopt the platform or how new staff will be trained."
+      }
+     ],
+     "top_risks": [
+      {
+       "risk": "Sensitive supplier financial data (bank, tax IDs) loaded before privacy and compliance review",
+       "domain": "Data & compliance",
+       "severity": "high",
+       "evidence": "Client expects bank details and tax IDs; no formal privacy or compliance review yet.",
+       "mitigation": "Schedule privacy/compliance review now, before data mapping; share data field list and security documentation."
+      },
+      {
+       "risk": "Duplicate supplier identities across three ERPs",
+       "domain": "Integrations",
+       "severity": "high",
+       "evidence": "Same supplier appears under different names and IDs in each ERP.",
+       "mitigation": "Plan a supplier master-data matching and deduplication step before go-live."
+      },
+      {
+       "risk": "Thin IT and procurement capacity for three-ERP integration",
+       "domain": "Timeline & resourcing",
+       "severity": "medium",
+       "evidence": "IT team of four owns ERP connections; procurement lead at about 50%; IT time commitment not yet defined.",
+       "mitigation": "Produce a resource plan with hours per role per phase and confirm IT allocation."
+      },
+      {
+       "risk": "Unconfirmed ERP versions, endpoints and SSO",
+       "domain": "Integrations",
+       "severity": "medium",
+       "evidence": "Client will have IT confirm versions, endpoints and identity provider rather than verify now.",
+       "mitigation": "Run a technical discovery session with IT to confirm versions, endpoints and SSO before estimating."
+      }
+     ],
+     "next_question": {
+      "text": "Who is your executive sponsor, and are they committed to staying through go-live? Also, does the planned go-live date fall near your busy season, holidays, or any reduced-schedule periods?",
+      "domain": "Stakeholders & governance",
+      "why": "Sponsor continuity and go-live timing collisions are common hidden risks that clients rarely volunteer."
+     },
+     "done": false
+    },
+    {
+     "domain_scores": [
+      {
+       "domain": "Scope & goals",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Goals and scope not yet discussed in detail; only a cloud procurement and supplier management platform was mentioned."
+      },
+      {
+       "domain": "Integrations",
+       "risk": 3,
+       "confidence": "medium",
+       "evidence": "Three inherited ERPs with usable APIs; versions and endpoints unconfirmed. Same supplier has different names and IDs across ERPs. SSO believed but unconfirmed."
+      },
+      {
+       "domain": "Data & compliance",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Supplier records include tax IDs, bank and remittance details, and supplier staff contacts. No formal privacy or compliance review yet."
+      },
+      {
+       "domain": "Stakeholders & governance",
+       "risk": 5,
+       "confidence": "high",
+       "evidence": "COO executive sponsor retiring in about two months; no successor named, so she won't stay through go-live."
+      },
+      {
+       "domain": "Timeline & resourcing",
+       "risk": 3,
+       "confidence": "medium",
+       "evidence": "Five-month target; senior procurement lead at about 50% time; IT team of four owns ERP connections, capacity not yet confirmed. Busy season and year-end close not yet verified."
+      },
+      {
+       "domain": "Change readiness & training",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed. Warehouse managers and finance not yet consulted; 900 employees across 4 warehouses."
+      }
+     ],
+     "top_risks": [
+      {
+       "risk": "Executive sponsor leaving in about two months with no successor named",
+       "domain": "Stakeholders & governance",
+       "severity": "high",
+       "evidence": "COO retiring; no successor; she won't be there through go-live.",
+       "mitigation": "Get leadership to name a successor sponsor before her departure and confirm their commitment through go-live."
+      },
+      {
+       "risk": "Sensitive supplier financial and personal data without a privacy or compliance review",
+       "domain": "Data & compliance",
+       "severity": "high",
+       "evidence": "Tax IDs, bank and remittance details, supplier staff contacts; no formal review scheduled yet.",
+       "mitigation": "Schedule privacy and compliance review now; send data field list and security docs; involve IT on data handling."
+      },
+      {
+       "risk": "Stretched IT and procurement capacity for integrations across three ERPs",
+       "domain": "Timeline & resourcing",
+       "severity": "medium",
+       "evidence": "Four-person IT team owns ERP connections; procurement lead at about 50%; IT time commitment unknown.",
+       "mitigation": "Build a resource plan with IT hours per phase and confirm capacity before committing to the five-month date."
+      },
+      {
+       "risk": "Duplicate supplier identities across three ERPs",
+       "domain": "Integrations",
+       "severity": "medium",
+       "evidence": "Same supplier appears under different names and IDs in each ERP.",
+       "mitigation": "Plan a supplier master data matching and deduplication step before load; assign an owner for match rules."
+      },
+      {
+       "risk": "Possible conflict with busy season or year-end close unverified",
+       "domain": "Timeline & resourcing",
+       "severity": "medium",
+       "evidence": "Five-month target; no known blackout yet, but warehouse and finance input still pending.",
+       "mitigation": "Confirm the calendar with warehouse managers and finance and check go-live against year-end close."
+      }
+     ],
+     "next_question": {
+      "text": "How are your warehouse teams and finance team involved in supplier decisions today, and how much change do you expect them to absorb when the platform goes live?",
+      "domain": "Change readiness & training",
+      "why": "Change readiness is still low confidence, and warehouses and finance are central users and not yet consulted."
+     },
+     "done": false
+    },
+    {
+     "domain_scores": [
+      {
+       "domain": "Scope & goals",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Leadership asked for several custom per-warehouse approval workflows not in signed SOW; wants one process across four sites."
+      },
+      {
+       "domain": "Integrations",
+       "risk": 3,
+       "confidence": "medium",
+       "evidence": "Three inherited ERPs with usable APIs; versions/endpoints unconfirmed; same supplier has different IDs across ERPs; SSO believed but unconfirmed."
+      },
+      {
+       "domain": "Data & compliance",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Supplier records include tax IDs, bank and remittance details, staff contact info; no formal privacy or compliance review yet."
+      },
+      {
+       "domain": "Stakeholders & governance",
+       "risk": 4,
+       "confidence": "high",
+       "evidence": "COO executive sponsor retiring in about two months; no successor named; won't last through go-live."
+      },
+      {
+       "domain": "Timeline & resourcing",
+       "risk": 3,
+       "confidence": "medium",
+       "evidence": "Target go-live five months out; senior procurement lead at ~50% time; IT team of four owns ERP connections; no known blackout confirmed yet."
+      },
+      {
+       "domain": "Change readiness & training",
+       "risk": 3,
+       "confidence": "medium",
+       "evidence": "Warehouse managers enthusiastic; approvals largely on paper; moving to one process across four sites is a big change; finance involvement unclear."
+      }
+     ],
+     "top_risks": [
+      {
+       "risk": "Executive sponsor retiring in ~2 months with no successor named",
+       "domain": "Stakeholders & governance",
+       "severity": "high",
+       "evidence": "COO retiring; no successor; won't be there through go-live.",
+       "mitigation": "Make naming a new sponsor a precondition before kickoff; agree on a handover and sponsor commitment through go-live."
+      },
+      {
+       "risk": "Unsigned custom approval workflows per warehouse driving scope creep",
+       "domain": "Scope & goals",
+       "severity": "high",
+       "evidence": "Leadership wants several custom per-warehouse workflows not in signed SOW.",
+       "mitigation": "Run a standardize-vs-customize decision; route extras through formal change requests with cost and timeline impact."
+      },
+      {
+       "risk": "Sensitive supplier financial and personal data with no privacy/compliance review",
+       "domain": "Data & compliance",
+       "severity": "high",
+       "evidence": "Tax IDs, bank details, supplier staff contacts; no formal review scheduled yet.",
+       "mitigation": "Schedule privacy/compliance review now; share data field list and security docs; agree data handling with IT."
+      },
+      {
+       "risk": "Three ERPs with duplicate supplier IDs and unconfirmed SSO/API details",
+       "domain": "Integrations",
+       "severity": "medium",
+       "evidence": "Same supplier appears under different names/IDs; versions and SSO not yet confirmed by IT.",
+       "mitigation": "Have IT confirm versions, endpoints, and SSO; define a supplier master-matching approach early."
+      },
+      {
+       "risk": "Thin resourcing: part-time lead and four-person IT team",
+       "domain": "Timeline & resourcing",
+       "severity": "medium",
+       "evidence": "Lead at ~50% time; IT team of four owns three ERP integrations; resource needs not yet sized.",
+       "mitigation": "Build a resource plan with named hours per role before committing to the five-month date."
+      }
+     ],
+     "next_question": {
+      "text": "Who in finance owns the payments and spend review process today, and have they agreed to be involved in the design of the new approval workflow?",
+      "domain": "Change readiness & training",
+      "why": "Finance involvement is unclear and approval workflows affect payments; confirming their ownership reduces change risk and scope disputes."
+     },
+     "done": false
+    },
+    {
+     "domain_scores": [
+      {
+       "domain": "Scope & goals",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Leadership wants several custom approval workflows per warehouse, not in signed SOW; standardize vs customize still open."
+      },
+      {
+       "domain": "Integrations",
+       "risk": 3,
+       "confidence": "medium",
+       "evidence": "Three inherited ERPs with usable APIs; versions unconfirmed. Same supplier has different names/IDs across ERPs. SSO believed but unconfirmed."
+      },
+      {
+       "domain": "Data & compliance",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Supplier records include tax IDs, bank details, supplier staff contacts. No formal privacy or compliance review yet."
+      },
+      {
+       "domain": "Stakeholders & governance",
+       "risk": 4,
+       "confidence": "high",
+       "evidence": "COO executive sponsor retiring in ~2 months; no successor named. Sponsor won't reach go-live."
+      },
+      {
+       "domain": "Timeline & resourcing",
+       "risk": 3,
+       "confidence": "medium",
+       "evidence": "Senior procurement lead at ~50% time; IT team of four owns ERP connections, time commitment undefined. Target go-live five months out; blackout periods unchecked."
+      },
+      {
+       "domain": "Change readiness & training",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Moving four warehouses from local paper approvals to one process. Finance not yet engaged in approval design; AP owner unconfirmed. Warehouse managers enthusiastic."
+      }
+     ],
+     "top_risks": [
+      {
+       "risk": "Executive sponsor retiring in ~2 months with no successor named",
+       "domain": "Stakeholders & governance",
+       "severity": "high",
+       "evidence": "COO is retiring; no successor; she won't be there through go-live.",
+       "mitigation": "Get leadership to name a successor sponsor before the COO leaves, with a go-live commitment in writing."
+      },
+      {
+       "risk": "Out-of-scope custom approval workflows requested by leadership",
+       "domain": "Scope & goals",
+       "severity": "high",
+       "evidence": "Leadership wants several custom per-warehouse approval workflows not in the signed SOW.",
+       "mitigation": "Run a standardize-vs-customize review; price any approved extras through change control."
+      },
+      {
+       "risk": "Sensitive supplier data without formal privacy or compliance review",
+       "domain": "Data & compliance",
+       "severity": "high",
+       "evidence": "Tax IDs, bank details, and staff contacts involved; no formal review scheduled yet.",
+       "mitigation": "Schedule privacy/compliance review now; send security docs and data field list; involve IT on data handling."
+      },
+      {
+       "risk": "Finance not engaged in approval workflow design; AP owner unconfirmed",
+       "domain": "Change readiness & training",
+       "severity": "medium",
+       "evidence": "Approvals feed payments; finance not formally asked to join; owner not confirmed.",
+       "mitigation": "Name finance owner and AP contact early; include them in workflow design sessions."
+      },
+      {
+       "risk": "Duplicate supplier identities across three ERPs and unconfirmed integration capacity",
+       "domain": "Integrations",
+       "severity": "medium",
+       "evidence": "Same supplier appears under different IDs; IT of four must own ERP connections; SSO unconfirmed.",
+       "mitigation": "Scope supplier master matching early; have IT confirm ERP versions, endpoints, SSO and time commitment."
+      }
+     ],
+     "next_question": {
+      "text": "Which IT team member will own the ERP connections, and how many hours a week can they realistically give the project over the next five months?",
+      "domain": "Timeline & resourcing",
+      "why": "IT is a four-person team with unknown time commitment, and integration across three ERPs is a critical path risk."
+     },
+     "done": false
+    },
+    {
+     "domain_scores": [
+      {
+       "domain": "Scope & goals",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Leadership wants custom approval workflows per warehouse, not in signed SOW; 'several custom approval workflows... to keep everyone comfortable'."
+      },
+      {
+       "domain": "Integrations",
+       "risk": 3,
+       "confidence": "medium",
+       "evidence": "Three inherited ERPs with usable APIs; versions unconfirmed. Same supplier appears under different names/IDs. SSO believed but unconfirmed."
+      },
+      {
+       "domain": "Data & compliance",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Supplier data includes tax IDs, bank details, staff contacts. No formal privacy or compliance review yet."
+      },
+      {
+       "domain": "Stakeholders & governance",
+       "risk": 5,
+       "confidence": "high",
+       "evidence": "COO executive sponsor retiring in ~2 months, no successor named; won't last through go-live."
+      },
+      {
+       "domain": "Timeline & resourcing",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Senior procurement lead ~50% time; IT lead 10-15 hrs/week, unconfirmed. Five-month target, blackout periods not yet checked."
+      },
+      {
+       "domain": "Change readiness & training",
+       "risk": 3,
+       "confidence": "medium",
+       "evidence": "Warehouse managers mostly enthusiastic; moving from per-site paper approvals to one process across four sites. Finance not yet engaged in design."
+      }
+     ],
+     "top_risks": [
+      {
+       "risk": "Executive sponsor retiring in ~2 months with no successor named",
+       "domain": "Stakeholders & governance",
+       "severity": "high",
+       "evidence": "COO retiring in about two months; no successor named; won't be there through go-live.",
+       "mitigation": "Secure a named successor sponsor with decision authority before the COO leaves; make it a kickoff gate."
+      },
+      {
+       "risk": "Unsigned custom approval workflows creating scope creep",
+       "domain": "Scope & goals",
+       "severity": "high",
+       "evidence": "Leadership asked for several custom per-warehouse approval workflows not in signed SOW.",
+       "mitigation": "Run a standardize-vs-customize decision; route extra workflows through formal change requests with cost and timeline impact."
+      },
+      {
+       "risk": "Sensitive supplier data without privacy or compliance review",
+       "domain": "Data & compliance",
+       "severity": "high",
+       "evidence": "Tax IDs, bank and remittance details, staff contacts; no formal review scheduled yet.",
+       "mitigation": "Schedule privacy/compliance review now; share field list and security docs; agree data handling with IT before build."
+      },
+      {
+       "risk": "Thin, unconfirmed resourcing on both sides",
+       "domain": "Timeline & resourcing",
+       "severity": "medium",
+       "evidence": "Procurement lead ~50% time; IT lead 10-15 hrs/week, not yet confirmed against other commitments.",
+       "mitigation": "Get named owners and written time commitments by phase before kickoff; build the plan around them."
+      },
+      {
+       "risk": "Cross-ERP supplier duplication and unconfirmed finance/SSO details",
+       "domain": "Integrations",
+       "severity": "medium",
+       "evidence": "Same supplier under different names/IDs across three ERPs; SSO and ERP versions unconfirmed.",
+       "mitigation": "Run a supplier master-data match early; have IT confirm versions, endpoints and SSO in writing."
+      }
+     ],
+     "next_question": {
+      "text": "Can you share the expected effort by phase, and have your IT lead confirm in writing how many hours per week they can commit during the integration build?",
+      "domain": "Timeline & resourcing",
+      "why": "Resourcing is still unconfirmed, and the supplier matching across three ERPs is likely the heaviest IT load, so the plan needs firm numbers."
+     },
+     "done": false
+    },
+    {
+     "domain_scores": [
+      {
+       "domain": "Scope & goals",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Leadership wants custom approval workflows per warehouse, not in signed SOW; client wants standardization across four sites but also customization."
+      },
+      {
+       "domain": "Integrations",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Three inherited ERPs with usable APIs, versions unconfirmed; same supplier has different names/IDs in each ERP; SSO believed but unconfirmed."
+      },
+      {
+       "domain": "Data & compliance",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Supplier records include tax IDs, bank details, and staff contact data; no formal privacy or compliance review scheduled yet."
+      },
+      {
+       "domain": "Stakeholders & governance",
+       "risk": 5,
+       "confidence": "high",
+       "evidence": "COO executive sponsor retiring in about two months with no successor named; finance not yet formally engaged in workflow design; AP/finance owners unconfirmed."
+      },
+      {
+       "domain": "Timeline & resourcing",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Day-to-day lead at about half time; IT lead hours assumed 10-15/week but unconfirmed; five-month target, no known blackout yet unverified with finance and warehouses."
+      },
+      {
+       "domain": "Change readiness & training",
+       "risk": 3,
+       "confidence": "medium",
+       "evidence": "Warehouse managers mostly enthusiastic; move from paper, per-site purchasing to one process across four sites is a major change; training plan not yet discussed."
+      }
+     ],
+     "top_risks": [
+      {
+       "risk": "Executive sponsor retiring in about two months with no successor named",
+       "domain": "Stakeholders & governance",
+       "severity": "high",
+       "evidence": "COO is retiring; no successor; she won't be there through go-live.",
+       "mitigation": "Get leadership to name a successor sponsor before retirement; make it a kickoff gate."
+      },
+      {
+       "risk": "Unsigned custom approval workflows per warehouse creating scope creep",
+       "domain": "Scope & goals",
+       "severity": "high",
+       "evidence": "Leadership asked for several custom approval workflows per warehouse, not in signed SOW.",
+       "mitigation": "Run a standardize-vs-customize decision with change control; price any extras separately."
+      },
+      {
+       "risk": "Cross-ERP supplier matching and integration effort underestimated",
+       "domain": "Integrations",
+       "severity": "high",
+       "evidence": "Same supplier appears under different names and IDs across three ERPs; versions and SSO unconfirmed.",
+       "mitigation": "Provide phased effort estimate; confirm ERP versions, endpoints and SSO with IT in writing."
+      },
+      {
+       "risk": "Sensitive supplier data (bank, tax IDs) without privacy review",
+       "domain": "Data & compliance",
+       "severity": "medium",
+       "evidence": "No formal privacy or compliance review yet; records include tax IDs and bank details.",
+       "mitigation": "Schedule privacy review; share data field list and security documentation early."
+      },
+      {
+       "risk": "Thin, unconfirmed resourcing for IT and finance",
+       "domain": "Timeline & resourcing",
+       "severity": "medium",
+       "evidence": "IT lead hours assumed 10-15/week unconfirmed; finance not yet asked to join design; AP owner unnamed.",
+       "mitigation": "Get written IT commitment and named finance contact within a week."
+      }
+     ],
+     "next_question": {
+      "text": "Once we have an effort estimate, what would you need to see from your IT lead's calendar to commit to the integration build, and do you know of any IT change freezes or competing projects in the next five months?",
+      "domain": "Timeline & resourcing",
+      "why": "IT capacity and change-queue constraints can block the integration build, and no one has confirmed them yet."
+     },
+     "done": false
+    },
+    {
+     "done": true,
+     "domain_scores": [
+      {
+       "domain": "Scope & goals",
+       "risk": 5,
+       "confidence": "high",
+       "evidence": "Leadership wants 'several custom approval workflows per warehouse' not in signed SOW; also wants one process across four sites."
+      },
+      {
+       "domain": "Integrations",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Three inherited ERPs with 'usable API'; versions and endpoints unconfirmed; same supplier has different IDs across ERPs."
+      },
+      {
+       "domain": "Data & compliance",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Supplier data includes tax IDs, bank details, staff contacts; no formal privacy or compliance review scheduled yet."
+      },
+      {
+       "domain": "Stakeholders & governance",
+       "risk": 5,
+       "confidence": "high",
+       "evidence": "COO sponsor retiring in about two months, no successor named; finance not yet asked to join design; AP/spend owner unconfirmed."
+      },
+      {
+       "domain": "Timeline & resourcing",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Project lead at about 50% time; IT hours estimated 10-15/week, unconfirmed; five-month target; blackout periods unverified."
+      },
+      {
+       "domain": "Change readiness & training",
+       "risk": 3,
+       "confidence": "medium",
+       "evidence": "Warehouse managers 'mostly enthusiastic'; paper approvals today; moving to one process across four sites is the biggest change. No training plan discussed."
+      }
+     ],
+     "top_risks": [
+      {
+       "risk": "Unsigned custom approval workflows per warehouse expand scope beyond the SOW",
+       "domain": "Scope & goals",
+       "severity": "high",
+       "evidence": "Leadership requested several custom per-warehouse approval workflows not in signed SOW.",
+       "mitigation": "Run a change request process; agree a standard-first design and price any customization separately."
+      },
+      {
+       "risk": "Executive sponsor leaves before go-live with no successor",
+       "domain": "Stakeholders & governance",
+       "severity": "high",
+       "evidence": "COO retiring in about two months; no successor named.",
+       "mitigation": "Secure a named replacement sponsor with written commitment before kickoff or within the first two weeks."
+      },
+      {
+       "risk": "Finance and AP not engaged in approval workflow design",
+       "domain": "Stakeholders & governance",
+       "severity": "high",
+       "evidence": "Finance not formally asked to join; approvals feed directly into payments; AP owner unconfirmed.",
+       "mitigation": "Name a finance owner and include AP in design sessions from week one."
+      },
+      {
+       "risk": "IT capacity and supplier master matching across three ERPs under-resourced",
+       "domain": "Integrations",
+       "severity": "medium",
+       "evidence": "IT lead hours (10-15/week) unconfirmed; same supplier has different IDs across ERPs.",
+       "mitigation": "Get written IT commitment after effort estimate; scope a supplier matching workstream early."
+      },
+      {
+       "risk": "Sensitive supplier data handled without privacy review",
+       "domain": "Data & compliance",
+       "severity": "medium",
+       "evidence": "Tax IDs, bank details and staff contacts; no formal privacy or compliance review yet.",
+       "mitigation": "Schedule privacy/compliance review and share data field list and security documentation before build."
+      }
+     ],
+     "next_question": {
+      "text": "Who will be the named executive sponsor after the COO leaves, and will they commit in writing to stay through go-live?",
+      "domain": "Stakeholders & governance",
+      "why": "Sponsor loss is the most immediate threat, and the answer determines whether scope decisions and finance engagement can be resolved."
+     },
+     "kickoff_plan": [
+      {
+       "week": "Week 1",
+       "action": "Get a named replacement executive sponsor with written commitment through go-live; confirm finance owner and AP contact for workflow design.",
+       "owner": "VP of Procurement and COO"
+      },
+      {
+       "week": "Week 1",
+       "action": "Freeze scope: document standard single-process design and route per-warehouse custom workflows through a formal change request with pricing.",
+       "owner": "Project lead (senior procurement) with vendor PM"
+      },
+      {
+       "week": "Week 2",
+       "action": "Obtain IT lead's written hour commitment against the vendor's phase-by-phase effort estimate, including supplier matching across three ERPs.",
+       "owner": "VP of Procurement and IT lead"
+      },
+      {
+       "week": "Week 2",
+       "action": "Confirm ERP versions, API endpoints, and corporate SSO provider; start supplier ID mapping approach.",
+       "owner": "IT lead with vendor integration architect"
+      },
+      {
+       "week": "Week 3",
+       "action": "Schedule privacy and compliance review; share data field list and security documentation for tax ID, bank, and contact data.",
+       "owner": "VP of Procurement with privacy/compliance and IT"
+      },
+      {
+       "week": "Week 4",
+       "action": "Verify go-live date against warehouse and finance calendars (year-end close, peak periods) and confirm the five-month plan.",
+       "owner": "Project lead with warehouse managers and finance"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "client_id": "riverbend",
+   "name": "Riverbend State University",
+   "profile": "Public university with 18,000 students. Implementing a student advising and case management platform for 120 advisors.",
+   "contact_role": "Associate Provost for Student Success",
+   "turns": [
+    {
+     "question": "Who will run this project day to day on your side, and roughly what share of their time will it get?",
+     "domain": "Stakeholders & governance",
+     "why": "Day-to-day ownership and time commitment are often the first thing that slips, and nothing has been said about it yet.",
+     "answer": "Day to day, it will be our Director of Advising Operations, who knows the advisors and their workflows well. I'd estimate the project takes about half of her time through launch. I'll act as executive sponsor and stay involved in the major decisions, and we'll pull in someone from IT and the registrar's office as needed."
+    },
+    {
+     "question": "When is your target go-live, and does it overlap with advising peak periods like registration, add/drop, or financial aid deadlines?",
+     "domain": "Timeline & resourcing",
+     "why": "Go-live timing against busy season is a common hidden risk, and the timeline domain is still unknown.",
+     "answer": "We're targeting mid-July, which keeps us clear of the big crunches like fall add/drop and registration. The tradeoff is that many advisors are on reduced summer schedules then, so getting everyone trained and engaged at launch is something I'm thinking about. I'd like your view on how other schools have handled a summer go-live."
+    },
+    {
+     "question": "Since many advisors will be on reduced schedules in July, how do you plan to get them trained and using the platform before go-live, and what would a successful launch week look like?",
+     "domain": "Change readiness & training",
+     "why": "Client raised summer training as a concern; need to size how much advisor time is realistically available before launch.",
+     "answer": "I haven't locked down a plan yet, which is why I'm asking for your view. My instinct is short, role-based training sessions in June before schedules thin out, plus recorded sessions for anyone who's out, and I'd want to confirm how we schedule required training with our advisors' union. A successful launch week to me is that nearly all 120 advisors log in, see their own student caseloads, and use at-risk flags on a few real students. I'd also want a clear support channel so questions get answered quickly while staffing is light."
+    },
+    {
+     "question": "{\"text\": \"Your advisors' union may need to agree to required training. Has anyone already discussed with the union how training time and any workflow changes will be handled, and do you know if the contract has notice requirements?\", \"domain\": \"Data & compliance\", \"why\": \"Labor agreements affecting workflow change are a key hidden risk; the June training plan depends on this answer.\"}, \"done\": false, \"kickoff_plan\": []}",
+     "domain": "Scope & goals",
+     "why": "",
+     "answer": "We haven't had a formal conversation with the union yet. I do know the contract requires 60 days' notice before changes to job workflows. Counting back from a mid-July go-live, that puts notice around mid-May at the latest, and June training may need to be covered too. I'll need to bring in HR and labor relations soon to confirm what counts as a workflow change, and it would help if you could share materials describing how advisors' daily work will change."
+    },
+    {
+     "question": "Which systems does the new platform need to connect to, such as your student information system, LMS, or early alert tools, and can they support real-time data or only nightly file exports?",
+     "domain": "Integrations",
+     "why": "Integrations are not yet covered, and their capabilities could drive timeline and scope risk.",
+     "answer": "The core connection is our student information system, and since you've integrated with it before, I expect that to be the most straightforward piece. For the LMS, I'd want our IT team to confirm what's feasible, but I'd treat that as a second phase if it isn't simple. Nightly feeds would likely be fine for launch, though real-time data would help the at-risk flags, so I'd like to hear what you've seen work elsewhere. Single sign-on is also a connection we need, and it has to go through central campus IT, which runs an 8-week change-request queue, so we should get that request in early."
+    },
+    {
+     "question": "Do you know whether the SSO request and the union notice both fit inside your timeline, and who on campus has the authority to approve an expedited IT change request?",
+     "domain": "Timeline & resourcing",
+     "why": "Two critical-path items (SSO queue and 60-day union notice) both depend on dates and approvals not yet confirmed.",
+     "answer": "They fit on paper, but with little slack. Both the 8-week SSO queue and the 60-day union notice need to start by mid-May for a mid-July go-live, and SSO would need extra time for testing. Neither has been started yet, so I'd treat both as immediate action items.\n\nOn expedited approval, I believe it goes through the CIO's office or IT's change advisory group, but I'd need to confirm who can actually sign off. I'd rather not count on an expedite, so I'll plan around the standard queue and submit the request as soon as you can send the technical requirements."
+    },
+    {
+     "question": "Are there any privacy or regulatory reviews, such as FERPA or data-sharing approvals, that the platform must pass before student data flows into it?",
+     "domain": "Data & compliance",
+     "why": "Privacy and regulatory reviews are often unknown until late and could delay the mid-May start on SSO and data feeds.",
+     "answer": "Yes, the platform will hold FERPA-protected student records, so we'll need a privacy and security review before any data flows. I haven't contacted our privacy office yet, which I need to fix right away, since I don't know how long their review or a data-sharing agreement will take. Could you send your standard security documentation, your FERPA \"school official\" language, and a sample data-sharing agreement? I'd like to get those to the privacy office alongside the SSO request and the union notice."
+    },
+    {
+     "question": "{\"text\": \"Who in the privacy office should we contact, and do they have a standard review checklist or timeline you can share with us?\", \"domain\": \"Data & compliance\", \"why\": \"Privacy review length is unknown and gates any data flow; knowing the owner and steps lets us plan the June-to-July window.\"}, \"done\": false, \"kickoff_plan\": []}",
+     "domain": "Scope & goals",
+     "why": "",
+     "answer": "I don't have a named contact yet, since we haven't reached out. I'll contact the privacy office this week to find the right person and ask whether they have a standard review checklist and timeline. I'll pass both along to you once I have them, and I'll plan conservatively until then. If you can send your security documentation and sample data-sharing agreement soon, I can attach them to that first request so the review starts right away."
+    }
+   ],
+   "steps": [
+    {
+     "domain_scores": [
+      {
+       "domain": "Scope & goals",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Client profile only: student advising and case management platform for 120 advisors at an 18,000-student public university. Goals and scope not yet discussed."
+      },
+      {
+       "domain": "Integrations",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed. Unknown what systems the platform must connect to."
+      },
+      {
+       "domain": "Data & compliance",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed. Student records likely sensitive, but privacy review status is unknown."
+      },
+      {
+       "domain": "Stakeholders & governance",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Client is Associate Provost for Student Success. Sponsor continuity and day-to-day project lead not yet discussed."
+      },
+      {
+       "domain": "Timeline & resourcing",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed. Go-live date and internal staffing time unknown."
+      },
+      {
+       "domain": "Change readiness & training",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed. Advisor readiness and training approach unknown."
+      }
+     ],
+     "top_risks": [
+      {
+       "risk": "Day-to-day project ownership and time commitment unknown",
+       "domain": "Stakeholders & governance",
+       "severity": "medium",
+       "evidence": "Project lead and their time allocation have not been stated.",
+       "mitigation": "Confirm a named day-to-day lead with protected time before kickoff."
+      }
+     ],
+     "next_question": {
+      "text": "Who will run this project day to day on your side, and roughly what share of their time will it get?",
+      "domain": "Stakeholders & governance",
+      "why": "Day-to-day ownership and time commitment are often the first thing that slips, and nothing has been said about it yet."
+     },
+     "done": false
+    },
+    {
+     "domain_scores": [
+      {
+       "domain": "Stakeholders & governance",
+       "risk": 2,
+       "confidence": "medium",
+       "evidence": "Director of Advising Operations is day-to-day lead, about half time through launch; Associate Provost acts as executive sponsor."
+      },
+      {
+       "domain": "Scope & goals",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed beyond a student advising and case management platform for 120 advisors."
+      },
+      {
+       "domain": "Integrations",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Unknown. IT and registrar will be pulled in as needed; systems to connect not yet discussed."
+      },
+      {
+       "domain": "Data & compliance",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Unknown. Student records likely involved, but privacy and regulatory review not yet discussed."
+      },
+      {
+       "domain": "Timeline & resourcing",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Unknown. Director gives about 50% through launch; go-live date and busy-season overlap not yet discussed."
+      },
+      {
+       "domain": "Change readiness & training",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Unknown. Advisor workflows and training approach not yet discussed."
+      }
+     ],
+     "top_risks": [
+      {
+       "risk": "Day-to-day lead only half-time on project",
+       "domain": "Timeline & resourcing",
+       "severity": "medium",
+       "evidence": "Director of Advising Operations estimated at about 50% through launch.",
+       "mitigation": "Confirm her backfill or protected time and agree on a decision-making cadence."
+      }
+     ],
+     "next_question": {
+      "text": "When is your target go-live, and does it overlap with advising peak periods like registration, add/drop, or financial aid deadlines?",
+      "domain": "Timeline & resourcing",
+      "why": "Go-live timing against busy season is a common hidden risk, and the timeline domain is still unknown."
+     },
+     "done": false
+    },
+    {
+     "domain_scores": [
+      {
+       "domain": "Scope & goals",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed beyond platform for 120 advisors; scope boundaries and success metrics unknown."
+      },
+      {
+       "domain": "Integrations",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed; IT and registrar involvement mentioned only as 'as needed'. Systems to connect unknown."
+      },
+      {
+       "domain": "Data & compliance",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed; student records privacy and reviews unknown."
+      },
+      {
+       "domain": "Stakeholders & governance",
+       "risk": 2,
+       "confidence": "medium",
+       "evidence": "Associate Provost acts as executive sponsor and stays involved in major decisions; IT and registrar pulled in as needed."
+      },
+      {
+       "domain": "Timeline & resourcing",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Day-to-day lead Director of Advising Operations gives about half her time through launch; mid-July go-live chosen to avoid peaks."
+      },
+      {
+       "domain": "Change readiness & training",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Mid-July go-live hits reduced summer advisor schedules; client worried about training and engagement at launch."
+      }
+     ],
+     "top_risks": [
+      {
+       "risk": "Summer go-live with reduced advisor schedules may limit training and adoption at launch",
+       "domain": "Change readiness & training",
+       "severity": "high",
+       "evidence": "Many advisors on reduced summer schedules; client wants everyone trained and engaged at launch.",
+       "mitigation": "Schedule role-based training in late spring, and plan staggered sessions and a summer office-hours support model."
+      },
+      {
+       "risk": "Day-to-day lead has only about half her time for the project through launch",
+       "domain": "Timeline & resourcing",
+       "severity": "medium",
+       "evidence": "Director of Advising Operations estimated at about half-time through launch.",
+       "mitigation": "Confirm backfill or a dedicated backup lead and agree on a weekly time commitment in writing."
+      }
+     ],
+     "next_question": {
+      "text": "Since many advisors will be on reduced schedules in July, how do you plan to get them trained and using the platform before go-live, and what would a successful launch week look like?",
+      "domain": "Change readiness & training",
+      "why": "Client raised summer training as a concern; need to size how much advisor time is realistically available before launch."
+     },
+     "done": false
+    },
+    {
+     "domain_scores": [
+      {
+       "domain": "Scope & goals",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Goal: nearly all 120 advisors log in, see caseloads, use at-risk flags on real students in launch week. Full scope and signed boundaries not yet discussed."
+      },
+      {
+       "domain": "Integrations",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Will pull in IT and registrar's office 'as needed.' Systems to connect and their capabilities not yet discussed."
+      },
+      {
+       "domain": "Data & compliance",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed. Student data (FERPA, privacy reviews) unknown."
+      },
+      {
+       "domain": "Stakeholders & governance",
+       "risk": 2,
+       "confidence": "medium",
+       "evidence": "Executive sponsor (Associate Provost) stays involved in major decisions. Day-to-day lead is Director of Advising Operations. Sponsor commitment through go-live is stated."
+      },
+      {
+       "domain": "Timeline & resourcing",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Project Director gives about half her time through launch. Mid-July go-live, advisors on reduced summer schedules. Training not yet planned."
+      },
+      {
+       "domain": "Change readiness & training",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Plan is June role-based sessions plus recordings; union scheduling of required training unconfirmed. Summer staffing light, no locked plan yet."
+      }
+     ],
+     "top_risks": [
+      {
+       "risk": "Training compressed into June and summer staffing may leave advisors untrained at launch",
+       "domain": "Change readiness & training",
+       "severity": "high",
+       "evidence": "Plan is still an instinct; advisors on reduced summer schedules; union training scheduling unconfirmed.",
+       "mitigation": "Confirm union training terms now and lock a June-to-July training calendar with dedicated backfill."
+      },
+      {
+       "risk": "Project lead has only half her time through launch",
+       "domain": "Timeline & resourcing",
+       "severity": "high",
+       "evidence": "Director of Advising Operations gives about half her time through launch.",
+       "mitigation": "Confirm backfill or a second project lead, and size time needed for cutover weeks."
+      },
+      {
+       "risk": "Mid-July go-live with light summer staffing limits quick issue resolution",
+       "domain": "Timeline & resourcing",
+       "severity": "medium",
+       "evidence": "Wants a clear support channel answering quickly while staffing is light.",
+       "mitigation": "Staff a named support rota covering launch weeks, with escalation to IT and vendor."
+      }
+     ],
+     "next_question": {
+      "text": "{\"text\": \"Your advisors' union may need to agree to required training. Has anyone already discussed with the union how training time and any workflow changes will be handled, and do you know if the contract has notice requirements?\", \"domain\": \"Data & compliance\", \"why\": \"Labor agreements affecting workflow change are a key hidden risk; the June training plan depends on this answer.\"}, \"done\": false, \"kickoff_plan\": []}",
+      "domain": "Scope & goals",
+      "why": ""
+     }
+    },
+    {
+     "domain_scores": [
+      {
+       "domain": "Scope & goals",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Go-live mid-July; goal is nearly all 120 advisors logging in, seeing caseloads, using at-risk flags. Scope beyond this unknown."
+      },
+      {
+       "domain": "Integrations",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Involving IT and registrar as needed. Systems to connect and their capabilities not yet discussed."
+      },
+      {
+       "domain": "Data & compliance",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Union contract requires 60 days' notice before job workflow changes; no formal union conversation yet. Notice deadline about mid-May."
+      },
+      {
+       "domain": "Stakeholders & governance",
+       "risk": 2,
+       "confidence": "medium",
+       "evidence": "Associate Provost acts as executive sponsor and stays on major decisions. HR and labor relations not yet engaged."
+      },
+      {
+       "domain": "Timeline & resourcing",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Director of Advising Ops gives about half her time through launch. Mid-July go-live; June training window tight with reduced summer schedules."
+      },
+      {
+       "domain": "Change readiness & training",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Plan is June role-based training plus recordings; advisors on reduced summer schedules; union training scheduling not yet agreed."
+      }
+     ],
+     "top_risks": [
+      {
+       "risk": "Union notice deadline (60 days) for workflow changes not yet acted on",
+       "domain": "Data & compliance",
+       "severity": "high",
+       "evidence": "No formal union conversation yet; notice needed by about mid-May for mid-July go-live.",
+       "mitigation": "Engage HR and labor relations now; define what counts as a workflow change and calendar the notice date."
+      },
+      {
+       "risk": "Required June training conflicts with union agreement and summer schedules",
+       "domain": "Change readiness & training",
+       "severity": "high",
+       "evidence": "Plan is June training before schedules thin; advisors on reduced summer schedules; union consent not yet discussed.",
+       "mitigation": "Confirm training time rules with union; build a paid, scheduled training window and recorded backup."
+      },
+      {
+       "risk": "Project lead has only about half her time",
+       "domain": "Timeline & resourcing",
+       "severity": "medium",
+       "evidence": "Director of Advising Operations gives about half her time through launch.",
+       "mitigation": "Confirm backfill or protected time and a named IT and registrar contact."
+      }
+     ],
+     "next_question": {
+      "text": "Which systems does the new platform need to connect to, such as your student information system, LMS, or early alert tools, and can they support real-time data or only nightly file exports?",
+      "domain": "Integrations",
+      "why": "Integrations are not yet covered, and their capabilities could drive timeline and scope risk."
+     },
+     "done": false,
+     "kickoff_plan": []
+    },
+    {
+     "domain_scores": [
+      {
+       "domain": "Scope & goals",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Goal stated: launch week where nearly all 120 advisors log in, see caseloads, use at-risk flags. Scope beyond that unknown."
+      },
+      {
+       "domain": "Integrations",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "SIS seen as straightforward; LMS feasibility unconfirmed, possibly phase two; SSO needs central IT with 8-week change queue; nightly feeds likely at launch."
+      },
+      {
+       "domain": "Data & compliance",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Union contract requires 60 days' notice before job workflow changes; HR and labor relations not yet engaged. Privacy reviews not yet discussed."
+      },
+      {
+       "domain": "Stakeholders & governance",
+       "risk": 2,
+       "confidence": "medium",
+       "evidence": "Associate Provost is executive sponsor and stays on major decisions; day-to-day lead is Director of Advising Operations at about half time through launch."
+      },
+      {
+       "domain": "Timeline & resourcing",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Mid-July go-live; union notice due mid-May; SSO queue needs 8 weeks; lead at half time; staffing light in summer."
+      },
+      {
+       "domain": "Change readiness & training",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Many advisors on reduced summer schedules; no training plan yet; union may need to agree to required June training."
+      }
+     ],
+     "top_risks": [
+      {
+       "risk": "SSO request could miss go-live due to 8-week central IT queue",
+       "domain": "Integrations",
+       "severity": "high",
+       "evidence": "SSO must go through central campus IT, which runs an 8-week change-request queue.",
+       "mitigation": "Submit the SSO change request this week and confirm the IT queue date against a mid-July launch."
+      },
+      {
+       "risk": "Union notice and training scheduling not yet addressed",
+       "domain": "Data & compliance",
+       "severity": "high",
+       "evidence": "Contract requires 60 days' notice before workflow changes (about mid-May); no union conversation held yet.",
+       "mitigation": "Engage HR and labor relations now to define workflow changes and send formal notice by mid-May."
+      },
+      {
+       "risk": "Reduced advisor schedules in July",
+       "domain": "Change readiness & training",
+       "evidence": "Many advisors on reduced summer schedules; training plan not yet locked down.",
+       "mitigation": "Finalize June role-based sessions, recordings for absent staff, and a staffed support channel for launch."
+      },
+      {
+       "risk": "Day-to-day lead has only half time for the project",
+       "domain": "Timeline & resourcing",
+       "severity": "medium",
+       "evidence": "Director of Advising Operations estimated at about half time through launch.",
+       "mitigation": "Confirm backfill or protected time for the director and name an IT and registrar liaison."
+      },
+      {
+       "risk": "LMS and real-time data feasibility unknown",
+       "domain": "Integrations",
+       "severity": "medium",
+       "evidence": "LMS feasibility unconfirmed; nightly feeds may limit at-risk flag timeliness.",
+       "mitigation": "Have IT assess LMS and real-time options; plan LMS as phase two if not simple."
+      }
+     ],
+     "next_question": {
+      "text": "Do you know whether the SSO request and the union notice both fit inside your timeline, and who on campus has the authority to approve an expedited IT change request?",
+      "domain": "Timeline & resourcing",
+      "why": "Two critical-path items (SSO queue and 60-day union notice) both depend on dates and approvals not yet confirmed."
+     },
+     "done": false,
+     "kickoff_plan": []
+    },
+    {
+     "domain_scores": [
+      {
+       "domain": "Scope & goals",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Goal: nearly all 120 advisors log in, see caseloads, use at-risk flags in launch week. Scope boundaries and out-of-scope requests not yet discussed."
+      },
+      {
+       "domain": "Integrations",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "SSO requires 8-week central IT queue plus testing, not yet started. SIS described as straightforward; LMS feasibility unconfirmed; nightly feeds likely fine for launch."
+      },
+      {
+       "domain": "Data & compliance",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Contract requires 60 days' notice before job workflow changes. Labor relations and HR not yet engaged. Privacy or regulatory reviews not yet discussed."
+      },
+      {
+       "domain": "Stakeholders & governance",
+       "risk": 2,
+       "confidence": "medium",
+       "evidence": "Executive sponsor is the Associate Provost, staying involved in major decisions. Day-to-day lead is Director of Advising Operations at about half time."
+      },
+      {
+       "domain": "Timeline & resourcing",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Mid-July go-live with little slack. Union notice and SSO queue must start by mid-May. Director's time is about 50% through launch. Summer staffing is light."
+      },
+      {
+       "domain": "Change readiness & training",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Many advisors on reduced summer schedules. Plan is June role-based sessions plus recordings, union-dependent. No support plan confirmed yet."
+      }
+     ],
+     "top_risks": [
+      {
+       "risk": "SSO and union notice not yet started; both must begin by mid-May for mid-July go-live",
+       "domain": "Timeline & resourcing",
+       "severity": "high",
+       "evidence": "8-week IT queue plus testing, and 60-day union notice; neither started. Little slack.",
+       "mitigation": "Submit SSO request and begin union/HR notice process this week, before mid-May."
+      },
+      {
+       "risk": "Required training and workflow changes may conflict with the union contract",
+       "domain": "Data & compliance",
+       "severity": "high",
+       "evidence": "Contract requires 60 days' notice before workflow changes; no formal union conversation yet.",
+       "mitigation": "Engage HR and labor relations now to define what counts as a workflow change and training terms."
+      },
+      {
+       "risk": "Summer staffing and reduced schedules may leave advisors untrained at launch",
+       "domain": "Change readiness & training",
+       "severity": "medium",
+       "evidence": "Advisors on reduced summer schedules; June training plan not finalized; support channel not defined.",
+       "mitigation": "Set June role-based sessions, recordings, and a named support channel with coverage during launch weeks."
+      },
+      {
+       "risk": "Real-time data gap may weaken at-risk flags at launch",
+       "domain": "Integrations",
+       "severity": "medium",
+       "evidence": "Nightly feeds likely for launch; real-time would help at-risk flags; LMS feasibility unconfirmed.",
+       "mitigation": "Confirm SIS and LMS data options with IT early; define a launch-ready flag design using nightly data."
+      },
+      {
+       "risk": "Day-to-day lead has only about half-time capacity",
+       "domain": "Timeline & resourcing",
+       "severity": "medium",
+       "evidence": "Director of Advising Operations will spend about half her time on the project through launch.",
+       "mitigation": "Confirm backfill or task priorities for the Director; name a backup lead for IT and union work."
+      }
+     ],
+     "next_question": {
+      "text": "Are there any privacy or regulatory reviews, such as FERPA or data-sharing approvals, that the platform must pass before student data flows into it?",
+      "domain": "Data & compliance",
+      "why": "Privacy and regulatory reviews are often unknown until late and could delay the mid-May start on SSO and data feeds."
+     },
+     "done": false,
+     "kickoff_plan": []
+    },
+    {
+     "domain_scores": [
+      {
+       "domain": "Scope & goals",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Goal is advisors logging in, seeing caseloads, using at-risk flags on real students. Full scope, phasing beyond LMS not yet detailed."
+      },
+      {
+       "domain": "Integrations",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "SIS is core; SSO needs central IT 8-week queue plus testing, not yet submitted. LMS feasibility unconfirmed; nightly feeds acceptable for launch."
+      },
+      {
+       "domain": "Data & compliance",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "FERPA-protected records; privacy office not yet contacted; review and data-sharing agreement timing unknown. Union contract requires 60 days' notice for workflow changes."
+      },
+      {
+       "domain": "Stakeholders & governance",
+       "risk": 3,
+       "confidence": "medium",
+       "evidence": "Director of Advising Operations runs project at about half-time through launch. Associate Provost sponsors and stays involved. Expedite approver for IT unconfirmed."
+      },
+      {
+       "domain": "Timeline & resourcing",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Mid-July go-live; SSO queue and union notice both must start by mid-May with little slack. Neither started yet."
+      },
+      {
+       "domain": "Change readiness & training",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "120 advisors, many on reduced summer schedules. Union training requirements not yet discussed. Training plan is an instinct, not locked in."
+      }
+     ],
+     "top_risks": [
+      {
+       "risk": "Union 60-day notice and SSO 8-week queue not yet started, leaving little slack for a mid-July go-live",
+       "domain": "Timeline & resourcing",
+       "severity": "high",
+       "evidence": "Both must start by mid-May; neither has been started; SSO also needs testing time.",
+       "mitigation": "Send union notice and SSO technical request this week; confirm HR/labor relations owner."
+      },
+      {
+       "risk": "Privacy review could delay any data flow to the platform",
+       "domain": "Data & compliance",
+       "severity": "high",
+       "evidence": "Platform holds FERPA records; privacy office not contacted; review length unknown.",
+       "mitigation": "Contact privacy office now; share security docs, FERPA language, sample DSA; get review timeline."
+      },
+      {
+       "risk": "Summer advisor availability may limit training and launch engagement",
+       "domain": "Change readiness & training",
+       "severity": "medium",
+       "evidence": "Advisors on reduced summer schedules; June training plan is an instinct, union training terms unknown.",
+       "mitigation": "Build role-based June sessions plus recordings after union agreement; set launch-week support channel."
+      },
+      {
+       "risk": "Half-time day-to-day lead may be stretched across a major change",
+       "domain": "Stakeholders & governance",
+       "risk_level": "medium",
+       "severity": "medium",
+       "evidence": "Director of Advising Operations gives about half her time through launch.",
+       "mitigation": "Confirm backfill or support from IT and registrar; name a decision-maker for expedites."
+      },
+      {
+       "risk": "LMS and real-time data needs unconfirmed, may weaken at-risk flags at launch",
+       "domain": "Integrations",
+       "severity": "medium",
+       "evidence": "Nightly feeds acceptable for launch; real-time desired but LMS feasibility unknown.",
+       "mitigation": "Phase LMS after launch; confirm SIS data latency needed for flags."
+      }
+     ],
+     "next_question": {
+      "text": "{\"text\": \"Who in the privacy office should we contact, and do they have a standard review checklist or timeline you can share with us?\", \"domain\": \"Data & compliance\", \"why\": \"Privacy review length is unknown and gates any data flow; knowing the owner and steps lets us plan the June-to-July window.\"}, \"done\": false, \"kickoff_plan\": []}",
+      "domain": "Scope & goals",
+      "why": ""
+     }
+    },
+    {
+     "domain_scores": [
+      {
+       "domain": "Scope & goals",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Goal: advisors log in, see caseloads, use at-risk flags on real students at launch. Scope boundaries and out-of-scope requests not yet discussed."
+      },
+      {
+       "domain": "Integrations",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "SIS core, assumed straightforward. LMS feasibility unconfirmed, maybe phase two. SSO needs central IT 8-week queue plus testing. Nightly feeds acceptable for launch."
+      },
+      {
+       "domain": "Data & compliance",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "FERPA records involved. Privacy office not yet contacted; no named contact, review length and DSA timeline unknown. Union 60-day workflow-change notice not yet started."
+      },
+      {
+       "domain": "Stakeholders & governance",
+       "risk": 3,
+       "confidence": "medium",
+       "evidence": "Associate Provost is executive sponsor staying through decisions. Director of Advising Ops runs day to day at about half time. CIO/CAG expedite authority unconfirmed."
+      },
+      {
+       "domain": "Timeline & resourcing",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Mid-July go-live has little slack: 8-week SSO queue and 60-day union notice both must start by mid-May. Neither started. Summer staffing reduced."
+      },
+      {
+       "domain": "Change readiness & training",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Advisors on reduced summer schedules. Plan: June role-based training, recordings, union coordination still pending. No formal union conversation yet."
+      }
+     ],
+     "top_risks": [
+      {
+       "risk": "Union 60-day notice and SSO 8-week queue must start by mid-May; neither started",
+       "domain": "Timeline & resourcing",
+       "severity": "high",
+       "evidence": "Both have little slack for a mid-July go-live; SSO also needs testing time.",
+       "mitigation": "Submit SSO request and union notice this week; confirm CIO/CAG expedite authority as a backup."
+      },
+      {
+       "risk": "",
+       "domain": "Data & compliance",
+       "severity": "high",
+       "evidence": "Privacy office not yet contacted; no named contact or review checklist.",
+       "mitigation": "Contact privacy office this week; send security docs and DSA template with first request."
+      },
+      {
+       "risk": "Summer reduced schedules may limit advisor training and launch engagement",
+       "domain": "Change readiness & training",
+       "severity": "medium",
+       "evidence": "Advisors on reduced summer schedules; June training plan depends on union agreement.",
+       "mitigation": "Bring HR and labor relations in early; schedule June sessions and recordings with union sign-off."
+      },
+      {
+       "risk": "Director of Advising Ops at ~50% time may be a capacity bottleneck",
+       "domain": "Stakeholders & governance",
+       "severity": "medium",
+       "evidence": "Project takes about half of her time through launch.",
+       "mitigation": "Confirm backfill or a named IT/registrar support lead; define decision rights."
+      },
+      {
+       "risk": "LMS integration may slip to phase two, weakening at-risk flags",
+       "domain": "Integrations",
+       "severity": "medium",
+       "evidence": "Real-time data would help at-risk flags; nightly feeds acceptable for launch.",
+       "mitigation": "Have IT confirm LMS feasibility and define phase-two scope and timing."
+      }
+     ],
+     "next_question": {
+      "text": "Beyond the platform itself, are there any requests you expect to add to scope before or during launch, such as extra reports, other departments, or custom workflows?",
+      "domain": "Scope & goals",
+      "why": "Scope & goals has only low-confidence coverage; uncontrolled additions are a common launch risk."
+     },
+     "done": false,
+     "kickoff_plan": []
+    },
+    {
+     "done": true,
+     "domain_scores": [
+      {
+       "domain": "Scope & goals",
+       "risk": 3,
+       "confidence": "medium",
+       "evidence": "Goal is launch where nearly all 120 advisors log in, see caseloads, and use at-risk flags on real students. Scope beyond that, and any out-of-scope requests, were not discussed."
+      },
+      {
+       "domain": "Integrations",
+       "risk": 3,
+       "confidence": "medium",
+       "evidence": "SIS is core and expected to be straightforward. LMS feasibility unconfirmed, possibly phase two. Nightly feeds likely fine for launch. SSO needs central IT's 8-week queue, not yet submitted."
+      },
+      {
+       "domain": "Data & compliance",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "FERPA-protected records need privacy and security review before data flows. Privacy office not yet contacted, no named contact, review length unknown. Union contract requires 60-day notice for workflow changes, not yet started."
+      },
+      {
+       "domain": "Stakeholders & governance",
+       "risk": 3,
+       "confidence": "medium",
+       "evidence": "Associate Provost is executive sponsor and stays involved in major decisions. Day-to-day lead is Director of Advising Operations at about 50% time. IT, registrar, HR, labor relations, privacy office not yet engaged. CIO expedite authority unconfirmed."
+      },
+      {
+       "domain": "Timeline & resourcing",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Mid-July go-live fits only on paper with little slack. SSO 8-week queue and 60-day union notice both must start by mid-May, and neither has started. Lead at 50% time."
+      },
+      {
+       "domain": "Change readiness & training",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Many advisors on reduced summer schedules. Plan is June role-based sessions plus recordings, union agreement on training time not yet discussed. No plan locked down. Staff turnover not discussed."
+      }
+     ],
+     "top_risks": [
+      {
+       "risk": "SSO and union notice not yet started; both need to begin by mid-May for a mid-July go-live",
+       "domain": "Timeline & resourcing",
+       "severity": "high",
+       "evidence": "8-week IT change queue plus extra testing, and 60-day union notice. Neither has been started.",
+       "mitigation": "Submit SSO request and union notice this week, before mid-May deadline. Confirm HR and labor relations involvement immediately."
+      },
+      {
+       "risk": "Review length and data-sharing agreement timing unknown; privacy office not yet contacted.",
+       "domain": "Data & compliance",
+       "severity": "high",
+       "evidence": "Platform holds FERPA records. No named privacy contact. Review duration unknown.",
+       "mitigation": "Contact privacy office this week. Send security documentation, FERPA language, and sample DSA with first request."
+      },
+      {
+       "risk": "Advisors on reduced summer schedules may miss training; union terms for required training unknown.",
+       "domain": "Change readiness & training",
+       "severity": "high",
+       "evidence": "Plan is June sessions plus recordings. Union has not been consulted on training time.",
+       "mitigation": "Include training schedule in union notice discussion. Offer multiple session times and recordings. Plan a July support channel."
+      },
+      {
+       "risk": "Director at about 50% time carries day-to-day load across IT, privacy, HR, and training.",
+       "domain": "Stakeholders & governance",
+       "severity": "medium",
+       "evidence": "Lead at about 50% time. CIO or change advisory group expedite approval unconfirmed.",
+       "mitigation": "Confirm backup lead and expedite decision-maker. Sponsor to unblock cross-department requests."
+      },
+      {
+       "risk": "Nightly feeds may limit at-risk flag timeliness; LMS may slip to phase two.",
+       "domain": "Integrations",
+       "severity": "medium",
+       "evidence": "Nightly feeds likely fine for launch, but real-time would help at-risk flags. LMS feasibility unconfirmed.",
+       "mitigation": "Confirm SIS feed type and LMS feasibility with IT early. Define phase-two scope and launch flag expectations."
+      }
+     ],
+     "kickoff_plan": [
+      {
+       "week": "Week 1",
+       "action": "Send SSO technical requirements to central IT and submit the 8-week change request. Confirm who can approve any expedite.",
+       "owner": "Director of Advising Operations with campus IT"
+      },
+      {
+       "week": "Week 1",
+       "action": "Contact privacy office for named reviewer and checklist. Send security documentation, FERPA school-official language, and sample data-sharing agreement.",
+       "owner": "Associate Provost (sponsor) with Director of Advising Operations"
+      },
+      {
+       "week": "Week 1-2",
+       "action": "Engage HR and labor relations to define what counts as a workflow change. Prepare 60-day union notice and include June training terms, to be issued by mid-May.",
+       "owner": "Associate Provost with HR and labor relations"
+      },
+      {
+       "week": "Week 2-3",
+       "action": "Confirm SIS feed type (nightly vs. real-time) and LMS feasibility. Document phase-one vs. phase-two integration scope.",
+       "owner": "Director of Advising Operations with IT and registrar"
+      },
+      {
+       "week": "Week 3-4",
+       "action": "Draft June training plan: role-based sessions at varied times, recordings for absent staff, and a named support channel for July. Confirm a backup project lead.",
+       "owner": "Director of Advising Operations"
+      },
+      {
+       "week": "Week 4",
+       "action": "Hold a readiness checkpoint against the mid-May notice and SSO deadlines. Re-score risks and confirm go-live date or contingency.",
+       "owner": "Associate Provost (sponsor) with project team"
+      }
+     ],
+     "next_question": {
+      "text": "If the privacy review or SSO queue runs past mid-July, what is your fallback: a delayed go-live, a pilot with a subset of advisors, or a later date in the fall?",
+      "domain": "Timeline & resourcing",
+      "why": "Two gating items have unknown durations and little slack, so the kickoff needs an agreed contingency decision."
+     }
+    }
+   ]
+  }
+ ]
+}

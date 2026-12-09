@@ -1,0 +1,1649 @@
+{
+ "version": "v3",
+ "model": "claude-haiku-5-5",
+ "copilot_tokens": {
+  "input": 53225,
+  "output": 22889
+ },
+ "sessions": [
+  {
+   "client_id": "harborview",
+   "name": "Harborview Senior Living",
+   "profile": "Operator of 11 assisted-living communities, about 1,400 staff. Implementing a staff scheduling and time-and-attendance platform.",
+   "contact_role": "Chief Operating Officer",
+   "turns": [
+    {
+     "question": "Who will run this project day to day, and roughly how much of their time will it get?",
+     "domain": "Stakeholders & governance",
+     "why": "Day-to-day ownership and dedicated time are the most common hidden risks in implementations, and they set the baseline for every other domain.",
+     "answer": "I'll be the executive sponsor, and I'm planning to name one of my operations directors as the day-to-day lead. Realistically I'd expect them to give this about half their time, and I'm open to your view on what's needed. We'll also need someone from payroll involved, since our pay rules have to be set up correctly. The community managers will be part of rollout and training, but they're also supporting our EHR implementation over the same period, so I'd want to understand how much of their time you'd need and when."
+    },
+    {
+     "question": "Roughly how many hours a week would the community managers need to give us during rollout, and which weeks overlap most with the EHR go-live?",
+     "domain": "Timeline & resourcing",
+     "why": "Sizing the EHR overlap is needed to judge whether training and rollout can land without collapsing into EHR work.",
+     "answer": "Both projects run over the same six months and draw on the same community managers, so I'd rather not guess at weeks from memory. I'll get the EHR go-live schedule by community and share it with you. What I need from you is an estimate of manager hours per week by phase (setup, training, go-live) so we can line it up against the EHR plan and avoid stacking both on the same community in the same weeks. If you can keep manager time light during configuration and concentrate it in training and go-live, that would help us sequence things."
+    },
+    {
+     "question": "Once you share the EHR go-live schedule, I'll give you manager hours by phase. Before that: which systems must this platform connect to, and can they support real-time integration, file exports, or single sign-on?",
+     "domain": "Integrations",
+     "why": "Integrations are unexplored and could drive timeline and manager effort as much as the EHR overlap.",
+     "answer": "The must-have connection is to our outside payroll company, so approved hours, differentials, and overtime flow to them cleanly. I expect a file export is the realistic option there, and I'll confirm their formats with our payroll contact. The new EHR is a possible later connection, such as census-based staffing, but I wouldn't make it a day-one requirement while it's still being rolled out. Single sign-on would be nice to have, and I'll check with IT on what we support. Because three of our communities have unreliable internet, I'd want to know how your platform handles clock-ins when a site is offline, rather than counting on real-time connections everywhere."
+    },
+    {
+     "question": "Are there any labor agreements, union contracts, or state labor rules (like meal break or overtime rules) that affect how schedules and time punches must work?",
+     "domain": "Data & compliance",
+     "why": "Pay rules and labor agreements drive configuration and may constrain workflow changes; not yet covered.",
+     "answer": "I'm not aware of any union contracts affecting scheduling, but I'll confirm with HR and send you anything that applies, including state meal break and overtime rules for each community. What I do know is that our differentials, overtime rules, and exceptions live in a spreadsheet that our payroll company's clerk maintains, and she's the one who knows the exceptions. I'd like to get her involved early to document those rules, so we configure the platform from a written source rather than from memory. Can you tell me how you usually capture and test pay rules during setup?"
+    },
+    {
+     "question": "Who on your side owns the day-to-day scheduling decisions for each community today, and will that person be available for design and testing?",
+     "domain": "Stakeholders & governance",
+     "why": "Covers the stakeholder domain more deeply and checks whether business owners for scheduling rules are identified, since governance is still only partly covered.",
+     "answer": "In most communities, the community manager makes the final call on scheduling, often with a department lead or designee building the schedules day to day. I'd want to confirm that by community rather than assume it's uniform. For design and testing, I'd rather involve a small group of two or three managers or schedulers than all eleven, ideally including one from a rural site so we test the offline clock-in issue early. Their availability depends on the EHR schedule, so I'll fold that into the go-live dates I'm getting you."
+    },
+    {
+     "question": "Which of your communities have any scheduling decisions that differ from the standard community-manager model, and what does the EHR go-live timing look like for each?",
+     "domain": "Timeline & resourcing",
+     "why": "Confirms scheduling ownership by community and gives the EHR dates needed to sequence manager time.",
+     "answer": "I don't have a community-by-community view of exceptions to the manager-led model yet. I'll confirm that with my operations directors and send it along with the EHR go-live dates, so you get both in one package rather than piecemeal. The one thing I'd flag now is that the three rural communities should be treated as their own group for planning, since their offline clock-in needs may shape both the design and the timing. Once you have the schedule, I'd like your view on which communities to pilot first."
+    },
+    {
+     "question": "Does the executive sponsor role stay with you through go-live, and does the operations director at 50% time have any other major commitments in the next six months?",
+     "domain": "Stakeholders & governance",
+     "why": "Sponsor continuity and lead capacity are key risks not yet confirmed, and the 50% lead time may conflict with EHR work.",
+     "answer": "Yes, I'll stay on as executive sponsor through go-live and into stabilization. I haven't named the operations director yet, so I can't tell you what else is on their plate. Before I name someone, I'll check their other commitments, including any role in the EHR rollout, and make sure the half-time is protected. I'll let you know who it is once that's settled."
+    },
+    {
+     "question": "Once you've named the operations director, could you share their other commitments for the next six months, including any role in the EHR rollout?",
+     "domain": "Timeline & resourcing",
+     "why": "Confirms whether the 50% time commitment is realistic and whether EHR duties will compete with this project.",
+     "answer": "Yes, I'll share that once I've named someone. I'd rather make the choice with their EHR role and other commitments in view, so we don't put the project on someone who's already stretched. I'll send you the name, their other commitments, and how I'm protecting the half-time, along with the EHR go-live dates and the community exceptions list. If you've seen this role go wrong at other customers, I'd like to hear what you'd watch for."
+    }
+   ],
+   "steps": [
+    {
+     "domain_scores": [
+      {
+       "domain": "Scope & goals",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Client is COO of 11 assisted-living communities, ~1,400 staff, implementing scheduling and time-and-attendance platform. Goals and scope not yet discussed."
+      },
+      {
+       "domain": "Integrations",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed. Unknown what systems the platform must connect to, such as payroll or HR."
+      },
+      {
+       "domain": "Data & compliance",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed. Unknown privacy, labor-law, or regulatory review requirements."
+      },
+      {
+       "domain": "Stakeholders & governance",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Client is COO, sponsor role implied but not confirmed. Day-to-day owner and sponsor continuity unknown."
+      },
+      {
+       "domain": "Timeline & resourcing",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed. Go-live date, busy season, and project staffing unknown."
+      },
+      {
+       "domain": "Change readiness & training",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed. Unknown how 1,400 staff will adopt and be trained."
+      }
+     ],
+     "top_risks": [],
+     "next_question": {
+      "text": "Who will run this project day to day, and roughly how much of their time will it get?",
+      "domain": "Stakeholders & governance",
+      "why": "Day-to-day ownership and dedicated time are the most common hidden risks in implementations, and they set the baseline for every other domain."
+     },
+     "done": false
+    },
+    {
+     "domain_scores": [
+      {
+       "domain": "Stakeholders & governance",
+       "risk": 3,
+       "confidence": "medium",
+       "evidence": "COO will be executive sponsor; ops director as day-to-day lead at about half time; payroll involvement planned."
+      },
+      {
+       "domain": "Timeline & resourcing",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Day-to-day lead expected at about 50% time. Community managers also supporting a concurrent EHR implementation."
+      },
+      {
+       "domain": "Scope & goals",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Unknown. Client has not yet described goals or scope boundaries."
+      },
+      {
+       "domain": "Integrations",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Unknown. Systems to connect (payroll, EHR, others) not yet discussed in detail."
+      },
+      {
+       "domain": "Data & compliance",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Unknown. Pay-rule accuracy mentioned; privacy or labor compliance not yet discussed."
+      },
+      {
+       "domain": "Change readiness & training",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Community managers are doing rollout and training while supporting EHR implementation over the same period."
+      }
+     ],
+     "top_risks": [
+      {
+       "risk": "Community managers overloaded by concurrent EHR implementation",
+       "domain": "Change readiness & training",
+       "severity": "high",
+       "evidence": "Community managers support rollout and training while also supporting EHR implementation over the same period.",
+       "mitigation": "Map their time by week across both projects and sequence training around EHR milestones."
+      },
+      {
+       "risk": "Day-to-day lead only at about half time",
+       "domain": "Timeline & resourcing",
+       "severity": "medium",
+       "evidence": "Ops director expected to give the project about half their time; client open to our view.",
+       "mitigation": "Agree a time commitment and backfill plan for the lead before kickoff."
+      },
+      {
+       "risk": "Payroll pay-rule setup needs dedicated involvement",
+       "domain": "Data & compliance",
+       "severity": "medium",
+       "evidence": "Payroll involvement needed because pay rules must be set up correctly.",
+       "mitigation": "Name a payroll owner early and schedule pay-rule workshops before configuration."
+      }
+     ],
+     "next_question": {
+      "text": "Roughly how many hours a week would the community managers need to give us during rollout, and which weeks overlap most with the EHR go-live?",
+      "domain": "Timeline & resourcing",
+      "why": "Sizing the EHR overlap is needed to judge whether training and rollout can land without collapsing into EHR work."
+     },
+     "done": false
+    },
+    {
+     "domain_scores": [
+      {
+       "domain": "Timeline & resourcing",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Day-to-day lead expected at ~50% time; community managers shared with EHR implementation over same six months. Manager hours by phase not yet estimated; EHR schedule pending."
+      },
+      {
+       "domain": "Stakeholders & governance",
+       "risk": 2,
+       "confidence": "medium",
+       "evidence": "COO will be executive sponsor. Ops director as day-to-day lead. Payroll involvement planned for pay rule setup."
+      },
+      {
+       "domain": "Scope & goals",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Goals not yet discussed in detail. Scope known only as scheduling and time-and-attendance across 11 communities, ~1,400 staff."
+      },
+      {
+       "domain": "Integrations",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed. Payroll is involved and EHR is a parallel project; connection requirements unknown."
+      },
+      {
+       "domain": "Data & compliance",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed. Pay rules must be set up correctly; no privacy or labor-compliance review mentioned yet."
+      },
+      {
+       "domain": "Change readiness & training",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Community managers will take part in rollout and training, but change readiness and staff turnover not yet discussed."
+      }
+     ],
+     "top_risks": [
+      {
+       "risk": "Community managers over-committed across EHR and scheduling rollouts in the same six months",
+       "domain": "Timeline & resourcing",
+       "severity": "high",
+       "evidence": "Both projects draw on the same managers over the same period; EHR go-live schedule not yet shared.",
+       "mitigation": "Get EHR schedule by community; sequence scheduling go-lives to avoid EHR weeks; cap manager hours per week."
+      },
+      {
+       "risk": "Day-to-day lead only at ~50% time",
+       "domain": "Timeline & resourcing",
+       "severity": "medium",
+       "evidence": "COO expects ops director to give the project about half their time.",
+       "mitigation": "Confirm lead's time commitment and backfill plan; we will recommend a hours-per-week estimate."
+      }
+     ],
+     "next_question": {
+      "text": "Once you share the EHR go-live schedule, I'll give you manager hours by phase. Before that: which systems must this platform connect to, and can they support real-time integration, file exports, or single sign-on?",
+      "domain": "Integrations",
+      "why": "Integrations are unexplored and could drive timeline and manager effort as much as the EHR overlap."
+     },
+     "done": false,
+     "kickoff_plan": []
+    },
+    {
+     "domain_scores": [
+      {
+       "domain": "Scope & goals",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Goals not yet discussed in detail; COO sponsor. Unknown what success looks like or which modules are in scope."
+      },
+      {
+       "domain": "Integrations",
+       "risk": 3,
+       "confidence": "medium",
+       "evidence": "Payroll export is must-have (file export expected). EHR connection possibly later. SSO nice-to-have, IT to confirm. Three sites have unreliable internet; offline clock-in handling is an open question."
+      },
+      {
+       "domain": "Data & compliance",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed. Unknown whether privacy or labor-rule reviews are needed. Pay rules must be configured correctly per payroll."
+      },
+      {
+       "domain": "Stakeholders & governance",
+       "risk": 2,
+       "confidence": "medium",
+       "evidence": "COO is executive sponsor. Operations director as day-to-day lead, about half time. Payroll contact involved. Community managers in rollout."
+      },
+      {
+       "domain": "Timeline & resourcing",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Six-month overlap with EHR rollout drawing on same community managers. Lead at ~50% time. EHR go-live schedule not yet shared."
+      },
+      {
+       "domain": "Change readiness & training",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Community managers will train staff but are stretched by EHR. Staff turnover and new-hire training not yet discussed."
+      }
+     ],
+     "top_risks": [
+      {
+       "risk": "Community managers overloaded by concurrent EHR rollout",
+       "domain": "Timeline & resourcing",
+       "severity": "high",
+       "evidence": "Both projects run over same six months, same managers, same communities.",
+       "mitigation": "Share EHR schedule; stagger go-lives by community; agree manager hours per phase before kickoff."
+      },
+      {
+       "risk": "Offline clock-ins at three unreliable-internet sites",
+       "domain": "Integrations",
+       "severity": "high",
+       "evidence": "Client says three communities have unreliable internet and does not want to rely on real-time connections.",
+       "mitigation": "Confirm offline clock-in capture and sync behavior with vendor; test at those sites before go-live."
+      },
+      {
+       "risk": "Payroll file export formats and pay-rule accuracy",
+       "domain": "Integrations",
+       "severity": "medium",
+       "evidence": "Approved hours, differentials and overtime must flow cleanly to outside payroll; formats not yet confirmed.",
+       "mitigation": "Get payroll provider's file spec early; run parallel pay cycle before go-live."
+      },
+      {
+       "risk": "Day-to-day lead at only ~50% time",
+       "domain": "Timeline & resourcing",
+       "severity": "medium",
+       "evidence": "Operations director expected to give about half their time.",
+       "mitigation": "Size the lead's role against the plan; confirm backfill or time protection."
+      }
+     ],
+     "next_question": {
+      "text": "Are there any labor agreements, union contracts, or state labor rules (like meal break or overtime rules) that affect how schedules and time punches must work?",
+      "domain": "Data & compliance",
+      "why": "Pay rules and labor agreements drive configuration and may constrain workflow changes; not yet covered."
+     },
+     "done": false
+    },
+    {
+     "domain_scores": [
+      {
+       "domain": "Scope & goals",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Client has not described goals or success criteria yet; scope limited to scheduling and time-and-attendance so far."
+      },
+      {
+       "domain": "Integrations",
+       "risk": 3,
+       "confidence": "medium",
+       "evidence": "Payroll file export is must-have; EHR connection later; SSO nice-to-have pending IT; three sites have unreliable internet needing offline clock-ins."
+      },
+      {
+       "domain": "Data & compliance",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Client will confirm state meal break and overtime rules per community with HR; union/contract status unconfirmed."
+      },
+      {
+       "domain": "Stakeholders & governance",
+       "risk": 2,
+       "confidence": "medium",
+       "evidence": "COO is executive sponsor; operations director as day-to-day lead at about half time; payroll involved; payroll clerk owns pay rule spreadsheet."
+      },
+      {
+       "domain": "Timeline & resourcing",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Six-month overlap with EHR rollout; same community managers; lead time about half-time; manager hours by phase not yet estimated; EHR schedule pending."
+      },
+      {
+       "domain": "Change readiness & training",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Community managers will train and roll out while supporting EHR; staff turnover and training of new hires not yet discussed."
+      }
+     ],
+     "top_risks": [
+      {
+       "risk": "Community managers overloaded by concurrent EHR and scheduling rollouts",
+       "domain": "Timeline & resourcing",
+       "severity": "high",
+       "evidence": "Same managers, same six months; EHR go-live schedule not yet shared; manager hours per phase not yet estimated.",
+       "mitigation": "Get EHR schedule by community; stagger go-lives so no site hits both in the same weeks; set manager hour caps per phase."
+      },
+      {
+       "risk": "Pay rules undocumented and held by outside payroll clerk",
+       "domain": "Data & compliance",
+       "severity": "high",
+       "evidence": "Differentials, overtime rules and exceptions live in a spreadsheet; clerk knows the exceptions.",
+       "mitigation": "Have clerk document all rules in writing before configuration; build a pay-rule test script from that document."
+      },
+      {
+       "risk": "Unreliable internet at three communities",
+       "domain": "Integrations",
+       "severity": "medium",
+       "evidence": "Three of eleven communities have unreliable internet; client wants offline clock-in handling.",
+       "mitigation": "Confirm offline clock-in and later sync behavior with vendor; test at the three sites before go-live."
+      },
+      {
+       "risk": "Unknown state and union labor rules per community",
+       "domain": "Data & compliance",
+       "severity": "medium",
+       "evidence": "Client believes no union contracts affect scheduling but will confirm with HR; state meal and overtime rules pending.",
+       "mitigation": "Obtain HR confirmation and state rules for each community before design sign-off."
+      }
+     ],
+     "next_question": {
+      "text": "Who on your side owns the day-to-day scheduling decisions for each community today, and will that person be available for design and testing?",
+      "domain": "Stakeholders & governance",
+      "why": "Covers the stakeholder domain more deeply and checks whether business owners for scheduling rules are identified, since governance is still only partly covered."
+     },
+     "done": false,
+     "kickoff_plan": []
+    },
+    {
+     "domain_scores": [
+      {
+       "domain": "Scope & goals",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Goals and scope boundaries not yet discussed beyond payroll export, offline clock-in, and optional EHR connection; out-of-scope requests unknown."
+      },
+      {
+       "domain": "Integrations",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Payroll file export is must-have; EHR is later, not day-one; SSO is nice-to-have pending IT. Three rural sites have unreliable internet, so offline clock-in is required."
+      },
+      {
+       "domain": "Data & compliance",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Pay rules sit in a spreadsheet maintained by payroll company clerk who knows the exceptions. State meal/overtime rules per community not yet received."
+      },
+      {
+       "domain": "Stakeholders & governance",
+       "risk": 3,
+       "confidence": "medium",
+       "evidence": "COO is executive sponsor; operations director as day-to-day lead at ~50% time; payroll involved. Sponsor tenure through go-live not confirmed."
+      },
+      {
+       "domain": "Timeline & resourcing",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Six-month overlap with EHR rollout drawing on same community managers; EHR go-live schedule not yet shared; manager hours not yet estimated."
+      },
+      {
+       "domain": "Change readiness & training",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Community managers make final scheduling calls, varying by site (to confirm). Training plan, staff turnover, and new-hire training not yet discussed."
+      }
+     ],
+     "top_risks": [
+      {
+       "risk": "Community managers stretched by concurrent EHR rollout",
+       "domain": "Timeline & resourcing",
+       "severity": "high",
+       "evidence": "Same six-month window and same managers; EHR go-live schedule not yet shared.",
+       "mitigation": "Get EHR schedule by community; sequence platform training and go-live away from EHR go-live weeks."
+      },
+      {
+       "risk": "Offline clock-in failure at three rural sites",
+       "domain": "Integrations",
+       "severity": "high",
+       "evidence": "Three communities have unreliable internet; client wants offline clock-in handling.",
+       "mitigation": "Confirm offline punch capture and sync behavior; include a rural site in early testing."
+      },
+      {
+       "risk": "Pay rules undocumented and held by outside clerk",
+       "domain": "Data & compliance",
+       "severity": "medium",
+       "evidence": "Differentials and overtime exceptions live in a spreadsheet; clerk knows the exceptions.",
+       "mitigation": "Involve payroll clerk early to write rules down before configuration."
+      },
+      {
+       "risk": "Unverified labor and state rules",
+       "domain": "Data & compliance",
+       "severity": "medium",
+       "evidence": "Union status not confirmed; state meal break and overtime rules per community still to come from HR.",
+       "mitigation": "Obtain HR confirmation and per-state rules before design sign-off."
+      }
+     ],
+     "next_question": {
+      "text": "Which of your communities have any scheduling decisions that differ from the standard community-manager model, and what does the EHR go-live timing look like for each?",
+      "domain": "Timeline & resourcing",
+      "why": "Confirms scheduling ownership by community and gives the EHR dates needed to sequence manager time."
+     },
+     "done": false
+    },
+    {
+     "domain_scores": [
+      {
+       "domain": "Scope & goals",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Client has not yet described goals or success criteria beyond scheduling and time-and-attendance; scope boundaries not discussed."
+      },
+      {
+       "domain": "Integrations",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Payroll file export is must-have; EHR connection deferred; SSO nice-to-have pending IT. Three rural sites have unreliable internet, offline clock-in needs unresolved."
+      },
+      {
+       "domain": "Data & compliance",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "State meal break and overtime rules per community promised but not yet received; union contract status unconfirmed with HR. Privacy review not discussed."
+      },
+      {
+       "domain": "Stakeholders & governance",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "COO is executive sponsor; ops director lead at ~50% time. Payroll clerk holds undocumented exception rules. Scheduling ownership and exceptions by community not yet confirmed."
+      },
+      {
+       "domain": "Timeline & resourcing",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Six-month overlap with EHR rollout drawing on the same community managers; EHR go-live dates not yet shared; manager hours not estimated."
+      },
+      {
+       "domain": "Change readiness & training",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Managers will do training while supporting EHR; plan is a small design group of 2-3 managers including one rural site. Staff turnover and new-hire training not discussed."
+      }
+     ],
+     "top_risks": [
+      {
+       "risk": "Community managers overloaded by concurrent EHR rollout across the same six months",
+       "domain": "Timeline & resourcing",
+       "severity": "high",
+       "evidence": "Managers support EHR while being rollout and training participants; EHR go-live schedule not yet shared.",
+       "mitigation": "Get EHR go-live dates by community; stagger platform pilots away from EHR go-lives; cap manager hours per week."
+      },
+      {
+       "risk": "Offline clock-in at three rural communities may force design or timing changes",
+       "domain": "Integrations",
+       "severity": "high",
+       "evidence": "Three communities have unreliable internet; client wants offline behavior explained rather than assumed real-time.",
+       "mitigation": "Confirm offline clock-in and sync behavior early; include a rural site in design and testing."
+      },
+      {
+       "risk": "Pay rules and exceptions undocumented, held by outside payroll clerk",
+       "domain": "Data & compliance",
+       "severity": "high",
+       "evidence": "Differentials, overtime rules, and exceptions live in a spreadsheet; clerk knows the exceptions.",
+       "mitigation": "Engage payroll clerk early to document rules in writing before configuration; build test cases from them."
+      },
+      {
+       "risk": "Scheduling ownership and exceptions differ by community, unconfirmed",
+       "domain": "Stakeholders & governance",
+       "severity": "medium",
+       "evidence": "Community manager usually decides, but client has no community-by-community view yet.",
+       "mitigation": "Operations directors to confirm per-community scheduling model with the go-live package."
+      },
+      {
+       "risk": "Labor and state rules (meal breaks, overtime, union status) not yet confirmed",
+       "domain": "Data & compliance",
+       "severity": "medium",
+       "evidence": "Client will confirm with HR; no union contract confirmed yet, state rules per community pending.",
+       "mitigation": "Obtain HR confirmation and state rule summaries per community before design sign-off."
+      }
+     ],
+     "next_question": {
+      "text": "Does the executive sponsor role stay with you through go-live, and does the operations director at 50% time have any other major commitments in the next six months?",
+      "domain": "Stakeholders & governance",
+      "why": "Sponsor continuity and lead capacity are key risks not yet confirmed, and the 50% lead time may conflict with EHR work."
+     },
+     "done": false,
+     "kickoff_plan": []
+    },
+    {
+     "domain_scores": [
+      {
+       "domain": "Scope & goals",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Client wants a staff scheduling and time-and-attendance platform; outside scope requests and detailed goals not yet discussed. Unknown."
+      },
+      {
+       "domain": "Integrations",
+       "risk": 3,
+       "confidence": "medium",
+       "evidence": "Payroll file export is the realistic must-have; EHR connection is later; SSO nice-to-have pending IT. Offline clock-in needed at three rural sites, behavior not yet confirmed by vendor answer."
+      },
+      {
+       "domain": "Data & compliance",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "State meal break and overtime rules and any union contracts not yet confirmed; HR will send them. Privacy reviews not discussed. Unknown."
+      },
+      {
+       "domain": "Stakeholders & governance",
+       "risk": 3,
+       "confidence": "medium",
+       "evidence": "COO is executive sponsor through go-live and stabilization. Community manager decision model stated generally but exceptions by community not yet confirmed."
+      },
+      {
+       "domain": "Timeline & resourcing",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Day-to-day lead not yet named; expected at ~50% time. Community managers shared with EHR rollout over same six months. EHR go-live schedule not yet received."
+      },
+      {
+       "domain": "Change readiness & training",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Manager training planned around EHR load; staff turnover and new-hire training not discussed. Unknown."
+      }
+     ],
+     "top_risks": [
+      {
+       "risk": "Day-to-day lead not named and half-time commitment unprotected",
+       "domain": "Timeline & resourcing",
+       "severity": "high",
+       "evidence": "Operations director expected at ~50% time; not yet named; other commitments, including EHR roles, unchecked.",
+       "mitigation": "Name lead before kickoff; confirm written time protection and check EHR role conflicts."
+      },
+      {
+       "risk": "Community managers overloaded by concurrent EHR rollout",
+       "domain": "Timeline & resourcing",
+       "severity": "high",
+       "evidence": "Same managers support EHR implementation over the same six months; manager hours per phase not yet estimated.",
+       "mitigation": "Obtain EHR go-live schedule by community; stagger pilot and go-live away from EHR weeks."
+      },
+      {
+       "risk": "Pay rules undocumented and held by outside payroll clerk",
+       "domain": "Data & compliance",
+       "severity": "medium",
+       "evidence": "Differentials, overtime rules, and exceptions live in a spreadsheet maintained by payroll company clerk.",
+       "mitigation": "Involve payroll clerk early to write rules down before configuration."
+      },
+      {
+       "risk": "Offline clock-in at three unreliable rural sites unproven",
+       "domain": "Integrations",
+       "severity": "medium",
+       "evidence": "Three communities have unreliable internet; offline clock-in handling not yet confirmed.",
+       "mitigation": "Treat rural sites as own group; test offline clock-in in design phase with a rural site."
+      },
+      {
+       "risk": "Community-level scheduling exceptions and state labor rules unconfirmed",
+       "domain": "Data & compliance",
+       "severity": "medium",
+       "evidence": "Client will confirm exceptions to manager-led model and state meal/overtime rules and union status later.",
+       "mitigation": "Collect community-by-community exceptions and state rule sheets before design sign-off."
+      }
+     ],
+     "next_question": {
+      "text": "Once you've named the operations director, could you share their other commitments for the next six months, including any role in the EHR rollout?",
+      "domain": "Timeline & resourcing",
+      "why": "Confirms whether the 50% time commitment is realistic and whether EHR duties will compete with this project."
+     },
+     "done": false
+    },
+    {
+     "domain_scores": [
+      {
+       "domain": "Scope & goals",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Client has not described goals, success metrics, or out-of-scope requests. Scope is only partly defined by must-haves (payroll export, offline clock-in)."
+      },
+      {
+       "domain": "Integrations",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Payroll via file export expected, formats not yet confirmed. Three rural sites have unreliable internet; offline clock-in handling is an open question. EHR connection is later, SSO unconfirmed with IT."
+      },
+      {
+       "domain": "Data & compliance",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Pay rules live in a spreadsheet maintained by the payroll company's clerk. State meal break and overtime rules per community not yet provided. Privacy review not discussed."
+      },
+      {
+       "domain": "Stakeholders & governance",
+       "risk": 3,
+       "confidence": "medium",
+       "evidence": "COO is executive sponsor through go-live and stabilization. Community managers make final scheduling calls, but exceptions by community are unconfirmed. Day-to-day lead not yet named."
+      },
+      {
+       "domain": "Timeline & resourcing",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Six-month overlap with EHR rollout drawing on same community managers. Day-lead at about 50% time, not yet named and other commitments unknown. EHR go-live dates not yet shared."
+      },
+      {
+       "domain": "Change readiness & training",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Managers will train while supporting EHR. No information yet on staff turnover, training for new hires, or union/labor agreements (HR to confirm)."
+      }
+     ],
+     "top_risks": [
+      {
+       "risk": "Day-to-day lead may be overstretched or unnamed at 50% time",
+       "domain": "Timeline & resourcing",
+       "severity": "high",
+       "evidence": "Lead not named; client will check EHR role before choosing. Half-time protection not yet confirmed.",
+       "mitigation": "Name lead before design starts; confirm written time protection and EHR role overlap."
+      },
+      {
+       "domain": "Timeline & resourcing",
+       "risk": "Community managers stacked between EHR go-live and scheduling rollout",
+       "severity": "high",
+       "evidence": "Both projects run over same six months on the same managers; EHR go-live schedule not yet shared.",
+       "mitigation": "Get EHR dates by community; sequence manager time into training and go-live weeks, avoiding same-site peaks."
+      },
+      {
+       "domain": "Integrations",
+       "risk": "Rural sites lose clock-ins when offline",
+       "severity": "high",
+       "evidence": "Three communities have unreliable internet; client wants offline clock-in handling explained.",
+       "mitigation": "Confirm offline capability and sync behavior with vendor; test at a rural pilot site early."
+      },
+      {
+       "domain": "Data & compliance",
+       "risk": "Pay rules configured from memory, missing exceptions",
+       "severity": "medium",
+       "evidence": "Differentials and exceptions live in a clerk's spreadsheet; state meal/overtime rules not yet received.",
+       "mitigation": "Get payroll clerk to document rules in writing; collect state rules per community before configuration."
+      },
+      {
+       "domain": "Stakeholders & governance",
+       "risk": "Scheduling decision owners differ by community",
+       "severity": "medium",
+       "evidence": "Managers usually decide, but client has no community-by-community view of exceptions yet.",
+       "mitigation": "Obtain exceptions list from operations directors before choosing design and pilot group."
+      }
+     ],
+     "next_question": {
+      "text": "Do you have a go-live date in mind for the scheduling platform, and do you know if it falls near any busy season, holidays, or reduced-schedule periods at your communities?",
+      "domain": "Timeline & resourcing",
+      "why": "Timeline and busy-season collisions are rarely volunteered, and no go-live date or calendar constraints have been discussed yet."
+     },
+     "done": false
+    },
+    {
+     "done": true,
+     "domain_scores": [
+      {
+       "domain": "Scope & goals",
+       "risk": 3,
+       "confidence": "medium",
+       "evidence": "Goal is scheduling and time-and-attendance for 11 communities, ~1,400 staff. Pilot site and phase boundaries not yet defined; EHR-based census staffing deferred past day one."
+      },
+      {
+       "domain": "Integrations",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Payroll file export is the realistic path, formats not yet confirmed. Three rural sites have unreliable internet; offline clock-in behavior is an open question. SSO unconfirmed with IT."
+      },
+      {
+       "domain": "Data & compliance",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Pay rules, differentials and exceptions live in a payroll clerk's spreadsheet. State meal break and overtime rules per community not yet provided. Union/labor agreement status unconfirmed with HR."
+      },
+      {
+       "domain": "Stakeholders & governance",
+       "risk": 4,
+       "confidence": "high",
+       "evidence": "COO is executive sponsor through go-live and stabilization. Day-to-day lead not named; planned at ~50% time. Community exceptions to manager-led scheduling not yet mapped."
+      },
+      {
+       "domain": "Timeline & resourcing",
+       "risk": 5,
+       "confidence": "high",
+       "evidence": "Six-month overlap with EHR rollout on the same community managers. EHR go-live dates not yet shared. Operations director still unnamed with EHR role unknown."
+      },
+      {
+       "domain": "Change readiness & training",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Community managers will train while supporting EHR go-live. Design/test group of 2-3 managers planned, including one rural site. Staff turnover and new-hire training not discussed."
+      }
+     ],
+     "top_risks": [
+      {
+       "risk": "Community managers overloaded by concurrent EHR and scheduling rollouts",
+       "domain": "Timeline & resourcing",
+       "severity": "high",
+       "evidence": "Both projects run over the same six months on the same managers; EHR go-live schedule not yet shared.",
+       "mitigation": "Obtain EHR dates, then stagger scheduling go-lives so no community has both in the same weeks."
+      },
+      {
+       "risk": "Day-to-day lead not named and may be stretched by an EHR role",
+       "domain": "Stakeholders & governance",
+       "severity": "high",
+       "evidence": "Operations director planned at ~50% time; unnamed, EHR role and other commitments unknown.",
+       "mitigation": "Name the lead only after confirming EHR role and protected half-time in writing."
+      },
+      {
+       "risk": "Pay rules undocumented and held by outside payroll clerk",
+       "domain": "Data & compliance",
+       "severity": "high",
+       "evidence": "Differentials, overtime and exceptions live in a spreadsheet maintained by payroll clerk; state meal/overtime rules not yet collected.",
+       "mitigation": "Engage payroll clerk early to document rules in writing; collect state rules and labor agreement status per community before configuration."
+      },
+      {
+       "risk": "Rural sites with unreliable internet may fail clock-ins",
+       "domain": "Integrations",
+       "severity": "medium",
+       "evidence": "Three communities have unreliable internet; offline clock-in handling is a stated need.",
+       "mitigation": "Confirm offline clock-in capability and include a rural site in early design and testing."
+      },
+      {
+       "risk": "Scheduling ownership varies by community and is unmapped",
+       "domain": "Stakeholders & governance",
+       "severity": "medium",
+       "evidence": "Manager makes final call in most communities; exceptions not yet confirmed.",
+       "mitigation": "Get a community-by-community ownership map with the EHR dates."
+      }
+     ],
+     "next_question": {
+      "text": "Can you send the EHR go-live schedule by community, the community-by-community scheduling ownership list, and the named operations director with their other commitments before kickoff?",
+      "domain": "Timeline & resourcing",
+      "why": "These three inputs determine the pilot choice, manager hour plan, and whether the day-to-day lead's time is protected."
+     },
+     "kickoff_plan": [
+      {
+       "week": "Week 1",
+       "action": "Name the operations director day-to-day lead after confirming EHR role and protected ~50% time in writing",
+       "owner": "COO (executive sponsor)"
+      },
+      {
+       "week": "Week 1",
+       "action": "Share EHR go-live schedule by community and scheduling-ownership exceptions list with the vendor",
+       "owner": "COO and operations directors"
+      },
+      {
+       "week": "Week 2",
+       "action": "Engage payroll company clerk to document differentials, overtime rules and exceptions in writing; confirm payroll file export formats",
+       "owner": "Payroll lead with payroll company clerk"
+      },
+      {
+       "week": "Week 2",
+       "action": "Collect state meal break and overtime rules per community, and confirm union or labor agreement status with HR",
+       "owner": "HR lead"
+      },
+      {
+       "week": "Week 3",
+       "action": "Confirm offline clock-in behavior and SSO support; select pilot community with one rural site and staggered EHR timing",
+       "owner": "Vendor implementation lead with client IT"
+      },
+      {
+       "week": "Week 4",
+       "action": "Form design and testing group of 2-3 managers or schedulers, including one rural site; set manager hour plan by phase against EHR calendar",
+       "owner": "Day-to-day lead with community managers"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "client_id": "cobalt",
+   "name": "Cobalt Credit Union",
+   "profile": "Credit union with 22 branches and about 160,000 members. Implementing a member onboarding and digital account-opening platform.",
+   "contact_role": "SVP of Member Experience",
+   "turns": [
+    {
+     "question": "Who will run this project day to day on your side, and roughly what share of their time will it get?",
+     "domain": "Stakeholders & governance",
+     "why": "Day-to-day ownership and dedicated time are the most common hidden risks in implementations, and no domain has been covered yet.",
+     "answer": "We have a dedicated project manager who will run this day to day, and this is their primary focus, so you can treat it as close to full-time. I'm the executive sponsor, and we already have a weekly steering meeting on the calendar. Anything that needs a decision from me goes through that meeting."
+    },
+    {
+     "question": "Does your executive sponsorship stay in place through go-live, and is there a backup sponsor if your role changes?",
+     "domain": "Stakeholders & governance",
+     "why": "Sponsor continuity through go-live is a key risk that clients rarely volunteer. Confirms governance is durable.",
+     "answer": "Yes, I'll stay in place as sponsor through go-live, and I don't anticipate any change to my role. We haven't formally named a backup sponsor. I'm happy to do that, and I'll raise it at the next steering meeting so there's a named person who can make decisions if I'm out or unavailable."
+    },
+    {
+     "question": "Do you have a target go-live date yet, and does it fall near any busy season, holiday period, or reduced branch schedule?",
+     "domain": "Timeline & resourcing",
+     "why": "Go-live timing collisions are a common, unvolunteered risk, and timeline is still unassessed.",
+     "answer": "Our working target is the March date marketing has already announced for the \"new digital account opening\" campaign, so that date is fairly visible externally. I'm not aware of any holiday or reduced-branch-schedule conflicts in that window, but I'll confirm with branch operations. The one timing factor I'd flag is that our core banking vendor's upgrade is planned for next spring, and the date isn't final, so it could land close to go-live. We'll need to plan around that as we firm up the schedule."
+    },
+    {
+     "question": "Which systems does the platform need to connect to, and can they support real-time APIs, file exports, or single sign-on?",
+     "domain": "Integrations",
+     "why": "Integration capability is unknown and the core banking upgrade already adds risk; sizing the connections is the next priority.",
+     "answer": "The main integration is our core banking system, since new accounts and member records need to be created there, plus the identity verification step. I don't have the technical detail on what interfaces the core supports (real-time APIs, file exports, or SSO), so I'll have my IT lead and project manager confirm that and send it over. Since the core is being upgraded next spring, we'll also need to confirm whether the upgrade changes any of those interfaces. It would help if you could send us a list of the systems and integration methods you'd need so we can answer precisely."
+    },
+    {
+     "question": "Does the identity verification step run through a third-party vendor, and does it have to be live before an account can be opened?",
+     "domain": "Integrations",
+     "why": "Identity verification is a second integration point and its vendor and dependencies affect the timeline.",
+     "answer": "We expect identity verification to go through a third-party service, but I don't have the specific vendor or setup details, so I'll have my IT lead and our compliance team confirm what we use today and what they'd approve. And yes, verification has to be completed before an account is opened, since it has to meet our compliance rules. Compliance will also want to review every screen in that flow, so it would help to get your screens and verification flow to us early."
+    },
+    {
+     "question": "Who on your side owns member-facing change and branch staff readiness, and how will you train branch staff on the new account-opening process before launch?",
+     "domain": "Change readiness & training",
+     "why": "Change readiness is still unknown and branch staff will be affected by a 22-branch rollout.",
+     "answer": "Member-facing change sits with my team in Member Experience, and I'll work with branch operations on staff readiness. Branch staff are supportive since this means fewer paper forms, so I expect good engagement. We haven't built a detailed training plan yet, but I'd expect to have the project manager and branch operations draft one with you, likely a mix of short walkthroughs and quick-reference guides before launch. It would help if you could share what training materials and sandbox access you typically provide."
+    },
+    {
+     "question": "\n<parameter name=\"text\">Have you had any requests from your team or others for features beyond the signed scope, such as extra products, channels, or reporting?",
+     "domain": "Scope & goals",
+     "why": "",
+     "answer": "Not that I'm aware of. The scope is focused on online account opening and the member onboarding flow, and nothing beyond that has been formally requested. If extra products, channels, or reporting come up, our project manager would log them and bring them to the weekly steering meeting so we can decide on them against the timeline. It would help to know how you typically handle change requests so we can set that up from the start."
+    },
+    {
+     "question": "Are there any labor agreements, union rules, or staffing changes at the branches, such as high turnover or new hires, that could affect how account-opening work changes?",
+     "domain": "Change readiness & training",
+     "why": "Turnover and labor agreements are common hidden risks for workflow changes and training load.",
+     "answer": "Not that I'm aware of. I don't know of any labor agreements or union rules that would affect this, and I'm not aware of any unusual staffing changes at the branches. Branch staff have been supportive since this reduces paper forms. I'll confirm with HR and branch operations to be sure, and we'll build the training plan to cover any new hires who join before launch."
+    }
+   ],
+   "steps": [
+    {
+     "domain_scores": [
+      {
+       "domain": "Scope & goals",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Client profile only: credit union, 22 branches, ~160,000 members, implementing member onboarding and digital account-opening platform. Scope details unknown."
+      },
+      {
+       "domain": "Integrations",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed. Unknown which core banking, ID verification, or CRM systems must connect."
+      },
+      {
+       "domain": "Data & compliance",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed. Unknown privacy, KYC/BSA, or regulatory review requirements."
+      },
+      {
+       "domain": "Stakeholders & governance",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Client is SVP of Member Experience. Sponsor continuity and day-to-day project lead unknown."
+      },
+      {
+       "domain": "Timeline & resourcing",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed. Go-live date, busy season, and internal staffing unknown."
+      },
+      {
+       "domain": "Change readiness & training",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed. Branch staff readiness and training approach unknown."
+      }
+     ],
+     "top_risks": [],
+     "next_question": {
+      "text": "Who will run this project day to day on your side, and roughly what share of their time will it get?",
+      "domain": "Stakeholders & governance",
+      "why": "Day-to-day ownership and dedicated time are the most common hidden risks in implementations, and no domain has been covered yet."
+     },
+     "done": false
+    },
+    {
+     "domain_scores": [
+      {
+       "domain": "Stakeholders & governance",
+       "risk": 2,
+       "confidence": "medium",
+       "evidence": "Dedicated PM running day to day, close to full-time; SVP is executive sponsor with weekly steering meeting for decisions."
+      },
+      {
+       "domain": "Scope & goals",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Member onboarding and digital account-opening platform for 22 branches, ~160,000 members. Scope details not yet discussed."
+      },
+      {
+       "domain": "Integrations",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed. Unknown what systems the platform must connect to."
+      },
+      {
+       "domain": "Data & compliance",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed. Unknown privacy, regulatory, or KYC review requirements."
+      },
+      {
+       "domain": "Timeline & resourcing",
+       "risk": 2,
+       "confidence": "low",
+       "evidence": "PM assigned as primary focus, close to full-time. Go-live date and busy-season overlap not yet discussed."
+      },
+      {
+       "domain": "Change readiness & training",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed. Unknown staff readiness, turnover, or training plans across 22 branches."
+      }
+     ],
+     "top_risks": [
+      {
+       "risk": "Integration feasibility with core and identity systems unknown",
+       "domain": "Integrations",
+       "severity": "medium",
+       "evidence": "No information yet on core banking, APIs, SSO, or IT change queues.",
+       "mitigation": "Ask for system inventory and API/SSO capabilities in next questions."
+      },
+      {
+       "risk": "Regulatory and privacy review timing unknown for account opening",
+       "domain": "Data & compliance",
+       "severity": "medium",
+       "evidence": "Digital account opening typically needs KYC, privacy, and compliance sign-off; not yet discussed.",
+       "mitigation": "Ask about compliance review process and lead times."
+      }
+     ],
+     "next_question": {
+      "text": "Does your executive sponsorship stay in place through go-live, and is there a backup sponsor if your role changes?",
+      "domain": "Stakeholders & governance",
+      "why": "Sponsor continuity through go-live is a key risk that clients rarely volunteer. Confirms governance is durable."
+     },
+     "done": false
+    },
+    {
+     "domain_scores": [
+      {
+       "domain": "Stakeholders & governance",
+       "risk": 2,
+       "confidence": "medium",
+       "evidence": "Sponsor stays through go-live; weekly steering meeting exists; no backup sponsor yet, to be named at next steering meeting."
+      },
+      {
+       "domain": "Timeline & resourcing",
+       "risk": 2,
+       "confidence": "medium",
+       "evidence": "Dedicated PM, treated as close to full-time as primary focus. Go-live date and busy-season overlap not yet discussed."
+      },
+      {
+       "domain": "Scope & goals",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Unknown. Not yet discussed beyond profile: member onboarding and digital account-opening platform."
+      },
+      {
+       "domain": "Integrations",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Unknown. Systems to connect and their API, file, or SSO support not yet discussed."
+      },
+      {
+       "domain": "Data & compliance",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Unknown. Privacy and regulatory review requirements not yet discussed."
+      },
+      {
+       "domain": "Change readiness & training",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Unknown. Staff training, turnover, and branch readiness not yet discussed."
+      }
+     ],
+     "top_risks": [
+      {
+       "risk": "No backup executive sponsor named yet",
+       "domain": "Stakeholders & governance",
+       "severity": "medium",
+       "evidence": "Sponsor is staying through go-live, but no backup is formally named.",
+       "mitigation": "Name a backup sponsor with decision authority at the next steering meeting."
+      }
+     ],
+     "next_question": {
+      "text": "Do you have a target go-live date yet, and does it fall near any busy season, holiday period, or reduced branch schedule?",
+      "domain": "Timeline & resourcing",
+      "why": "Go-live timing collisions are a common, unvolunteered risk, and timeline is still unassessed."
+     },
+     "done": false
+    },
+    {
+     "domain_scores": [
+      {
+       "domain": "Scope & goals",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Goal is a March go-live tied to a marketing campaign already announced externally. Scope details not yet discussed."
+      },
+      {
+       "domain": "Integrations",
+       "risk": 4,
+       "confidence": "low",
+       "evidence": "Core banking vendor upgrade planned for next spring, date not final, 'could land close to go-live'."
+      },
+      {
+       "domain": "Data & compliance",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed. Unknown privacy or regulatory review requirements."
+      },
+      {
+       "domain": "Stakeholders & governance",
+       "risk": 2,
+       "confidence": "medium",
+       "evidence": "Dedicated near full-time PM. Exec sponsor committed through go-live. Weekly steering meeting exists. No backup sponsor yet, client will name one."
+      },
+      {
+       "domain": "Timeline & resourcing",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "March date fixed by external marketing announcement. Core vendor upgrade may collide. Branch schedule conflicts not yet confirmed."
+      },
+      {
+       "domain": "Change readiness & training",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed. Unknown staff turnover, branch training approach, or labor agreements."
+      }
+     ],
+     "top_risks": [
+      {
+       "risk": "Core banking upgrade may land near go-live, date not final",
+       "domain": "Integrations",
+       "severity": "high",
+       "evidence": "Vendor upgrade planned next spring, 'date isn't final, so it could land close to go-live.'",
+       "mitigation": "Get the vendor's firm upgrade date and freeze window; set go-live gate around it."
+      },
+      {
+       "domain": "Timeline & resourcing",
+       "risk": "March go-live fixed by external marketing announcement",
+       "severity": "high",
+       "evidence": "Working target is the March date marketing already announced externally.",
+       "mitigation": "Agree a scope-based go-live readiness gate; discuss contingency messaging if readiness slips."
+      },
+      {
+       "domain": "Stakeholders & governance",
+       "risk": "No backup executive sponsor named yet",
+       "severity": "medium",
+       "evidence": "'We haven't formally named a backup sponsor.'",
+       "mitigation": "Name backup sponsor at next steering meeting with decision authority."
+      }
+     ],
+     "next_question": {
+      "text": "Which systems does the platform need to connect to, and can they support real-time APIs, file exports, or single sign-on?",
+      "domain": "Integrations",
+      "why": "Integration capability is unknown and the core banking upgrade already adds risk; sizing the connections is the next priority."
+     },
+     "done": false
+    },
+    {
+     "domain_scores": [
+      {
+       "domain": "Scope & goals",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Goal is a member onboarding and digital account-opening platform; March launch date tied to marketing campaign. Scope boundaries and out-of-scope requests not yet discussed."
+      },
+      {
+       "domain": "Integrations",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Core banking must create accounts and member records plus identity verification. Core interface capabilities (API, file, SSO) unknown; core upgrade next spring may change them."
+      },
+      {
+       "domain": "Data & compliance",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed. Privacy, regulatory review, and data handling for member onboarding are unknown."
+      },
+      {
+       "domain": "Stakeholders & governance",
+       "risk": 2,
+       "confidence": "medium",
+       "evidence": "Executive sponsor stays through go-live; weekly steering meeting exists. No backup sponsor yet; client will name one at next steering meeting."
+      },
+      {
+       "domain": "Timeline & resourcing",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "March go-live already announced externally. Core banking upgrade next spring, date not final, could land close to go-live. Branch holiday conflicts unconfirmed. Dedicated near-full-time PM."
+      },
+      {
+       "domain": "Change readiness & training",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed. Branch staff readiness, training approach, and staff turnover unknown."
+      }
+     ],
+     "top_risks": [
+      {
+       "risk": "Core banking upgrade next spring may collide with March go-live and change integration interfaces",
+       "domain": "Timeline & resourcing",
+       "severity": "high",
+       "evidence": "Upgrade planned next spring, date not final, 'could land close to go-live.'",
+       "mitigation": "Get the upgrade date and interface change list from core vendor; set a go/no-go checkpoint tied to it."
+      },
+      {
+       "risk": "Core integration capabilities unconfirmed",
+       "domain": "Integrations",
+       "severity": "high",
+       "evidence": "Client lacks technical detail on real-time API, file export, or SSO support in core.",
+       "mitigation": "Send integration inventory now; have IT lead confirm interfaces and upgrade impact within two weeks."
+      },
+      {
+       "risk": "External launch date fixed before technical feasibility confirmed",
+       "domain": "Scope & goals",
+       "severity": "medium",
+       "evidence": "March date already announced via marketing campaign, which is fairly visible externally.",
+       "mitigation": "Validate feasibility against integration and upgrade findings before the date is treated as firm."
+      },
+      {
+       "risk": "No named backup sponsor yet",
+       "domain": "Stakeholders & governance",
+       "severity": "low",
+       "evidence": "No formally named backup sponsor; client will raise at next steering meeting.",
+       "mitigation": "Name backup sponsor at next steering meeting."
+      }
+     ],
+     "next_question": {
+      "text": "Does the identity verification step run through a third-party vendor, and does it have to be live before an account can be opened?",
+      "domain": "Integrations",
+      "why": "Identity verification is a second integration point and its vendor and dependencies affect the timeline."
+     },
+     "done": false
+    },
+    {
+     "domain_scores": [
+      {
+       "domain": "Scope & goals",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Goal is a member onboarding and digital account-opening platform tied to a March 'new digital account opening' campaign. Full scope and requests outside signed scope not yet discussed."
+      },
+      {
+       "domain": "Integrations",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Core banking must receive new accounts and member records; IT lead to confirm real-time API, file export, or SSO support. Core upgrade planned next spring, date not final."
+      },
+      {
+       "domain": "Data & compliance",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Identity verification must complete before account opening to meet compliance rules. Compliance will review every screen. Vendor and approval details unconfirmed."
+      },
+      {
+       "domain": "Stakeholders & governance",
+       "risk": 2,
+       "confidence": "medium",
+       "evidence": "Dedicated PM at near full-time, sponsor stays through go-live, weekly steering meeting exists. No backup sponsor yet; client will name one."
+      },
+      {
+       "domain": "Timeline & resourcing",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "March go-live date already announced externally. Core banking upgrade next spring, date not final, could land close to go-live. Branch-schedule conflicts unconfirmed."
+      },
+      {
+       "domain": "Change readiness & training",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Branch staff impact, training approach, and turnover not yet discussed. Status unknown."
+      }
+     ],
+     "top_risks": [
+      {
+       "risk": "Core banking upgrade next spring may collide with March go-live and change integration interfaces",
+       "domain": "Timeline & resourcing",
+       "severity": "high",
+       "evidence": "Upgrade planned next spring, date not final, 'could land close to go-live.'",
+       "mitigation": "Get the upgrade date and interface changes in writing; set a go/no-go checkpoint tied to the core vendor's schedule."
+      },
+      {
+       "risk": "Core integration method unknown (real-time API, file export, SSO)",
+       "domain": "Integrations",
+       "severity": "high",
+       "evidence": "IT lead to confirm core interfaces; upgrade may change them.",
+       "mitigation": "Send the integration list now; require IT lead's written answers before design sign-off."
+      },
+      {
+       "risk": "Externally announced March date fixed before dependencies are confirmed",
+       "domain": "Timeline & resourcing",
+       "severity": "medium",
+       "evidence": "Marketing already announced the March date; the date is 'fairly visible externally.'",
+       "mitigation": "Confirm feasibility against integration and upgrade findings before the date is treated as firm."
+      },
+      {
+       "risk": "Identity verification vendor and compliance approval unconfirmed; every screen needs compliance review",
+       "domain": "Data & compliance",
+       "severity": "medium",
+       "evidence": "Verification must finish before account opening; compliance will review every screen.",
+       "mitigation": "Engage compliance early and schedule screen reviews into the plan, not at the end."
+      }
+     ],
+     "next_question": {
+      "text": "Who on your side owns member-facing change and branch staff readiness, and how will you train branch staff on the new account-opening process before launch?",
+      "domain": "Change readiness & training",
+      "why": "Change readiness is still unknown and branch staff will be affected by a 22-branch rollout."
+     },
+     "done": false
+    },
+    {
+     "domain_scores": [
+      {
+       "domain": "Scope & goals",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Goal is a member onboarding and digital account-opening platform; no detailed scope or out-of-scope requests discussed yet. Scope status unknown."
+      },
+      {
+       "domain": "Integrations",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Core banking must be connected for new accounts and member records; interface support (real-time API, file, SSO) unknown. Core upgrade next spring, date not final, could land near go-live."
+      },
+      {
+       "domain": "Data & compliance",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "ID verification must complete before account opening to meet compliance rules. Vendor not yet confirmed. Compliance will review every screen; privacy review status unknown."
+      },
+      {
+       "domain": "Stakeholders & governance",
+       "risk": 2,
+       "confidence": "high",
+       "evidence": "Dedicated, near full-time PM; SVP is sponsor through go-live with weekly steering meeting. No backup sponsor named yet; client will raise it."
+      },
+      {
+       "domain": "Timeline & resourcing",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "March go-live date already announced externally by marketing; not formally confirmed as feasible. Core vendor upgrade next spring may collide. Branch calendar conflicts to be confirmed."
+      },
+      {
+       "domain": "Change readiness & training",
+       "risk": 3,
+       "confidence": "medium",
+       "evidence": "Member Experience owns member-facing change; branch staff described as supportive. No training plan yet; 22 branches, staff turnover not discussed."
+      }
+     ],
+     "top_risks": [
+      {
+       "risk": "Core banking upgrade next spring may change interfaces or land near March go-live",
+       "domain": "Integrations",
+       "severity": "high",
+       "evidence": "Core upgrade planned next spring, date not final; interface support unknown; client will confirm.",
+       "mitigation": "Get written core interface specs and upgrade date; confirm whether upgrade touches APIs before locking go-live."
+      },
+      {
+       "risk": "Fixed March go-live announced externally before feasibility confirmed",
+       "domain": "Timeline & resourcing",
+       "severity": "high",
+       "evidence": "Marketing has announced the March date; client says it is a working target only.",
+       "mitigation": "Treat date as provisional until integration and ID vendor confirmed; agree a go/no-go checkpoint with steering."
+      },
+      {
+       "risk": "ID verification vendor and compliance approval undefined; compliance review of every screen",
+       "domain": "Data & compliance",
+       "severity": "medium",
+       "evidence": "Verification must complete before account opening; vendor unconfirmed; compliance will review every screen.",
+       "mitigation": "Confirm vendor and compliance review timeline early; share screens and verification flow in advance."
+      },
+      {
+       "risk": "No backup executive sponsor named",
+       "domain": "Stakeholders & governance",
+       "severity": "low",
+       "evidence": "Sponsor stays through go-live; no backup named yet, client will raise at steering.",
+       "mitigation": "Name backup sponsor with decision rights at next steering meeting."
+      },
+      {
+       "risk": "Branch training plan not yet built across 22 branches",
+       "domain": "Change readiness & training",
+       "severity": "medium",
+       "evidence": "No detailed training plan; expects walkthroughs and quick-reference guides before launch.",
+       "mitigation": "Draft training plan with branch operations; confirm branch calendar and staff turnover."
+      }
+     ],
+     "next_question": {
+      "text": "\n<parameter name=\"text\">Have you had any requests from your team or others for features beyond the signed scope, such as extra products, channels, or reporting?",
+      "domain": "Scope & goals",
+      "why": ""
+     },
+     "domain": "Scope & goals",
+     "why": "Scope & goals has no evidence yet; out-of-scope requests are a common hidden risk."
+    },
+    {
+     "domain_scores": [
+      {
+       "domain": "Scope & goals",
+       "risk": 3,
+       "confidence": "medium",
+       "evidence": "Scope is online account opening and member onboarding; no out-of-scope requests known. PM will log requests for steering review."
+      },
+      {
+       "domain": "Integrations",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Core banking and identity verification are required, but interface capabilities (real-time API, file, SSO) unknown. Core upgrade next spring, date not final."
+      },
+      {
+       "domain": "Data & compliance",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Identity verification must complete before account opening to meet compliance rules. Compliance reviews every screen; vendor and setup details unconfirmed."
+      },
+      {
+       "domain": "Stakeholders & governance",
+       "risk": 2,
+       "confidence": "high",
+       "evidence": "Dedicated, near full-time PM. Sponsor stays through go-live. Weekly steering meeting exists. Backup sponsor not yet named but will be raised."
+      },
+      {
+       "domain": "Timeline & resourcing",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "March go-live date already announced externally by marketing. Core upgrade next spring could land close to go-live. Branch holiday conflicts not yet confirmed."
+      },
+      {
+       "domain": "Change readiness & training",
+       "risk": 3,
+       "confidence": "medium",
+       "evidence": "Branch staff supportive, expected to welcome fewer paper forms. No training plan yet; plan to be drafted with PM and branch ops."
+      }
+     ],
+     "top_risks": [
+      {
+       "risk": "Core banking upgrade next spring may land near March go-live and change interfaces",
+       "domain": "Integrations",
+       "severity": "high",
+       "evidence": "Upgrade planned next spring, date not final; interface impact unknown.",
+       "mitigation": "Get the upgrade date and interface change list from the core vendor now; set a go/no-go checkpoint against it."
+      },
+      {
+       "risk": "Externally announced March date may not hold if integration or compliance review slips",
+       "domain": "Timeline & resourcing",
+       "severity": "high",
+       "evidence": "Marketing has announced the March date; branch conflicts not yet confirmed.",
+       "mitigation": "Confirm branch calendar and core upgrade timing before the date is treated as fixed; agree a fallback window."
+      },
+      {
+       "risk": "Identity verification vendor and compliance approval unconfirmed, blocking account opening",
+       "domain": "Data & compliance",
+       "severity": "high",
+       "evidence": "Verification must complete before account opening; compliance will review every screen.",
+       "mitigation": "Have IT and compliance confirm the IDV vendor and approval criteria; share screens and flow early."
+      },
+      {
+       "risk": "Core interface capabilities (API, file, SSO) unknown",
+       "domain": "Integrations",
+       "severity": "medium",
+       "evidence": "Client will confirm with IT lead and PM; no technical detail yet.",
+       "mitigation": "Send integration questionnaire; confirm core interfaces before the design phase."
+      },
+      {
+       "risk": "Training plan and branch readiness not yet defined",
+       "domain": "Change readiness & training",
+       "severity": "medium",
+       "evidence": "No training plan yet; staff supportive but plan to be drafted later.",
+       "mitigation": "Draft training plan with branch ops, covering walkthroughs and quick-reference guides, before launch."
+      }
+     ],
+     "next_question": {
+      "text": "Are there any labor agreements, union rules, or staffing changes at the branches, such as high turnover or new hires, that could affect how account-opening work changes?",
+      "domain": "Change readiness & training",
+      "why": "Turnover and labor agreements are common hidden risks for workflow changes and training load."
+     },
+     "done": false
+    },
+    {
+     "domain_scores": [
+      {
+       "domain": "Scope & goals",
+       "risk": 2,
+       "confidence": "medium",
+       "evidence": "Scope is online account opening and member onboarding; no out-of-scope requests known. PM will log change requests at steering meeting."
+      },
+      {
+       "domain": "Integrations",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Core banking must create accounts and members; interface capabilities (API, file, SSO) unconfirmed. Core upgrade next spring, date not final, may land near go-live."
+      },
+      {
+       "domain": "Data & compliance",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Identity verification must complete before account opening; third-party vendor not yet named. Compliance will review every screen. No privacy review timing discussed."
+      },
+      {
+       "domain": "Stakeholders & governance",
+       "risk": 2,
+       "confidence": "medium",
+       "evidence": "Dedicated full-time PM; SVP sponsor committed through go-live; weekly steering meeting. No backup sponsor yet, to be named."
+      },
+      {
+       "domain": "Timeline & resourcing",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "March go-live date already announced externally by marketing. Branch holiday/reduced-schedule conflicts unconfirmed. Core upgrade could collide with go-live."
+      },
+      {
+       "domain": "Change readiness & training",
+       "risk": 3,
+       "confidence": "medium",
+       "evidence": "Branch staff supportive; no detailed training plan yet. No labor or union constraints known; HR confirmation pending, new-hire training planned."
+      }
+     ],
+     "top_risks": [
+      {
+       "risk": "Core banking upgrade next spring may change interfaces or land near go-live",
+       "domain": "Integrations",
+       "severity": "high",
+       "evidence": "Upgrade date not final; interface capabilities unknown; 'could land close to go-live.'",
+       "mitigation": "Get the core vendor's upgrade schedule and interface specs in writing; set a go/no-go checkpoint tied to the upgrade."
+      },
+      {
+       "risk": "Externally announced March date fixed before dependencies are confirmed",
+       "domain": "Timeline & resourcing",
+       "severity": "high",
+       "evidence": "Marketing has announced the March date; branch schedule conflicts unconfirmed; core upgrade unresolved.",
+       "mitigation": "Validate the date against the core upgrade, branch calendar and identity vendor readiness before the next steering meeting."
+      },
+      {
+       "risk": "Identity verification vendor and compliance approvals not yet defined",
+       "domain": "Data & compliance",
+       "severity": "medium",
+       "evidence": "Vendor unnamed; verification is mandatory before account opening; compliance reviews every screen.",
+       "mitigation": "Name the IDV vendor and start compliance screen review early, with a fixed review window in the plan."
+      },
+      {
+       "risk": "No backup executive sponsor named",
+       "domain": "Stakeholders & governance",
+       "severity": "low",
+       "evidence": "'We haven't formally named a backup sponsor'; to be raised at next steering meeting.",
+       "mitigation": "Name and document a backup sponsor with decision authority at the next steering meeting."
+      },
+      {
+       "risk": "Training plan and staff readiness not yet designed",
+       "domain": "Change readiness & training",
+       "severity": "medium",
+       "evidence": "'We haven't built a detailed training plan yet'; new hires before launch to be covered.",
+       "mitigation": "Draft training plan with branch operations; include walkthroughs, quick-reference guides and new-hire coverage."
+      }
+     ],
+     "next_question": {
+      "text": "Which identity verification vendor do you use today, and does your compliance team already have an approved process for it?",
+      "domain": "Data & compliance",
+      "why": "Verification is mandatory before account opening, and the vendor is still unnamed, so this is the key compliance dependency."
+     },
+     "done": false
+    },
+    {
+     "done": true,
+     "domain_scores": [
+      {
+       "domain": "Scope & goals",
+       "risk": 3,
+       "confidence": "medium",
+       "evidence": "Scope is online account opening and member onboarding; no out-of-scope requests known. Change requests will go to weekly steering, but no change-control process is yet defined."
+      },
+      {
+       "domain": "Integrations",
+       "risk": 5,
+       "confidence": "medium",
+       "evidence": "Core banking must create accounts and member records, but interface types (real-time API, file, SSO) are unconfirmed. Core upgrade next spring, date not final, may land near go-live."
+      },
+      {
+       "domain": "Data & compliance",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Identity verification must complete before account opening, via an unnamed third-party vendor. Compliance will review every screen; privacy review status not discussed."
+      },
+      {
+       "domain": "Stakeholders & governance",
+       "risk": 2,
+       "confidence": "high",
+       "evidence": "Dedicated, near-full-time project manager; SVP sponsor committed through go-live; weekly steering exists. No backup sponsor yet, but client agreed to name one."
+      },
+      {
+       "domain": "Timeline & resourcing",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "March date is already publicly announced via marketing. Branch holiday/reduced-schedule conflicts unconfirmed. Core upgrade could collide with schedule."
+      },
+      {
+       "domain": "Change readiness & training",
+       "risk": 3,
+       "confidence": "medium",
+       "evidence": "Branch staff described as supportive; no training plan yet. No labor or turnover issues known, but HR and branch ops confirmation pending."
+      }
+     ],
+     "top_risks": [
+      {
+       "risk": "Core banking upgrade next spring may change interfaces or land near go-live",
+       "domain": "Integrations",
+       "severity": "high",
+       "evidence": "Upgrade date not final; interface types (API, file, SSO) not yet confirmed by client.",
+       "mitigation": "Get core interface specs and upgrade schedule in week 1; set a go/no-go gate tied to the upgrade date."
+      },
+      {
+       "risk": "Fixed, publicly announced March go-live with unconfirmed schedule conflicts",
+       "domain": "Timeline & resourcing",
+       "severity": "high",
+       "evidence": "Marketing has announced the March date; branch schedule and holiday conflicts still to be confirmed.",
+       "mitigation": "Confirm branch calendar and core upgrade dates before committing to March; agree a fallback date with marketing."
+      },
+      {
+       "risk": "Identity verification vendor and compliance approvals unknown",
+       "domain": "Data & compliance",
+       "severity": "medium",
+       "evidence": "Verification is mandatory before account opening; vendor not named; compliance must review every screen.",
+       "mitigation": "Name the IDV vendor and compliance reviewers now; send screen designs early to start compliance review."
+      },
+      {
+       "risk": "Branch training plan not yet built",
+       "domain": "Change readiness & training",
+       "severity": "medium",
+       "evidence": "No training plan; plan expected from PM and branch ops; sandbox access not yet arranged.",
+       "mitigation": "Draft training plan and sandbox access request in the first 30 days, owned by PM and branch ops."
+      },
+      {
+       "risk": "No backup executive sponsor named",
+       "domain": "Stakeholders & governance",
+       "severity": "low",
+       "evidence": "Sponsor is staying through go-live but no backup is formally named yet.",
+       "mitigation": "Name backup sponsor at next steering meeting."
+      }
+     ],
+     "kickoff_plan": [
+      {
+       "week": "Week 1",
+       "action": "Obtain core banking interface details (API, file, SSO) and the confirmed upgrade date; confirm which interfaces change.",
+       "owner": "IT Lead / Project Manager"
+      },
+      {
+       "week": "Week 1",
+       "action": "Name the backup executive sponsor and agree change-request process via weekly steering.",
+       "owner": "SVP Member Experience"
+      },
+      {
+       "week": "Week 2",
+       "action": "Confirm branch holiday and reduced-schedule calendar, plus HR check on labor agreements and turnover; reassess March date against core upgrade.",
+       "owner": "Branch Operations Lead / HR Partner"
+      },
+      {
+       "week": "Week 2",
+       "action": "Name the identity verification vendor and compliance reviewers; send screens and verification flow for early compliance review.",
+       "owner": "Compliance Lead / Member Experience Product Owner"
+      },
+      {
+       "week": "Weeks 3-4",
+       "action": "Draft branch training plan (walkthroughs, quick-reference guides) and request sandbox access for branch and IT testing.",
+       "owner": "Project Manager / Branch Operations Lead"
+      },
+      {
+       "week": "Weeks 3-4",
+       "action": "Present go-live date options (March vs. fallback) at steering with schedule risk and dependencies for decision.",
+       "owner": "Project Manager"
+      }
+     ],
+     "next_question": {
+      "text": "Can you confirm the core banking vendor's upgrade date and whether the upgrade changes the interfaces we'd connect to?",
+      "domain": "Integrations",
+      "why": "Core integration is the highest risk and the upgrade could land near go-live, so it determines whether the March date is achievable."
+     }
+    }
+   ]
+  }
+ ]
+}

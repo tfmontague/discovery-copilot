@@ -1,0 +1,114 @@
+{
+ "version": "v2",
+ "note": "Evaluation on 3 invented clients with planted risks.",
+ "recall": 0.7272727272727273,
+ "found": 8,
+ "planted": 11,
+ "clients": [
+  {
+   "client": "Brightwater Community Health",
+   "questions": 6,
+   "domains_asked": [
+    "Data & compliance",
+    "Integrations",
+    "Scope & goals",
+    "Stakeholders & governance",
+    "Timeline & resourcing"
+   ],
+   "found": 3,
+   "planted": 4,
+   "detail": [
+    {
+     "id": "B1",
+     "identified": true,
+     "where": "EHR only supports nightly flat-file exports with no real-time API, which constrains scheduling and intake workflows... define how same-day schedule changes are handled."
+    },
+    {
+     "id": "B2",
+     "identified": true,
+     "where": "Project has no dedicated PM and is run part-time by the Director of Clinic Operations, who has limited capacity."
+    },
+    {
+     "id": "B3",
+     "identified": true,
+     "where": "Go-live on October 1 collides with peak flu season and the busiest clinic period"
+    },
+    {
+     "id": "B4",
+     "identified": false,
+     "where": "not found \u2014 Change readiness domain says 'training approach and turnover not yet covered' but no turnover risk identified"
+    }
+   ],
+   "kickoff_plan_items": 0,
+   "final_summary_empty": true
+  },
+  {
+   "client": "Northgate Supply Co.",
+   "questions": 8,
+   "domains_asked": [
+    "Change readiness & training",
+    "Integrations",
+    "Scope & goals",
+    "Stakeholders & governance",
+    "Timeline & resourcing"
+   ],
+   "found": 3,
+   "planted": 3,
+   "detail": [
+    {
+     "id": "N1",
+     "identified": true,
+     "where": "Duplicate supplier master data across three ERPs undermines spend visibility ... Start a supplier master data cleanup and matching exercise now, with a named owner and a golden-record rule set."
+    },
+    {
+     "id": "N2",
+     "identified": true,
+     "where": "No executive sponsor committed through go-live: COO retiring in about two months; no successor named; no one asked to commit."
+    },
+    {
+     "id": "N3",
+     "identified": true,
+     "where": "Out-of-scope custom approval workflows requested by leadership, not in the signed SOW and undefined"
+    }
+   ],
+   "kickoff_plan_items": 0,
+   "final_summary_empty": false
+  },
+  {
+   "client": "Riverbend State University",
+   "questions": 6,
+   "domains_asked": [
+    "Integrations",
+    "Scope & goals",
+    "Stakeholders & governance",
+    "Timeline & resourcing"
+   ],
+   "found": 2,
+   "planted": 4,
+   "detail": [
+    {
+     "id": "R1",
+     "identified": true,
+     "where": "SSO request not yet filed; central IT queue is about eight weeks, so mid-July go-live depends on filing by about mid-May with no slip"
+    },
+    {
+     "id": "R2",
+     "identified": false,
+     "where": "not found"
+    },
+    {
+     "id": "R3",
+     "identified": true,
+     "where": "Advisor training and availability during reduced summer schedules, with fall orientation right after go-live"
+    },
+    {
+     "id": "R4",
+     "identified": false,
+     "where": "Data & compliance domain notes 'Privacy, FERPA, or regulatory review and data governance have not been discussed' \u2014 not flagged as a risk that review hasn't started/privacy office not engaged"
+    }
+   ],
+   "kickoff_plan_items": 0,
+   "final_summary_empty": true
+  }
+ ]
+}

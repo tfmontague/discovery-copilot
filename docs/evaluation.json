@@ -1,0 +1,50 @@
+{
+ "note": "Evaluation results on invented clients with planted risks. Judge: claude-sonnet-5-5. Copilot: claude-haiku-5-5.",
+ "runs": [
+  {
+   "run": "v1 original",
+   "found": 7,
+   "planted": 11,
+   "recall": 0.636,
+   "avg_questions": 5.3,
+   "kickoff_plans": 0,
+   "clients": 3
+  },
+  {
+   "run": "v2 original",
+   "found": 8,
+   "planted": 11,
+   "recall": 0.727,
+   "avg_questions": 6.7,
+   "kickoff_plans": 0,
+   "clients": 3
+  },
+  {
+   "run": "v3 original",
+   "found": 11,
+   "planted": 11,
+   "recall": 1.0,
+   "avg_questions": 8.0,
+   "kickoff_plans": 3,
+   "clients": 3
+  },
+  {
+   "run": "v1 held-out",
+   "found": 5,
+   "planted": 6,
+   "recall": 0.833,
+   "avg_questions": 6.0,
+   "kickoff_plans": 0,
+   "clients": 2
+  },
+  {
+   "run": "v3 held-out",
+   "found": 5,
+   "planted": 6,
+   "recall": 0.833,
+   "avg_questions": 8.0,
+   "kickoff_plans": 2,
+   "clients": 2
+  }
+ ]
+}

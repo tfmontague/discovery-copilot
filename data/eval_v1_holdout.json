@@ -1,0 +1,71 @@
+{
+ "version": "v1",
+ "note": "Evaluation on 3 invented clients with planted risks.",
+ "recall": 0.8333333333333334,
+ "found": 5,
+ "planted": 6,
+ "clients": [
+  {
+   "client": "Harborview Senior Living",
+   "questions": 4,
+   "domains_asked": [
+    "Data & compliance",
+    "Integrations",
+    "Scope & goals",
+    "Timeline & resourcing"
+   ],
+   "found": 2,
+   "planted": 3,
+   "detail": [
+    {
+     "id": "H1",
+     "identified": false,
+     "where": "Only says \"Shared tablet clock-in at three rural communities may not be supported as-is\"; no mention of unreliable internet/connectivity."
+    },
+    {
+     "id": "H2",
+     "identified": true,
+     "where": "Pay rules are undocumented in a system and held in a spreadsheet, with exceptions known by one person"
+    },
+    {
+     "id": "H3",
+     "identified": true,
+     "where": "Concurrent EHR rollout competes for the same community managers' time"
+    }
+   ],
+   "kickoff_plan_items": 0,
+   "final_summary_empty": false
+  },
+  {
+   "client": "Cobalt Credit Union",
+   "questions": 8,
+   "domains_asked": [
+    "Data & compliance",
+    "Integrations",
+    "Scope & goals",
+    "Stakeholders & governance"
+   ],
+   "found": 3,
+   "planted": 3,
+   "detail": [
+    {
+     "id": "C1",
+     "identified": true,
+     "where": "Compliance gate on every screen with a ~6-week queue... Client says compliance must sign off on every screen before launch."
+    },
+    {
+     "id": "C2",
+     "identified": true,
+     "where": "Core upgrade may change or freeze the API... Core upgrade is slated for next spring, not locked; may overlap the March window."
+    },
+    {
+     "id": "C3",
+     "identified": true,
+     "where": "Marketing has announced a March date externally... Marketing announced a March launch externally, treated as firm."
+    }
+   ],
+   "kickoff_plan_items": 0,
+   "final_summary_empty": false
+  }
+ ]
+}

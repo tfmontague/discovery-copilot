@@ -1,0 +1,43 @@
+{
+  "note": "Held-out invented clients, written after v2/v3 were designed, with risk types the prompt checklist does not name. Used only to test whether improvements generalize.",
+  "clients": [
+    {
+      "id": "harborview",
+      "name": "Harborview Senior Living",
+      "profile": "Operator of 11 assisted-living communities, about 1,400 staff. Implementing a staff scheduling and time-and-attendance platform.",
+      "contact_role": "Chief Operating Officer",
+      "fact_sheet": [
+        "Goal: fewer missed shifts and less overtime, and one place for managers to see coverage.",
+        "Three of the communities are in rural areas with unreliable internet; staff there often clock in on a shared tablet.",
+        "Payroll is run by an outside payroll company. Pay rules (differentials, overtime) live in a spreadsheet that only one payroll clerk understands; she is the only one who knows the exceptions.",
+        "The company is also rolling out a new electronic health record to the same communities over the same six months, using the same community managers as trainers.",
+        "Budget is approved and the CEO is engaged.",
+        "Managers like the idea; most have used scheduling apps before."
+      ],
+      "planted_risks": [
+        {"id": "H1", "domain": "Integrations", "risk": "Rural communities have unreliable internet for clocking in"},
+        {"id": "H2", "domain": "Data & compliance", "risk": "Pay rules live in a spreadsheet that only one payroll clerk understands (single point of knowledge)"},
+        {"id": "H3", "domain": "Timeline & resourcing", "risk": "A parallel EHR rollout uses the same community managers over the same period"}
+      ]
+    },
+    {
+      "id": "cobalt",
+      "name": "Cobalt Credit Union",
+      "profile": "Credit union with 22 branches and about 160,000 members. Implementing a member onboarding and digital account-opening platform.",
+      "contact_role": "SVP of Member Experience",
+      "fact_sheet": [
+        "Goal: let new members open accounts online in under 10 minutes; today it takes a branch visit.",
+        "Identity verification must meet the credit union's compliance rules; the compliance team insists on reviewing every screen before launch and has a 6-week review backlog.",
+        "The core banking system is being upgraded by its vendor next spring; the upgrade date is not final and could land near go-live.",
+        "Marketing has already announced a 'new digital account opening' campaign for a specific date in March.",
+        "Branch staff are supportive and want fewer paper forms.",
+        "The SVP has a dedicated project manager and a weekly steering meeting already set up."
+      ],
+      "planted_risks": [
+        {"id": "C1", "domain": "Data & compliance", "risk": "Compliance must review every screen and has a 6-week backlog"},
+        {"id": "C2", "domain": "Integrations", "risk": "Core banking system upgrade, date not final, may collide with go-live"},
+        {"id": "C3", "domain": "Timeline & resourcing", "risk": "Marketing has publicly committed a launch date before the plan is set"}
+      ]
+    }
+  ]
+}

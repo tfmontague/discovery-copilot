@@ -1,0 +1,116 @@
+{
+ "version": "v3",
+ "note": "Evaluation on 3 invented clients with planted risks.",
+ "recall": 1.0,
+ "found": 11,
+ "planted": 11,
+ "clients": [
+  {
+   "client": "Brightwater Community Health",
+   "questions": 8,
+   "domains_asked": [
+    "Change readiness & training",
+    "Integrations",
+    "Scope & goals",
+    "Stakeholders & governance",
+    "Timeline & resourcing"
+   ],
+   "found": 4,
+   "planted": 4,
+   "detail": [
+    {
+     "id": "B1",
+     "identified": true,
+     "where": "Nightly flat-file EHR export cannot support real-time scheduling; patients could book already-filled slots during the day."
+    },
+    {
+     "id": "B2",
+     "identified": true,
+     "where": "Single part-time project lead with no dedicated PM; Client will run project alongside Director role, a few hours a week."
+    },
+    {
+     "id": "B3",
+     "identified": true,
+     "where": "Oct 1 go-live collides with flu season peak with no buffer; flu season Oct\u2013Dec is busiest across all six clinics."
+    },
+    {
+     "id": "B4",
+     "identified": true,
+     "where": "Front-desk turnover undermines training and adoption; about 40% a year; go-live staff may differ from those trained."
+    }
+   ],
+   "kickoff_plan_items": 6,
+   "final_summary_empty": false
+  },
+  {
+   "client": "Northgate Supply Co.",
+   "questions": 8,
+   "domains_asked": [
+    "Change readiness & training",
+    "Data & compliance",
+    "Scope & goals",
+    "Stakeholders & governance",
+    "Timeline & resourcing"
+   ],
+   "found": 3,
+   "planted": 3,
+   "detail": [
+    {
+     "id": "N1",
+     "identified": true,
+     "where": "IT capacity and supplier master matching across three ERPs under-resourced \u2014 same supplier has different IDs across ERPs; scope a supplier matching workstream early."
+    },
+    {
+     "id": "N2",
+     "identified": true,
+     "where": "Executive sponsor leaves before go-live with no successor \u2014 COO retiring in about two months; no successor named."
+    },
+    {
+     "id": "N3",
+     "identified": true,
+     "where": "Unsigned custom approval workflows per warehouse expand scope beyond the SOW \u2014 Leadership requested several custom per-warehouse approval workflows not in signed SOW."
+    }
+   ],
+   "kickoff_plan_items": 6,
+   "final_summary_empty": false
+  },
+  {
+   "client": "Riverbend State University",
+   "questions": 8,
+   "domains_asked": [
+    "Change readiness & training",
+    "Data & compliance",
+    "Integrations",
+    "Scope & goals",
+    "Stakeholders & governance",
+    "Timeline & resourcing"
+   ],
+   "found": 4,
+   "planted": 4,
+   "detail": [
+    {
+     "id": "R1",
+     "identified": true,
+     "where": "SSO and union notice not yet started... 8-week IT change queue plus extra testing"
+    },
+    {
+     "id": "R2",
+     "identified": true,
+     "where": "60-day union notice. Neither has been started."
+    },
+    {
+     "id": "R3",
+     "identified": true,
+     "where": "Advisors on reduced summer schedules may miss training; union terms for required training unknown."
+    },
+    {
+     "id": "R4",
+     "identified": true,
+     "where": "Privacy office not yet contacted... Platform holds FERPA records. No named privacy contact."
+    }
+   ],
+   "kickoff_plan_items": 6,
+   "final_summary_empty": false
+  }
+ ]
+}

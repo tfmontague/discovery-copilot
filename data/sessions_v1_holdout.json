@@ -1,0 +1,1097 @@
+{
+ "version": "v1",
+ "model": "claude-haiku-5-5",
+ "copilot_tokens": {
+  "input": 33512,
+  "output": 19136
+ },
+ "sessions": [
+  {
+   "client_id": "harborview",
+   "name": "Harborview Senior Living",
+   "profile": "Operator of 11 assisted-living communities, about 1,400 staff. Implementing a staff scheduling and time-and-attendance platform.",
+   "contact_role": "Chief Operating Officer",
+   "turns": [
+    {
+     "question": "What is the main outcome you need from this platform in the first year, and how will you measure success?",
+     "domain": "Scope & goals",
+     "why": "Defining the business goals and success metrics is the foundation for scope, so it is the largest remaining uncertainty.",
+     "answer": "The main outcome is fewer missed shifts and less overtime across all 11 communities. We also want managers to see coverage in one place instead of piecing it together from separate schedules. For measurement, we'll track missed or uncovered shifts and overtime hours as a percentage of total hours, by community, against a baseline we'll pull before go-live. We'll also watch how many managers are using the coverage view in their weekly planning. I'd rather agree on a few clear targets with you than a long list of metrics."
+    },
+    {
+     "question": "Which systems do you use today for scheduling, time clocks, and payroll, and which of them does the new platform need to exchange data with?",
+     "domain": "Integrations",
+     "why": "Integration scope is unknown and drives both timeline and baseline data availability.",
+     "answer": "Payroll is run by an outside payroll company, so the main integration is sending approved hours to them in whatever format they require. The pay rules, meaning differentials and overtime, live in a spreadsheet rather than a system, so we'll need to work out with you how those get built into the platform. Scheduling today is mostly separate schedules by community, and time clocks vary. Three of our rural communities use a shared tablet for clock-in, so whatever you offer has to work there. I can get you the specific system names and payroll file specs after the call."
+    },
+    {
+     "question": "What is your target go-live date, and who on your side can give time each week to the project, such as a payroll lead and community managers?",
+     "domain": "Timeline & resourcing",
+     "why": "Timeline and internal resourcing are completely unknown, and payroll and pay-rule work depends on the right people being available.",
+     "answer": "We're aiming to be live within about six months, but I'd like to set the exact date, and probably a phased rollout by community, together with you. The wrinkle is that we're also rolling out a new electronic health record to the same communities over the same period, and the same community managers are training on it, so their time will be limited. I'll name an executive sponsor and a project lead on my side. For payroll, our payroll clerk is the person who knows the pay rules and exceptions, so I'll need to protect a few hours of her time each week, and I'll bring in our outside payroll company's contact as well."
+    },
+    {
+     "question": "Which compliance or data requirements apply to your staff and time data, such as state labor rules, union or meal-break rules, and any data privacy or security review your organization requires for new vendors?",
+     "domain": "Data & compliance",
+     "why": "Data & compliance is still low confidence, and state labor rules and vendor security reviews could add significant scope or lead time.",
+     "answer": "We follow standard state wage-and-hour rules on overtime and meal and rest breaks, and those are built into the pay rules spreadsheet along with our differentials and exceptions. I'll confirm with HR whether anything else, like union or state-specific scheduling rules, needs to be configured. On the data side, any new vendor goes through our standard security and privacy review, so please send over your security documentation and any certifications early so that doesn't hold up the timeline. I'll connect you with the right people on our IT and HR side after the call."
+    }
+   ],
+   "steps": [
+    {
+     "domain_scores": [
+      {
+       "domain": "Scope & goals",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Client profile only: 11 assisted-living communities, about 1,400 staff, implementing a staff scheduling and time-and-attendance platform. Specific goals and scope boundaries not yet discussed."
+      },
+      {
+       "domain": "Integrations",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed. Unknown which payroll, HR, or EHR systems the platform must connect to."
+      },
+      {
+       "domain": "Data & compliance",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed. Assisted living typically involves labor law and care-staffing requirements, but client has not said what applies here."
+      },
+      {
+       "domain": "Stakeholders & governance",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Client is the COO and is leading discovery. Other sponsors, approvers, and decision owners are unknown."
+      },
+      {
+       "domain": "Timeline & resourcing",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed. Target go-live date and internal resourcing are unknown."
+      },
+      {
+       "domain": "Change readiness & training",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed. Staff base is about 1,400 across 11 sites, but readiness and training capacity are unknown."
+      }
+     ],
+     "top_risks": [
+      {
+       "risk": "Unclear scope and success criteria for a multi-site rollout",
+       "domain": "Scope & goals",
+       "severity": "medium",
+       "evidence": "Only the profile has been shared so far.",
+       "mitigation": "Agree on in-scope modules, sites, and measurable goals in the first workshop."
+      },
+      {
+       "risk": "Unknown integration footprint with payroll and HR systems",
+       "domain": "Integrations",
+       "severity": "medium",
+       "evidence": "Not yet discussed.",
+       "mitigation": "Inventory all source and target systems early and confirm owners."
+      }
+     ],
+     "next_question": {
+      "text": "What is the main outcome you need from this platform in the first year, and how will you measure success?",
+      "domain": "Scope & goals",
+      "why": "Defining the business goals and success metrics is the foundation for scope, so it is the largest remaining uncertainty."
+     },
+     "done": false
+    },
+    {
+     "domain_scores": [
+      {
+       "domain": "Scope & goals",
+       "risk": 2,
+       "confidence": "medium",
+       "evidence": "COO wants fewer missed shifts and less overtime across all 11 communities, plus one coverage view for managers. Measures: missed/uncovered shifts and overtime as % of total hours by community, against a pre-go-live baseline, plus manager adoption of the coverage view in weekly planning. Prefers a few clear targets over a long metric list."
+      },
+      {
+       "domain": "Integrations",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Client mentioned coverage is currently pieced together from separate schedules, but has not described the systems involved or what the new platform must connect to."
+      },
+      {
+       "domain": "Data & compliance",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not discussed. Baseline data for missed shifts and overtime will be pulled before go-live, but source and quality of that data is unknown."
+      },
+      {
+       "domain": "Stakeholders & governance",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Client is COO and is sponsoring the effort. Other stakeholders, decision owners, and governance have not been discussed."
+      },
+      {
+       "domain": "Timeline & resourcing",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not discussed. Client says they will pull a baseline before go-live, which implies a pre-go-live phase, but no dates or resourcing were given."
+      },
+      {
+       "domain": "Change readiness & training",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not discussed beyond the client tracking how many managers use the coverage view in weekly planning. Current manager habits and training needs are unknown."
+      }
+     ],
+     "top_risks": [
+      {
+       "risk": "Current scheduling data may be fragmented across separate schedules, making the pre-go-live baseline hard to build accurately.",
+       "domain": "Data & compliance",
+       "severity": "medium",
+       "evidence": "Coverage is currently 'pieced together from separate schedules'; baseline for missed shifts and overtime to be pulled before go-live.",
+       "mitigation": "Ask where schedule, timekeeping, and payroll data live and who owns extraction; agree baseline definitions early."
+      },
+      {
+       "risk": "Unknown integration landscape with existing payroll, HR, and timekeeping systems.",
+       "domain": "Integrations",
+       "severity": "medium",
+       "evidence": "Client has not named any connected systems yet.",
+       "mitigation": "Next discovery step: inventory systems the platform must read from or write to."
+      },
+      {
+       "risk": "Adoption risk: success depends on managers using the coverage view weekly across 11 communities.",
+       "domain": "Change readiness & training",
+       "severity": "medium",
+       "evidence": "Client will track how many managers use the coverage view in weekly planning.",
+       "mitigation": "Identify manager population, current planning habits, and training plan early."
+      }
+     ],
+     "next_question": {
+      "text": "Which systems do you use today for scheduling, time clocks, and payroll, and which of them does the new platform need to exchange data with?",
+      "domain": "Integrations",
+      "why": "Integration scope is unknown and drives both timeline and baseline data availability."
+     },
+     "done": false
+    },
+    {
+     "domain_scores": [
+      {
+       "domain": "Scope & goals",
+       "risk": 2,
+       "confidence": "medium",
+       "evidence": "COO wants fewer missed shifts and less overtime across 11 communities, one view of coverage, and a baseline pulled before go-live. Targets are to be agreed on a few clear metrics, which is a good sign."
+      },
+      {
+       "domain": "Integrations",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Main integration is sending approved hours to an outside payroll company in its required format. Time clocks vary across communities. Three rural communities use a shared tablet for clock-in. Exact system names and payroll file specs not yet provided."
+      },
+      {
+       "domain": "Data & compliance",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed. Pay rules (differentials, overtime) live in a spreadsheet, not a system, which raises data quality and rule-configuration questions. No discussion of data privacy or compliance requirements."
+      },
+      {
+       "domain": "Stakeholders & governance",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "COO is the sponsor and is engaged. Decision-makers, payroll company role, and governance for pay-rule ownership not yet discussed."
+      },
+      {
+       "domain": "Timeline & resourcing",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "No timeline, budget, or internal resourcing discussed yet."
+      },
+      {
+       "domain": "Change readiness & training",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed. Managers' use of a coverage view in weekly planning is a success metric, implying a change in how managers work today, but readiness is unknown."
+      }
+     ],
+     "top_risks": [
+      {
+       "risk": "Pay rules (differentials and overtime) are held in a spreadsheet, so configuring them correctly in the platform may be complex and error-prone.",
+       "domain": "Integrations",
+       "severity": "high",
+       "evidence": "\"The pay rules, meaning differentials and overtime, live in a spreadsheet rather than a system, so we'll need to work out with you how those get built into the platform.\"",
+       "mitigation": "Early workshop to document every pay rule with examples and validate against several past pay periods before build."
+      },
+      {
+       "risk": "Payroll export format and system details are not yet known, so the payroll integration scope is unconfirmed.",
+       "domain": "Integrations",
+       "severity": "high",
+       "evidence": "\"I can get you the specific system names and payroll file specs after the call.\"",
+       "mitigation": "Obtain system names and payroll file specifications before scoping; run a test export early."
+      },
+      {
+       "risk": "Heterogeneous time clocks, including shared tablets at three rural communities, may not work uniformly with the new platform.",
+       "domain": "Integrations",
+       "severity": "medium",
+       "evidence": "\"Scheduling today is mostly separate schedules by community, and time clocks vary. Three of our rural communities use a shared tablet for clock-in, so whatever you offer has to work there.\"",
+       "mitigation": "Confirm shared-tablet clock-in support and test it at a rural community during design."
+      },
+      {
+       "risk": "Success depends on managers adopting a coverage view in weekly planning, a behavior change across 11 communities.",
+       "domain": "Change readiness & training",
+       "severity": "medium",
+       "evidence": "\"We'll also watch how many managers are using the coverage view in their weekly planning.\"",
+       "mitigation": "Assess manager readiness and plan role-based training once the discovery is complete."
+      }
+     ],
+     "next_question": {
+      "text": "What is your target go-live date, and who on your side can give time each week to the project, such as a payroll lead and community managers?",
+      "domain": "Timeline & resourcing",
+      "why": "Timeline and internal resourcing are completely unknown, and payroll and pay-rule work depends on the right people being available."
+     },
+     "done": false,
+     "kickoff_plan": []
+    },
+    {
+     "domain_scores": [
+      {
+       "domain": "Scope & goals",
+       "risk": 3,
+       "confidence": "medium",
+       "evidence": "Clear first-year outcomes: fewer missed shifts and less overtime across 11 communities, and one coverage view for managers. Baseline to be pulled before go-live. Client prefers a few targets over a long metric list. Phased rollout by community not yet decided."
+      },
+      {
+       "domain": "Integrations",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Must send approved hours to outside payroll company in their required format; payroll file specs not yet provided. Time clocks vary; three rural communities use a shared tablet for clock-in. Specific system names to follow after the call."
+      },
+      {
+       "domain": "Data & compliance",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Pay rules (differentials, overtime) live in a spreadsheet, not a system, and must be built into the platform. Data privacy, security, and compliance requirements not yet discussed."
+      },
+      {
+       "domain": "Stakeholders & governance",
+       "risk": 2,
+       "confidence": "medium",
+       "evidence": "COO is sponsor-level contact. Client will name an executive sponsor and a project lead. Payroll clerk is the sole holder of pay rule knowledge; outside payroll contact will be involved."
+      },
+      {
+       "domain": "Timeline & resourcing",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Target go-live within about six months, exact date not set. Phased rollout by community is likely. A new EHR rollout runs in the same communities over the same period and draws on the same community managers. Payroll clerk time must be protected a few hours weekly."
+      },
+      {
+       "domain": "Change readiness & training",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Community managers are simultaneously training on the new EHR, so their time is limited. Managers would need to adopt a coverage view in weekly planning. Shared-tablet clock-in users at rural sites will need a workable process."
+      }
+     ],
+     "top_risks": [
+      {
+       "risk": "Competing EHR rollout draws on the same community managers during the same six months",
+       "domain": "Timeline & resourcing",
+       "severity": "high",
+       "evidence": "\"the same community managers are training on it, so their time will be limited.\"",
+       "mitigation": "Build a combined calendar of EHR and scheduling milestones; sequence community go-lives so each site's managers face one major change at a time; agree manager time caps with the sponsor."
+      },
+      {
+       "risk": "Pay rules exist only in a spreadsheet and depend on one payroll clerk's knowledge",
+       "domain": "Data & compliance",
+       "severity": "high",
+       "evidence": "\"The pay rules, meaning differentials and overtime, live in a spreadsheet rather than a system\"; clerk is \"the person who knows the pay rules and exceptions.\"",
+       "mitigation": "Early pay-rule workshop with the clerk and outside payroll contact; document every rule and exception as a signed-off requirement before configuration; run parallel payroll validation."
+      },
+      {
+       "risk": "Outbound payroll file format and time clock variety are not yet specified",
+       "domain": "Integrations",
+       "severity": "medium",
+       "evidence": "\"I can get you the specific system names and payroll file specs after the call.\" Three rural sites use a shared tablet for clock-in.",
+       "mitigation": "Collect system names and payroll specs before scoping; prototype the payroll export and shared-tablet clock-in at one rural pilot site."
+      },
+      {
+       "risk": "No agreed go-live date or phasing yet",
+       "domain": "Timeline & resourcing",
+       "severity": "medium",
+       "evidence": "\"I'd like to set the exact date, and probably a phased rollout by community, together with you.\"",
+       "mitigation": "Set the date only after integration and pay-rule discovery; choose a pilot community and a phase order that avoids EHR peak weeks."
+      }
+     ],
+     "next_question": {
+      "text": "Which compliance or data requirements apply to your staff and time data, such as state labor rules, union or meal-break rules, and any data privacy or security review your organization requires for new vendors?",
+      "domain": "Data & compliance",
+      "why": "Data & compliance is still low confidence, and state labor rules and vendor security reviews could add significant scope or lead time."
+     },
+     "done": false
+    },
+    {
+     "domain_scores": [
+      {
+       "domain": "Scope & goals",
+       "risk": 2,
+       "confidence": "high",
+       "evidence": "Client wants fewer missed shifts and less overtime across 11 communities, one coverage view for managers, and a few agreed targets measured against a pre-go-live baseline."
+      },
+      {
+       "domain": "Integrations",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Payroll is an outside company needing approved hours in a required format (file specs not yet provided). Pay rules live in a spreadsheet, not a system. Time clocks vary by community; three rural communities use shared tablets for clock-in. System names not yet shared."
+      },
+      {
+       "domain": "Data & compliance",
+       "risk": 3,
+       "confidence": "medium",
+       "evidence": "Client follows standard state wage-and-hour rules for overtime and meal/rest breaks, embedded in a pay-rules spreadsheet. Union or state-specific scheduling rules still unconfirmed with HR. Vendor must pass a standard security and privacy review; client asked for security docs early."
+      },
+      {
+       "domain": "Stakeholders & governance",
+       "risk": 2,
+       "confidence": "medium",
+       "evidence": "COO is sponsor-level contact. Client will name an executive sponsor and project lead. Payroll clerk owns pay rules and exceptions; outside payroll contact to be brought in. Client is willing to protect hours for the payroll clerk."
+      },
+      {
+       "domain": "Timeline & resourcing",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Target is live in about six months, exact date and phased rollout by community to be set together. A new EHR is rolling out to the same communities over the same period, and the same community managers are training on it, so their time is limited."
+      },
+      {
+       "domain": "Change readiness & training",
+       "risk": 4,
+       "confidence": "low",
+       "evidence": "Community managers face competing EHR training during the same window. Managers currently build schedules separately by community. No information yet on staff readiness or training plans for the new platform."
+      }
+     ],
+     "top_risks": [
+      {
+       "risk": "Concurrent EHR rollout competes for the same community managers' time",
+       "domain": "Timeline & resourcing",
+       "severity": "high",
+       "evidence": "Client: the same community managers are training on the new EHR over the same period, so their time will be limited.",
+       "mitigation": "Map the EHR training calendar against the platform rollout and sequence community go-lives so managers train on one system at a time where possible. Confirm named manager hours per week early."
+      },
+      {
+       "risk": "Pay rules are undocumented in a system and held in a spreadsheet, with exceptions known by one person",
+       "domain": "Integrations",
+       "severity": "high",
+       "evidence": "Client: pay rules (differentials, overtime) live in a spreadsheet; the payroll clerk is the one who knows the rules and exceptions.",
+       "mitigation": "Schedule early pay-rule workshops with the payroll clerk and outside payroll contact. Obtain the payroll file spec and build a rule inventory before configuration."
+      },
+      {
+       "risk": "Shared tablet clock-in at three rural communities may not be supported as-is",
+       "domain": "Integrations",
+       "severity": "medium",
+       "evidence": "Client: three rural communities use a shared tablet for clock-in, and whatever is offered has to work there.",
+       "mitigation": "Confirm early how the platform handles shared-device clock-in and test it at one rural site before rollout."
+      },
+      {
+       "risk": "Security and privacy review could delay go-live if documentation is late",
+       "domain": "Data & compliance",
+       "severity": "medium",
+       "evidence": "Client: any new vendor goes through a standard security and privacy review; asked for security docs and certifications early.",
+       "mitigation": "Send security documentation and certifications before the review starts; ask IT/HR contacts for the review timeline and checklist."
+      },
+      {
+       "risk": "Unconfirmed union or state-specific scheduling rules",
+       "domain": "Data & compliance",
+       "severity": "medium",
+       "evidence": "Client: will confirm with HR whether union or state-specific scheduling rules need configuration.",
+       "mitigation": "Get HR's answer before pay-rule and scheduling configuration begins; add any findings to the rule inventory."
+      }
+     ],
+     "done": true
+    }
+   ]
+  },
+  {
+   "client_id": "cobalt",
+   "name": "Cobalt Credit Union",
+   "profile": "Credit union with 22 branches and about 160,000 members. Implementing a member onboarding and digital account-opening platform.",
+   "contact_role": "SVP of Member Experience",
+   "turns": [
+    {
+     "question": "What is the main outcome you need from this platform in the next 12 months, and how will you measure success?",
+     "domain": "Scope & goals",
+     "why": "Defining the business goal and success metrics is the foundation for scoping every other decision, and nothing about it has been discussed yet.",
+     "answer": "The main outcome is that a new member can open an account fully online in under 10 minutes, instead of having to come into a branch. We'd measure that by median completion time from start to funded account, and by the share of new accounts opened digitally versus in branch. I'd also watch the abandonment rate, since that tells us whether the experience works for people. Our branch staff are behind this too, because it means fewer paper forms for them."
+    },
+    {
+     "question": "Which core banking system do you run today, and how would the new platform need to connect to it to open an account and set up the member record?",
+     "domain": "Integrations",
+     "why": "Core system and its integration options are the largest unknown and drive timeline and cost.",
+     "answer": "I'll have my project manager send you the exact core platform and version details, since our IT team owns the integration specifics. At a high level, the platform needs to create the member record, open the share or checking account, and post the initial funding, ideally in real time so the member sees a funded account at the end. One thing to know up front is that our core vendor is upgrading the system next spring, and the date isn't final, so we'll need to understand how your integration handles that upgrade."
+    },
+    {
+     "question": "Who in your organization owns the decision to go live, and who in IT will own the core integration day to day?",
+     "domain": "Stakeholders & governance",
+     "why": "Integrations are high-risk and the IT ownership and sign-off path is still unclear, which determines how quickly we can resolve the core upgrade and connectivity questions.",
+     "answer": "The go-live decision sits with our weekly steering meeting, which I sponsor, but compliance has to sign off on every screen before we can launch. That's a hard gate, and their review queue runs about six weeks, so we'll need to plan around it. On the IT side, my project manager will send you the name of the day-to-day integration owner along with the core platform details, since that's IT's call and I don't want to misstate it."
+    },
+    {
+     "question": "Which identity verification and KYC checks do you run today when a member opens an account in a branch, and which of those are handled by a third-party vendor?",
+     "domain": "Data & compliance",
+     "why": "Identity verification is a core part of digital account opening and could add integrations and compliance review scope. Its current setup is still unknown.",
+     "answer": "In the branch, staff check a government-issued ID and collect the standard customer identification information, plus the usual screening. I don't want to misstate the exact checks or which ones run through third-party vendors, because compliance owns that list. I'll have my project manager set up a session with our compliance lead to walk you through it. Getting them involved early will also help, since whatever identity flow you propose has to meet their rules and pass their screen-by-screen review."
+    },
+    {
+     "question": "{\"text\":\"Once the core upgrade date is confirmed, do you have a target go-live window for the digital account opening, and is there any member or regulatory deadline that drives it?\",\"domain\":\"Timeline & resourcing\",\"why\":\"Timeline and resourcing are only partly known. A target launch window is needed to test it against the six-week compliance queue and the upgrade date.\"}]",
+     "domain": "Scope & goals",
+     "why": "",
+     "answer": "We don't have a regulatory deadline driving this. The real date pressure is that Marketing has already announced a \"new digital account opening\" campaign for a specific date in March, so that's our working target. I'm aware that it sits close to the core upgrade window next spring, and that compliance needs about six weeks to review screens. So we'll need to work backward from March and see what's realistic, and I'd rather have that conversation early than discover the conflict late."
+    },
+    {
+     "question": "{\"text\":\"When you say the March campaign date is the target, how firm is it? If compliance review or the core upgrade pushed launch to a later month, what would Marketing and the steering committee need to see to move the date?\",\"domain\":\"Timeline & resourcing\",\"why\":\"The March date is now the biggest schedule constraint. Knowing whether it is flexible determines whether the backward plan is feasible or needs a fallback.\"}]",
+     "domain": "Scope & goals",
+     "why": "",
+     "answer": "The March date is announced externally, so I'd treat it as firm until we have a good reason to change it, but it isn't a regulatory deadline. The steering committee owns the go-live call, and Marketing can adjust if we give them enough lead time. To move it, we'd need a credible plan showing the compliance review timeline and the confirmed core upgrade date, plus a recommended alternative date. I'd rather bring that to steering early than hold March and miss it."
+    },
+    {
+     "question": "Once you have the core upgrade date from your IT team, what is the earliest date IT says the upgrade could be complete, and would the upgrade freeze or change the core API you would integrate with?",
+     "domain": "Integrations",
+     "why": "The core upgrade date and whether it changes the integration surface determine whether a March launch is feasible at all. This is the largest unknown tied to the biggest schedule risk.",
+     "answer": "I don't have a firm earliest completion date. All I know is that the core vendor has it slated for next spring and hasn't locked it, so my project manager will ask IT for their best current estimate. I also can't say whether the upgrade would freeze or change the API we'd integrate with, and I'd rather IT confirm that with the core vendor than have me guess. It would help if you told us how your integration handles core version changes, such as whether you'd need to retest and whether we could build against the current version and move to the new one later."
+    },
+    {
+     "question": "Could you ask your IT team for their current best estimate of when the core upgrade will finish, and whether the vendor has said if the API changes or is frozen during the upgrade? Once you have that, what would you say to steering about moving March if the answer is later than the compliance review allows?",
+     "domain": "Integrations",
+     "why": "The upgrade completion date and API impact decide whether March is achievable. Without them, the backward plan and the steering recommendation cannot be built.",
+     "answer": "Yes, my project manager will take both questions to IT and ask them to confirm with the core vendor, and we'll bring the answers to steering. If the dates don't fit, I'd recommend moving the launch rather than compressing compliance review or launching right on top of the core upgrade. I'd present a specific alternative date, the compliance timeline, and the upgrade date together, and give Marketing as much lead time as possible to adjust the campaign. It would also help if you could show us a phased option, such as finishing the build and starting compliance review early, so we're ready to launch as soon as the upgrade date is clear."
+    }
+   ],
+   "steps": [
+    {
+     "domain_scores": [
+      {
+       "domain": "Scope & goals",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Client described the project as a member onboarding and digital account-opening platform for a 22-branch credit union with about 160,000 members. Specific goals, success metrics, and in-scope products are not yet discussed."
+      },
+      {
+       "domain": "Integrations",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed. Unknown which core banking, identity verification, or CRM systems the platform must connect to."
+      },
+      {
+       "domain": "Data & compliance",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed. Account opening involves KYC, BSA/AML, and privacy obligations, but the client has not described their approach."
+      },
+      {
+       "domain": "Stakeholders & governance",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Client identified themselves as SVP of Member Experience. Sponsor alignment, decision rights, and other owners (IT, compliance, branch operations) are unknown."
+      },
+      {
+       "domain": "Timeline & resourcing",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed. Target go-live date, internal staffing, and budget are unknown."
+      },
+      {
+       "domain": "Change readiness & training",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed. Branch staff adoption and member communication plans are unknown, though a 22-branch footprint suggests significant change impact."
+      }
+     ],
+     "top_risks": [
+      {
+       "risk": "Core integration complexity is unknown for account opening",
+       "domain": "Integrations",
+       "severity": "high",
+       "evidence": "No information yet on the core banking system or third-party identity/KYC services.",
+       "mitigation": "Ask for the core system, its vendor, and existing integration patterns early."
+      },
+      {
+       "risk": "Compliance requirements for digital account opening are unverified",
+       "domain": "Data & compliance",
+       "severity": "high",
+       "evidence": "No information yet on KYC/CIP, BSA/AML, or privacy review process.",
+       "mitigation": "Engage compliance and BSA officers in discovery and scope a formal review."
+      },
+      {
+       "risk": "Success criteria and scope boundaries are undefined",
+       "domain": "Scope & goals",
+       "severity": "medium",
+       "evidence": "Only the product category and organization size have been provided.",
+       "mitigation": "Define measurable goals and in-scope products and channels before design."
+      }
+     ],
+     "next_question": {
+      "text": "What is the main outcome you need from this platform in the next 12 months, and how will you measure success?",
+      "domain": "Scope & goals",
+      "why": "Defining the business goal and success metrics is the foundation for scoping every other decision, and nothing about it has been discussed yet."
+     },
+     "done": false
+    },
+    {
+     "domain_scores": [
+      {
+       "domain": "Scope & goals",
+       "risk": 2,
+       "confidence": "medium",
+       "evidence": "Client wants a new member to open an account fully online in under 10 minutes instead of in a branch. Success measured by median start-to-funded-account time, share of digital vs. in-branch openings, and abandonment rate. Branch staff are supportive because it reduces paper forms."
+      },
+      {
+       "domain": "Integrations",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed. Unknown which core banking, identity verification, funding, or card systems must connect."
+      },
+      {
+       "domain": "Data & compliance",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed. Unknown how KYC/CIP, BSA/AML, privacy, and regulator requirements are handled for digital openings."
+      },
+      {
+       "domain": "Stakeholders & governance",
+       "risk": 2,
+       "confidence": "low",
+       "evidence": "Client is SVP of Member Experience and says branch staff are behind the initiative. Other executive sponsors, IT, compliance, and decision rights are not yet known."
+      },
+      {
+       "domain": "Timeline & resourcing",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed. Target is a 12-month outcome, but no go-live date, budget, or internal team capacity has been given."
+      },
+      {
+       "domain": "Change readiness & training",
+       "risk": 2,
+       "confidence": "low",
+       "evidence": "Client says branch staff support the change because it means fewer paper forms. Member-facing change and staff training needs not yet explored."
+      }
+     ],
+     "top_risks": [
+      {
+       "risk": "Digital account opening may require integrations with core banking, identity verification, and funding systems that are not yet mapped",
+       "domain": "Integrations",
+       "severity": "high",
+       "evidence": "No integration landscape discussed yet.",
+       "mitigation": "Inventory core banking version, ID verification vendor, ACH/funding and card systems, and their API availability."
+      },
+      {
+       "risk": "KYC/CIP and BSA/AML compliance for fully digital openings is unverified",
+       "domain": "Data & compliance",
+       "severity": "high",
+       "evidence": "Client has not mentioned identity verification, regulatory review, or compliance ownership.",
+       "mitigation": "Confirm compliance sign-off process and which identity verification rules the credit union already uses."
+      },
+      {
+       "risk": "Under-10-minute target may conflict with verification and funding steps",
+       "domain": "Scope & goals",
+       "severity": "medium",
+       "evidence": "Client defined the target as under 10 minutes start to funded account, measured by median time and abandonment.",
+       "mitigation": "Map the current steps and identify which ones can be made instant versus which need waiting periods."
+      }
+     ],
+     "next_question": {
+      "text": "Which core banking system do you run today, and how would the new platform need to connect to it to open an account and set up the member record?",
+      "domain": "Integrations",
+      "why": "Core system and its integration options are the largest unknown and drive timeline and cost."
+     },
+     "done": false
+    },
+    {
+     "domain_scores": [
+      {
+       "domain": "Scope & goals",
+       "risk": 2,
+       "confidence": "medium",
+       "evidence": "Client states a clear primary outcome: new members open an account fully online in under 10 minutes, measured by median completion time, digital vs. in-branch share, and abandonment rate. Branch staff support it because it means fewer paper forms."
+      },
+      {
+       "domain": "Integrations",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Core banking system and version not yet shared; client will send details via project manager. Needs member record creation, share/checking account opening, and initial funding posted in real time. Core vendor upgrade planned next spring with date not final."
+      }
+     ],
+     "top_risks": [
+      {
+       "risk": "Core banking vendor upgrade next spring with an unconfirmed date may break or delay the real-time account-opening integration",
+       "domain": "Integrations",
+       "severity": "high",
+       "evidence": "\"Our core vendor is upgrading the system next spring, and the date isn't final.\"",
+       "mitigation": "Obtain the upgrade schedule and vendor change-control details early; confirm how the integration is versioned and tested against the upgraded core; agree on a freeze/regression test window before go-live."
+      },
+      {
+       "risk": "Real-time funding and member-record creation depend on core connectivity details not yet shared",
+       "domain": "Integrations",
+       "severity": "medium",
+       "evidence": "Core platform and version details are pending with the client's IT team; requirement is real-time posting so member sees a funded account at the end.",
+       "mitigation": "Get core platform, version, and API/middleware details from IT before scoping; confirm whether real-time posting is supported by the core."
+      }
+     ],
+     "next_question": {
+      "text": "Who in your organization owns the decision to go live, and who in IT will own the core integration day to day?",
+      "domain": "Stakeholders & governance",
+      "why": "Integrations are high-risk and the IT ownership and sign-off path is still unclear, which determines how quickly we can resolve the core upgrade and connectivity questions."
+     },
+     "done": false,
+     "kickoff_plan": []
+    },
+    {
+     "domain_scores": [
+      {
+       "domain": "Scope & goals",
+       "risk": 2,
+       "confidence": "medium",
+       "evidence": "Client wants new members to open a full account online in under 10 minutes instead of visiting a branch. Success measured by median start-to-funded time, digital vs. in-branch share, and abandonment rate. Branch staff support it because it means fewer paper forms."
+      },
+      {
+       "domain": "Integrations",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Platform must create member record, open share or checking account, and post initial funding, ideally in real time. Core vendor upgrade next spring with date not final. Core platform name, version, and IT integration owner not yet provided; deferred to project manager."
+      },
+      {
+       "domain": "Data & compliance",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Compliance must sign off on every screen before launch: a hard gate with about a six-week review queue. Data handling and identity verification requirements not yet discussed."
+      },
+      {
+       "domain": "Stakeholders & governance",
+       "risk": 3,
+       "confidence": "medium",
+       "evidence": "Client SVP sponsors a weekly steering meeting that makes the go-live decision. Compliance has a hard sign-off gate. IT day-to-day integration owner not yet named."
+      },
+      {
+       "domain": "Timeline & resourcing",
+       "risk": 4,
+       "confidence": "low",
+       "evidence": "Six-week compliance review queue on every screen, plus core upgrade next spring with an unconfirmed date. No launch target date or team capacity discussed."
+      },
+      {
+       "domain": "Change readiness & training",
+       "risk": 2,
+       "confidence": "low",
+       "evidence": "Branch staff are supportive because it reduces paper forms. Training plans, member communication, and branch role changes not yet discussed."
+      }
+     ],
+     "top_risks": [
+      {
+       "risk": "Core banking upgrade next spring with an unconfirmed date could break or delay the real-time account-opening integration",
+       "domain": "Integrations",
+       "severity": "high",
+       "evidence": "Client: 'our core vendor is upgrading the system next spring, and the date isn't final.'",
+       "mitigation": "Get the core version and upgrade timeline from the project manager. Confirm how the integration handles version changes and plan a regression test window around the upgrade."
+      },
+      {
+       "risk": "Compliance review gate of about six weeks on every screen could push launch dates",
+       "domain": "Data & compliance",
+       "severity": "high",
+       "evidence": "Client: compliance 'has to sign off on every screen before we can launch... their review queue runs about six weeks.'",
+       "mitigation": "Submit screens to compliance early and in batches. Build the compliance review into the project plan as a fixed milestone."
+      },
+      {
+       "risk": "Integration ownership and core platform details not yet confirmed",
+       "domain": "Integrations",
+       "severity": "medium",
+       "evidence": "Client: 'my project manager will send you the exact core platform and version details, since our IT team owns the integration specifics.'",
+       "mitigation": "Require the named IT integration owner and core details before kickoff."
+      },
+      {
+       "risk": "No launch date or resourcing plan discussed yet",
+       "domain": "Timeline & resourcing",
+       "severity": "medium",
+       "evidence": "No target go-live date or team capacity has been stated. Compliance queue and core upgrade both affect the schedule.",
+       "mitigation": "Set a target go-live date and map it against the compliance queue and the core upgrade window."
+      }
+     ],
+     "next_question": {
+      "text": "Which identity verification and KYC checks do you run today when a member opens an account in a branch, and which of those are handled by a third-party vendor?",
+      "domain": "Data & compliance",
+      "why": "Identity verification is a core part of digital account opening and could add integrations and compliance review scope. Its current setup is still unknown."
+     },
+     "done": false
+    },
+    {
+     "domain_scores": [
+      {
+       "domain": "Scope & goals",
+       "risk": 2,
+       "confidence": "medium",
+       "evidence": "Client stated a clear primary outcome: a new member opens an account fully online in under 10 minutes, measured by median completion time, digital vs. in-branch share, and abandonment rate. Branch staff support it because it means fewer paper forms."
+      },
+      {
+       "domain": "Integrations",
+       "risk": 4,
+       "confidence": "low",
+       "evidence": "Client wants real-time creation of member record, account opening, and initial funding posting so the member sees a funded account at the end. Core system and version not yet named; integration owner will be named later by project manager. Core vendor upgrade next spring with an unconfirmed date."
+      },
+      {
+       "domain": "Data & compliance",
+       "risk": 4,
+       "confidence": "low",
+       "evidence": "Compliance must sign off on every screen before launch, a hard gate with a roughly six-week review queue. Current KYC checks and which are third-party are unknown; client deferred to compliance lead."
+      },
+      {
+       "domain": "Stakeholders & governance",
+       "risk": 3,
+       "confidence": "medium",
+       "evidence": "Client (SVP Member Experience) sponsors a weekly steering meeting that makes the go-live decision. Compliance has a hard sign-off gate. IT integration owner not yet named."
+      },
+      {
+       "domain": "Timeline & resourcing",
+       "risk": 4,
+       "confidence": "low",
+       "evidence": "Six-week compliance review queue per the client, which must be planned around. Core upgrade next spring with an unconfirmed date may collide with the launch window. No go-live date or resource plan discussed."
+      },
+      {
+       "domain": "Change readiness & training",
+       "risk": 2,
+       "confidence": "low",
+       "evidence": "Client says branch staff support the initiative because it means fewer paper forms. No discussion yet of training or how staff roles change."
+      }
+     ],
+     "top_risks": [
+      {
+       "risk": "Core banking upgrade next spring with an unconfirmed date could invalidate the integration or force rework mid-project.",
+       "domain": "Integrations",
+       "severity": "high",
+       "evidence": "Client: 'our core vendor is upgrading the system next spring, and the date isn't final.'",
+       "mitigation": "Get the core platform, version, and upgrade timeline from the PM; confirm how the integration is versioned and regression-tested across the upgrade; agree a go-live window that avoids the upgrade."
+      },
+      {
+       "risk": "Compliance review gate (about six weeks per screen review) could delay launch if not scheduled early.",
+       "domain": "Timeline & resourcing",
+       "severity": "high",
+       "evidence": "Client: compliance 'has to sign off on every screen before we can launch... their review queue runs about six weeks.'",
+       "mitigation": "Book the compliance review queue now; build the screen-by-screen review schedule into the project plan; involve the compliance lead before design freezes."
+      },
+      {
+       "risk": "Identity verification and KYC flow is undefined, and it must pass compliance review before it can be designed.",
+       "domain": "Data & compliance",
+       "severity": "high",
+       "evidence": "Client does not know the exact checks or which are third-party: 'compliance owns that list.' Compliance lead session is pending.",
+       "mitigation": "Hold a session with the compliance lead to document current branch KYC checks and vendor dependencies before the digital flow is designed."
+      },
+      {
+       "risk": "Integration owner and core system details not yet confirmed, so integration scope cannot be estimated.",
+       "domain": "Stakeholders & governance",
+       "severity": "medium",
+       "evidence": "Client: 'my project manager will send you the name of the day-to-day integration owner along with the core platform details.'",
+       "mitigation": "Obtain named IT integration owner and core platform/version details before the next planning session."
+      }
+     ],
+     "next_question": {
+      "text": "{\"text\":\"Once the core upgrade date is confirmed, do you have a target go-live window for the digital account opening, and is there any member or regulatory deadline that drives it?\",\"domain\":\"Timeline & resourcing\",\"why\":\"Timeline and resourcing are only partly known. A target launch window is needed to test it against the six-week compliance queue and the upgrade date.\"}]",
+      "domain": "Scope & goals",
+      "why": ""
+     },
+     "done": false
+    },
+    {
+     "domain_scores": [
+      {
+       "domain": "Scope & goals",
+       "risk": 2,
+       "confidence": "medium",
+       "evidence": "Clear 12-month outcome: new members open a full account online in under 10 minutes. Measured by median completion time, share of digital vs. branch openings, and abandonment rate. Branch staff support it because it means fewer paper forms."
+      },
+      {
+       "domain": "Integrations",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Needs real-time create member record, open share/checking account, and post initial funding to the core. Core system and version not yet shared; integration owner not named. Core vendor upgrade next spring with date not final."
+      },
+      {
+       "domain": "Data & compliance",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Compliance must approve every screen before launch, a hard gate with roughly six-week review queue. Current KYC checks and third-party vendors not yet documented; compliance lead session still to be scheduled."
+      },
+      {
+       "domain": "Stakeholders & governance",
+       "risk": 3,
+       "confidence": "medium",
+       "evidence": "SVP sponsors a weekly steering meeting that makes the go-live decision. Compliance has a hard sign-off gate. IT day-to-day integration owner not yet named."
+      },
+      {
+       "domain": "Timeline & resourcing",
+       "risk": 5,
+       "confidence": "high",
+       "evidence": "Marketing has announced a March launch campaign with a specific date, which is the working target. It sits close to the core upgrade window next spring, and compliance needs about six weeks. No regulatory deadline drives it. Client wants to work backward from March early."
+      },
+      {
+       "domain": "Change readiness & training",
+       "risk": 2,
+       "confidence": "low",
+       "evidence": "Branch staff are supportive because it reduces paper forms. Training plans, staff capacity, and change impact have not been discussed."
+      }
+     ],
+     "top_risks": [
+      {
+       "risk": "Fixed March marketing date collides with the core upgrade window and the compliance review queue",
+       "domain": "Timeline & resourcing",
+       "severity": "high",
+       "evidence": "Marketing has announced a specific March date. Client acknowledges it is close to the spring core upgrade and that compliance needs about six weeks per review.",
+       "mitigation": "Build a backward schedule from March covering compliance screen reviews, integration build, and upgrade timing. Decide early whether March is a soft or hard date, and identify a fallback such as a soft launch or a campaign shift."
+      },
+      {
+       "risk": "Core upgrade date is not final and its effect on the integration is unknown",
+       "domain": "Integrations",
+       "severity": "high",
+       "evidence": "Client said the core vendor upgrade is next spring, the date is not final, and they need to understand how our integration handles it.",
+       "mitigation": "Get the core platform, version, and upgrade schedule from IT. Confirm how the integration will be versioned and tested across the upgrade, and whether it can go live before or after it."
+      },
+      {
+       "risk": "Compliance sign-off is a hard gate with a long review queue and KYC requirements not yet documented",
+       "domain": "Data & compliance",
+       "severity": "high",
+       "evidence": "Compliance must sign off every screen; review queue is about six weeks. Current KYC checks and vendors are held by compliance and not yet shared.",
+       "mitigation": "Schedule the compliance lead session now. Gather the KYC and vendor list, and submit screens for review as early as possible in batches."
+      },
+      {
+       "risk": "Day-to-day IT integration owner and core details not yet identified",
+       "domain": "Stakeholders & governance",
+       "severity": "medium",
+       "evidence": "Client will have the project manager send the integration owner name and core details later.",
+       "mitigation": "Make naming the IT integration owner and receiving core details a kickoff prerequisite."
+      }
+     ],
+     "next_question": {
+      "text": "{\"text\":\"When you say the March campaign date is the target, how firm is it? If compliance review or the core upgrade pushed launch to a later month, what would Marketing and the steering committee need to see to move the date?\",\"domain\":\"Timeline & resourcing\",\"why\":\"The March date is now the biggest schedule constraint. Knowing whether it is flexible determines whether the backward plan is feasible or needs a fallback.\"}]",
+      "domain": "Scope & goals",
+      "why": ""
+     },
+     "done": false
+    },
+    {
+     "domain_scores": [
+      {
+       "domain": "Scope & goals",
+       "risk": 2,
+       "confidence": "medium",
+       "evidence": "Clear outcome: new member opens a full account online in under 10 minutes, measured by median completion time, digital vs in-branch share, and abandonment rate. Branch staff support it because it reduces paper forms."
+      },
+      {
+       "domain": "Integrations",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Platform must create member record, open share/checking account, and post initial funding, ideally in real time. Core vendor upgrade next spring with date not final. Core system name, version, and integration owner not yet provided; deferred to project manager."
+      },
+      {
+       "domain": "Data & compliance",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Compliance must sign off on every screen (hard gate, about six-week review queue). Current KYC checks and third-party vendors not yet described; deferred to compliance lead."
+      },
+      {
+       "domain": "Stakeholders & governance",
+       "risk": 3,
+       "confidence": "medium",
+       "evidence": "SVP of Member Experience sponsors a weekly steering meeting that makes the go-live call. Compliance has a hard sign-off gate. Named IT integration owner not yet identified."
+      },
+      {
+       "domain": "Timeline & resourcing",
+       "risk": 5,
+       "confidence": "high",
+       "evidence": "Marketing has announced a March launch externally, which the client treats as firm. Core upgrade is next spring with no final date, overlapping the window. Compliance review takes about six weeks. No regulatory deadline. Steering would need a credible plan and a recommended alternative date to move it."
+      },
+      {
+       "domain": "Change readiness & training",
+       "risk": 2,
+       "confidence": "low",
+       "evidence": "Branch staff are supportive because digital opening means fewer paper forms. Training plans, staff capacity, and member communication not yet discussed."
+      }
+     ],
+     "top_risks": [
+      {
+       "risk": "March launch date collides with the core upgrade window and a six-week compliance review, with no confirmed upgrade date.",
+       "domain": "Timeline & resourcing",
+       "severity": "high",
+       "evidence": "Marketing announced a March date externally and the client treats it as firm. Core upgrade is next spring, date not final. Compliance review takes about six weeks per screen set.",
+       "mitigation": "Build a backward schedule from March that includes compliance review, and get the core upgrade date confirmed early. Prepare a recommended fallback date for the steering committee."
+      },
+      {
+       "risk": "Core upgrade timing and integration approach are unknown, which could force rework of the real-time funding and member record flow.",
+       "domain": "Integrations",
+       "severity": "high",
+       "evidence": "Client said the upgrade date is not final and asked how our integration handles it. Core platform details and integration owner are still pending.",
+       "mitigation": "Get core platform, version, and upgrade plan from the project manager. Confirm how the integration is versioned and tested across the upgrade before committing to a date."
+      },
+      {
+       "risk": "Compliance gate on every screen, with no current KYC inventory, could delay design and build.",
+       "domain": "Data & compliance",
+       "severity": "medium",
+       "evidence": "Compliance must sign off on every screen, with about six-week queue. Client deferred the KYC check list and vendor details to the compliance lead.",
+       "mitigation": "Schedule an early session with the compliance lead to document current KYC checks, third-party vendors, and screen-by-screen review requirements, and agree on a review cadence."
+      },
+      {
+       "risk": "Integration owner in IT is not yet named.",
+       "domain": "Stakeholders & governance",
+       "severity": "medium",
+       "evidence": "Client said the project manager will send the name of the day-to-day integration owner.",
+       "mitigation": "Confirm the IT integration owner and their availability before the kickoff plan is finalized."
+      }
+     ],
+     "next_question": {
+      "text": "Once you have the core upgrade date from your IT team, what is the earliest date IT says the upgrade could be complete, and would the upgrade freeze or change the core API you would integrate with?",
+      "domain": "Integrations",
+      "why": "The core upgrade date and whether it changes the integration surface determine whether a March launch is feasible at all. This is the largest unknown tied to the biggest schedule risk."
+     },
+     "done": false
+    },
+    {
+     "domain_scores": [
+      {
+       "domain": "Scope & goals",
+       "risk": 2,
+       "confidence": "medium",
+       "evidence": "Client gave a clear outcome: a new member can open an account fully online in under 10 minutes, measured by median completion time, digital vs. branch share, and abandonment rate. Branch staff support it because it means fewer paper forms."
+      },
+      {
+       "domain": "Integrations",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Needs real-time connection to core to create member record, open share/checking account, and post initial funding. Core is upgrading next spring on an unlocked date; client does not know if the upgrade freezes or changes the API. Core system and version not yet provided; integration owner not named."
+      },
+      {
+       "domain": "Data & compliance",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Compliance must sign off on every screen (hard gate, ~6-week review queue). Current KYC checks and which are vendor-run are not yet documented; client deferred to compliance lead, who has not yet been scheduled."
+      },
+      {
+       "domain": "Stakeholders & governance",
+       "risk": 3,
+       "confidence": "medium",
+       "evidence": "Client sponsors a weekly steering meeting that owns go-live. Compliance has a hard gate. Day-to-day IT integration owner not yet named. Branch staff are supportive."
+      },
+      {
+       "domain": "Timeline & resourcing",
+       "risk": 5,
+       "confidence": "high",
+       "evidence": "Marketing has announced a March launch date externally; client treats it as firm. No regulatory deadline. March sits close to the next-spring core upgrade, which is unlocked. Compliance review needs about six weeks. Steering would need a credible plan and alternative date to move it."
+      },
+      {
+       "domain": "Change readiness & training",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Client said branch staff are behind the initiative because it means fewer paper forms. No information yet on branch training, member communication, or change load. Unknown."
+      }
+     ],
+     "top_risks": [
+      {
+       "risk": "March launch date collides with the core upgrade window and the six-week compliance review gate",
+       "domain": "Timeline & resourcing",
+       "severity": "high",
+       "evidence": "Client: March date is 'announced externally' and treated as firm; core upgrade is next spring with no locked date; compliance review queue is about six weeks.",
+       "mitigation": "Get the core upgrade's earliest completion date and API change plan from IT this week. Build a backward schedule from March that includes the compliance review. Prepare a fallback launch date for steering before the Marketing lead time runs out."
+      },
+      {
+       "risk": "Core upgrade may freeze or change the API the integration depends on",
+       "domain": "Integrations",
+       "severity": "high",
+       "evidence": "Client: 'I also can't say whether the upgrade would freeze or change the API we'd integrate with'; upgrade date is not final.",
+       "mitigation": "Have IT confirm the upgrade schedule and API impact with the core vendor. Agree on a version strategy: build against the current version, plan retest on upgrade, and confirm the vendor's version-compatibility commitments."
+      },
+      {
+       "risk": "Compliance hard gate on every screen with no confirmed review plan",
+       "domain": "Data & compliance",
+       "severity": "high",
+       "evidence": "Client: compliance must sign off on every screen; queue runs about six weeks; KYC checks and vendor involvement not yet documented.",
+       "mitigation": "Schedule the compliance lead session now. Document the current KYC and screening flow, then agree on a screen-by-screen review schedule that runs in parallel with build."
+      },
+      {
+       "risk": "Integration owner and core system details not yet confirmed",
+       "domain": "Stakeholders & governance",
+       "severity": "medium",
+       "evidence": "Client will have project manager send core platform, version, and IT integration owner details later.",
+       "mitigation": "Make naming the IT integration owner and receiving core platform/version details a kickoff prerequisite."
+      }
+     ],
+     "next_question": {
+      "text": "Could you ask your IT team for their current best estimate of when the core upgrade will finish, and whether the vendor has said if the API changes or is frozen during the upgrade? Once you have that, what would you say to steering about moving March if the answer is later than the compliance review allows?",
+      "domain": "Integrations",
+      "why": "The upgrade completion date and API impact decide whether March is achievable. Without them, the backward plan and the steering recommendation cannot be built."
+     },
+     "done": false
+    },
+    {
+     "domain_scores": [
+      {
+       "domain": "Scope & goals",
+       "risk": 2,
+       "confidence": "medium",
+       "evidence": "Client states a clear outcome: new member opens an account fully online in under 10 minutes, measured by median completion time, digital vs. branch share, and abandonment rate. Branch staff support it because it reduces paper forms."
+      },
+      {
+       "domain": "Integrations",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Platform must create member record, open share/checking account, and post initial funding, ideally in real time. Core vendor upgrade is slated for next spring, date not locked; client cannot yet say whether the API freezes or changes. Core platform, version, and integration owner not yet identified."
+      },
+      {
+       "domain": "Data & compliance",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Compliance must sign off on every screen (hard gate) with roughly a six-week review queue. Client does not yet know the exact KYC/identity checks or which are third-party vendors; compliance lead session pending."
+      },
+      {
+       "domain": "Stakeholders & governance",
+       "risk": 2,
+       "confidence": "medium",
+       "evidence": "Client (SVP Member Experience) sponsors a weekly steering meeting that owns the go-live decision. Compliance has a hard sign-off gate. Marketing has announced a campaign for March and can adjust with lead time. Day-to-day IT integration owner not yet named."
+      },
+      {
+       "domain": "Timeline & resourcing",
+       "risk": 5,
+       "confidence": "high",
+       "evidence": "Marketing announced a March launch externally, treated as firm. Compliance review takes ~6 weeks, and the core upgrade is slated for next spring with no locked date, so it may overlap the March window. No earliest upgrade completion date is known yet."
+      },
+      {
+       "domain": "Change readiness & training",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Client says branch staff are supportive because it means fewer paper forms. No information yet on training needs, branch workflow changes, or member communication plans."
+      }
+     ],
+     "top_risks": [
+      {
+       "risk": "March launch date collides with the core upgrade window and the six-week compliance review, with no confirmed upgrade date.",
+       "domain": "Timeline & resourcing",
+       "severity": "high",
+       "evidence": "Marketing has announced a March date externally. Compliance needs ~6 weeks per review cycle. Core upgrade is slated for next spring, not locked, and the API freeze/change status is unknown.",
+       "mitigation": "Get the upgrade date and API freeze status from IT and the core vendor. Work backward from compliance review, and prepare a recommended alternative date and a phased plan for steering."
+      },
+      {
+       "risk": "Core upgrade may change or freeze the API the platform integrates with, forcing retesting or rework near launch.",
+       "domain": "Integrations",
+       "severity": "high",
+       "evidence": "Client cannot yet say whether the upgrade freezes or changes the API. Integration owner and core platform details still pending.",
+       "mitigation": "Confirm the core version, the vendor's upgrade plan, and whether we can build on the current version and move to the new one later. Name the integration owner early."
+      },
+      {
+       "risk": "Compliance gate on every screen with a ~6-week queue, and KYC/identity checks not yet documented.",
+       "domain": "Data & compliance",
+       "severity": "high",
+       "evidence": "Client says compliance must sign off on every screen before launch. Exact KYC checks and third-party vendors are unknown until the compliance lead session.",
+       "mitigation": "Hold the compliance lead session early. Submit screens for review as early as possible, and plan for review cycles that may need rework."
+      },
+      {
+       "risk": "Unknown change readiness and training needs for branch staff and members.",
+       "domain": "Change readiness & training",
+       "severity": "low",
+       "evidence": "Branch staff are supportive, but training, workflow change, and member communication have not been discussed.",
+       "mitigation": "Cover training and branch adoption in a later discovery question."
+      }
+     ],
+     "next_question": {
+      "text": "Who is the day-to-day IT integration owner for the core connection, and does your core vendor currently offer a sandbox or test environment we could build against before the upgrade?",
+      "domain": "Integrations",
+      "why": "Naming the integration owner and confirming a test environment reduces the integration risk and shows whether we can build against the current version while the upgrade is pending."
+     },
+     "done": false
+    }
+   ]
+  }
+ ]
+}

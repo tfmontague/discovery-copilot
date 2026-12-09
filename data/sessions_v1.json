@@ -1,0 +1,1420 @@
+{
+ "version": "v1",
+ "model": "claude-haiku-5-5",
+ "copilot_tokens": {
+  "input": 46397,
+  "output": 27258
+ },
+ "sessions": [
+  {
+   "client_id": "brightwater",
+   "name": "Brightwater Community Health",
+   "profile": "Community health network with 6 outpatient clinics, about 240 staff. Implementing a new patient scheduling and intake platform.",
+   "contact_role": "Director of Clinic Operations",
+   "turns": [
+    {
+     "question": "What is the main outcome you need from this project, and how will you know it worked 6 months after go-live?",
+     "domain": "Scope & goals",
+     "why": "Scope and success criteria are the foundation for every other risk, and nothing about goals has been discussed yet.",
+     "answer": "The main outcome is fewer no-shows and less time our front desk spends on the phone. Leadership also wants patients to be able to schedule online themselves. Six months out, I'd want to see a clear drop in our no-show rate and in inbound scheduling call volume, plus a healthy share of appointments being booked online. We haven't locked in exact targets yet, so I'd welcome your input on what's realistic based on similar rollouts."
+    },
+    {
+     "question": "Which systems does the new scheduling and intake platform need to connect with, such as your EHR, patient portal, or phone system?",
+     "domain": "Integrations",
+     "why": "Integrations are the biggest unknown and the main driver of effort, cost, and timeline for online self-scheduling.",
+     "answer": "The main one is our EHR, since all our scheduling lives there today. It's an older system, and the vendor only supports nightly flat-file exports, with no real-time API. So I need to understand how self-scheduling would work with that limitation, since patients will need to see accurate availability. Beyond the EHR, I'd want to talk through the patient portal and phone system, but I'd rather hear what you typically integrate with before I commit to a list."
+    },
+    {
+     "question": "Does your EHR vendor offer any supported scheduling API, write-back capability, or add-on module, or has anyone confirmed that the nightly export is the only option?",
+     "domain": "Integrations",
+     "why": "This determines whether real-time availability is achievable, which is the biggest technical risk to the self-scheduling goal.",
+     "answer": "As far as I know, the EHR vendor has told us they only support nightly flat-file exports and have no real-time API. I'm not aware of anyone formally asking about write-back or an add-on module, so I can't say that's been confirmed as the only option. I can take that question to them, but if you've worked around this limitation with similar EHRs, I'd like to hear how."
+    },
+    {
+     "question": "Who owns the EHR relationship and the decision to pursue integration options, and is the EHR vendor contract up for renewal or change soon?",
+     "domain": "Stakeholders & governance",
+     "why": "The integration constraint is the largest risk, and resolving it depends on who can engage the EHR vendor and whether the contract gives leverage or a timing window.",
+     "answer": "Our IT team manages the day-to-day EHR vendor relationship. Any decision to pursue integration options would come through me, with the CFO signing off on cost since he's our executive sponsor. I don't know the contract renewal timing off the top of my head, so I'll check on that and on whether there's any leverage there. Is that something you'd want to know before we scope the integration?"
+    },
+    {
+     "question": "Which systems and patient-facing channels are in scope for the first phase, and does the patient portal already exist, or is it part of what you're buying?",
+     "domain": "Integrations",
+     "why": "Patient portal and phone system are not yet scoped, and it's unclear whether the portal is a new dependency that would add integration work.",
+     "answer": "For the first phase, I'd say the core is online self-scheduling and digital intake connected to our EHR, with reminders to help bring down no-shows. I'd want to keep the phone system and any other channels out of phase one unless you think they're essential to the no-show goal. On the patient portal, I need to confirm with IT exactly what we have today and whether it would stay in place or be replaced. Can you tell me how your platform typically handles that, so I can ask them the right questions?"
+    },
+    {
+     "question": "What does your current no-show rate look like, and do you know roughly how many inbound scheduling calls your front desk takes per day?",
+     "domain": "Scope & goals",
+     "why": "Baseline metrics are needed to set realistic targets and judge whether the project worked six months after go-live.",
+     "answer": "Our no-show rate is somewhere in the high teens as a network, and it varies quite a bit by clinic. I don't have a reliable per-day call count in front of me, so I'd need to pull that from our phone system reports before I give you a number. I can get you both figures by clinic if you tell me what time period would be most useful for setting a baseline."
+    },
+    {
+     "question": "Who on your IT team would own the EHR integration work, and how much of their time could realistically be set aside over the next few months?",
+     "domain": "Timeline & resourcing",
+     "why": "Integration depends on IT capacity and an EHR-knowledgeable owner, and resourcing is still unknown. This also gets the IT contact identified for the portal and vendor questions.",
+     "answer": "Our IT team handles the EHR vendor relationship day to day, but I haven't yet named a specific person to own this integration work. I haven't confirmed how much of their time is available either, so I'd need to sit down with the IT lead before I commit to a number. It would help to know what you'd typically need from IT, such as hours per week and which skills, so I can take a concrete request to them."
+    }
+   ],
+   "steps": [
+    {
+     "domain_scores": [
+      {
+       "domain": "Scope & goals",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Client said the project is a new patient scheduling and intake platform across 6 outpatient clinics with about 240 staff. No specific goals, success metrics, or must-have features discussed yet."
+      },
+      {
+       "domain": "Integrations",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed. Unknown whether the platform must connect to the EHR, billing, or other systems."
+      },
+      {
+       "domain": "Data & compliance",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed. Patient intake involves health data, so HIPAA and data migration requirements are unknown."
+      },
+      {
+       "domain": "Stakeholders & governance",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Client is the Director of Clinic Operations. Executive sponsor, decision owners, and approval process are unknown."
+      },
+      {
+       "domain": "Timeline & resourcing",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed. Target go-live date, internal staffing, and budget are unknown."
+      },
+      {
+       "domain": "Change readiness & training",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed. Staff readiness and training capacity across 6 clinics are unknown."
+      }
+     ],
+     "top_risks": [
+      {
+       "risk": "Unclear scope and success criteria for a multi-clinic scheduling and intake rollout",
+       "domain": "Scope & goals",
+       "severity": "medium",
+       "evidence": "Only the project type, clinic count, and staff size are known.",
+       "mitigation": "Confirm the must-have outcomes and success metrics in the next discovery round."
+      },
+      {
+       "risk": "Unknown integration dependencies with clinical and billing systems",
+       "domain": "Integrations",
+       "severity": "medium",
+       "evidence": "No systems have been named yet.",
+       "mitigation": "Inventory all systems the scheduling and intake platform must exchange data with."
+      }
+     ],
+     "next_question": {
+      "text": "What is the main outcome you need from this project, and how will you know it worked 6 months after go-live?",
+      "domain": "Scope & goals",
+      "why": "Scope and success criteria are the foundation for every other risk, and nothing about goals has been discussed yet."
+     },
+     "done": false
+    },
+    {
+     "domain_scores": [
+      {
+       "domain": "Scope & goals",
+       "risk": 3,
+       "confidence": "medium",
+       "evidence": "Client wants fewer no-shows, less front desk phone time, and patients self-scheduling online. Six-month success measures are directional (clear drop, healthy share online), with no exact targets set yet and no baseline numbers shared."
+      },
+      {
+       "domain": "Integrations",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not discussed yet. Unknown whether the scheduling platform must connect to the EHR, patient portal, or phone system."
+      },
+      {
+       "domain": "Data & compliance",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not discussed. Intake involves patient data, so HIPAA and data migration needs are unknown."
+      },
+      {
+       "domain": "Stakeholders & governance",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Leadership is named as wanting online self-scheduling. Decision-making, sponsor, and approval process have not been described."
+      },
+      {
+       "domain": "Timeline & resourcing",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not discussed. Go-live date, internal project team, and availability are unknown."
+      },
+      {
+       "domain": "Change readiness & training",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Front desk staff workload is a concern (phone time), which suggests they will be affected by change, but their readiness and training capacity are unknown."
+      }
+     ],
+     "top_risks": [
+      {
+       "risk": "Success targets and baselines are undefined, so the project may not be measurable at six months.",
+       "domain": "Scope & goals",
+       "severity": "medium",
+       "evidence": "No exact targets yet; client asked for input on what is realistic.",
+       "mitigation": "Pull current no-show rate, call volume, and online booking baseline from the last 6-12 months before setting targets."
+      },
+      {
+       "risk": "Online self-scheduling is a leadership expectation that may need integration and patient-facing changes beyond the core platform.",
+       "domain": "Integrations",
+       "severity": "medium",
+       "evidence": "Leadership wants patients to schedule online themselves; the link to EHR and portal is not yet described.",
+       "mitigation": "Confirm the systems that must integrate (EHR, portal, phone/IVR) in the next discovery round."
+      }
+     ],
+     "next_question": {
+      "text": "Which systems does the new scheduling and intake platform need to connect with, such as your EHR, patient portal, or phone system?",
+      "domain": "Integrations",
+      "why": "Integrations are the biggest unknown and the main driver of effort, cost, and timeline for online self-scheduling."
+     },
+     "done": false
+    },
+    {
+     "domain_scores": [
+      {
+       "domain": "Scope & goals",
+       "risk": 3,
+       "confidence": "medium",
+       "evidence": "Client wants fewer no-shows, less front-desk phone time, and online self-scheduling. 'We haven't locked in exact targets yet' and asked for benchmarks from similar rollouts."
+      },
+      {
+       "domain": "Integrations",
+       "risk": 5,
+       "confidence": "high",
+       "evidence": "EHR is the main integration and 'all our scheduling lives there today.' It is an 'older system' with 'only nightly flat-file exports, with no real-time API.' Patients need 'accurate availability' for self-scheduling. Patient portal and phone system integration are undefined."
+      },
+      {
+       "domain": "Data & compliance",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed. Intake involves patient data, so compliance requirements are unknown."
+      },
+      {
+       "domain": "Stakeholders & governance",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Client is Director of Clinic Operations; leadership wants online self-scheduling. Other stakeholders, IT, and decision rights are unknown."
+      },
+      {
+       "domain": "Timeline & resourcing",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "No timeline or resourcing discussed yet."
+      },
+      {
+       "domain": "Change readiness & training",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed. Front desk staff will likely change how they work, but readiness is unknown."
+      }
+     ],
+     "top_risks": [
+      {
+       "risk": "Nightly flat-file EHR exports cannot supply real-time availability, so online self-scheduling could show patients slots that are already booked, causing double-bookings and failed visits.",
+       "domain": "Integrations",
+       "severity": "high",
+       "evidence": "Vendor supports only nightly flat-file exports, no real-time API; client needs patients to see accurate availability.",
+       "mitigation": "Confirm with EHR vendor whether bi-directional scheduling write-back or a supported scheduling API/add-on exists. If not, design a booking buffer, limit online slots to pre-released blocks, or phase self-scheduling after integration is solved."
+      },
+      {
+       "risk": "Undefined scope for patient portal and phone system integrations may expand project scope late.",
+       "domain": "Integrations",
+       "severity": "medium",
+       "evidence": "Client wants to discuss portal and phone system but has not committed to a list.",
+       "mitigation": "Run an integration inventory workshop with IT and the EHR vendor before contract signing."
+      },
+      {
+       "risk": "Success targets (no-show rate, call volume, online booking share) are not yet defined, making it hard to judge success.",
+       "domain": "Scope & goals",
+       "severity": "medium",
+       "evidence": "'We haven't locked in exact targets yet.'",
+       "mitigation": "Capture baseline metrics now and agree on target ranges with leadership before kickoff."
+      }
+     ],
+     "next_question": {
+      "text": "Does your EHR vendor offer any supported scheduling API, write-back capability, or add-on module, or has anyone confirmed that the nightly export is the only option?",
+      "domain": "Integrations",
+      "why": "This determines whether real-time availability is achievable, which is the biggest technical risk to the self-scheduling goal."
+     },
+     "done": false
+    },
+    {
+     "domain_scores": [
+      {
+       "domain": "Scope & goals",
+       "risk": 3,
+       "confidence": "medium",
+       "evidence": "Client wants fewer no-shows, less front-desk phone time, and online self-scheduling. No exact targets yet; client asked for realistic benchmarks."
+      },
+      {
+       "domain": "Integrations",
+       "risk": 5,
+       "confidence": "high",
+       "evidence": "Primary EHR is older, vendor supports only nightly flat-file exports with no real-time API. Client needs accurate availability for self-scheduling. Write-back and add-on options not yet formally asked of vendor. Patient portal and phone system integrations not yet scoped."
+      },
+      {
+       "domain": "Data & compliance",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed. Intake will likely handle patient data, but privacy, consent, and data-handling requirements are unknown."
+      },
+      {
+       "domain": "Stakeholders & governance",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Client is Director of Clinic Operations. Leadership wants online self-scheduling. Decision-makers, IT/EHR owner, and sign-off process are not yet known."
+      },
+      {
+       "domain": "Timeline & resourcing",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "No timeline or resourcing discussed yet. Vendor dependency on the EHR could affect schedule."
+      },
+      {
+       "domain": "Change readiness & training",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed. Front desk staff (240 staff across 6 clinics) will change how they handle calls and scheduling; readiness unknown."
+      }
+     ],
+     "top_risks": [
+      {
+       "risk": "Self-scheduling may show inaccurate availability because the EHR only provides nightly flat-file exports, so double-bookings or stale slots are likely.",
+       "domain": "Integrations",
+       "severity": "high",
+       "evidence": "Vendor supports only nightly flat-file exports, no real-time API. Client said patients need to see accurate availability.",
+       "mitigation": "Formally ask the EHR vendor about write-back, supported scheduling APIs, HL7/FHIR interfaces, and add-on modules. Until then, design for a 24-hour-stale availability window (e.g., reserve slots for online booking, or restrict online booking to later-dated appointments) and test with real data."
+      },
+      {
+       "risk": "Vendor capability is unconfirmed; the 'nightly export only' position is secondhand and not yet verified in writing.",
+       "domain": "Integrations",
+       "severity": "high",
+       "evidence": "Client is not aware of anyone formally asking about write-back or add-on modules.",
+       "mitigation": "Get a written answer from the EHR vendor on all integration options before committing to a design or budget."
+      },
+      {
+       "risk": "Success targets (no-show rate, call volume, online booking share) are not yet defined, making it hard to judge success at 6 months.",
+       "domain": "Scope & goals",
+       "severity": "medium",
+       "evidence": "Client said targets are not locked in and asked for input on realistic benchmarks.",
+       "mitigation": "Capture baseline no-show rate, call volume, and current online booking share now; agree on target ranges with leadership before kickoff."
+      }
+     ],
+     "next_question": {
+      "text": "Who owns the EHR relationship and the decision to pursue integration options, and is the EHR vendor contract up for renewal or change soon?",
+      "domain": "Stakeholders & governance",
+      "why": "The integration constraint is the largest risk, and resolving it depends on who can engage the EHR vendor and whether the contract gives leverage or a timing window."
+     },
+     "done": false,
+     "kickoff_plan": []
+    },
+    {
+     "domain_scores": [
+      {
+       "domain": "Scope & goals",
+       "risk": 3,
+       "confidence": "medium",
+       "evidence": "Primary goals are fewer no-shows and less front-desk phone time, plus online self-scheduling. Client said targets are not locked in and asked for benchmark input. Success measures are named but not quantified."
+      },
+      {
+       "domain": "Integrations",
+       "risk": 5,
+       "confidence": "high",
+       "evidence": "EHR is the core system, holds all scheduling today, and is an older system with only nightly flat-file exports and no real-time API. Client said self-scheduling needs accurate availability. Write-back, add-on modules, and other vendor options are unconfirmed. Patient portal and phone system are not yet scoped."
+      },
+      {
+       "domain": "Data & compliance",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed. Patient data handling, HIPAA obligations, and intake data flows are unknown."
+      },
+      {
+       "domain": "Stakeholders & governance",
+       "risk": 3,
+       "confidence": "medium",
+       "evidence": "Client (Director of Clinic Operations) owns integration decisions. CFO is executive sponsor and signs off on cost. IT team manages day-to-day EHR vendor relationship. Leadership wants online self-scheduling. EHR contract renewal timing is unknown and is being checked."
+      },
+      {
+       "domain": "Timeline & resourcing",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed. No go-live date, budget, or internal resourcing has been stated. EHR contract timing is unknown."
+      },
+      {
+       "domain": "Change readiness & training",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed. Front desk staff (about 240 total across 6 clinics) will be affected by reduced phone volume, but their readiness is unknown."
+      }
+     ],
+     "top_risks": [
+      {
+       "risk": "Self-scheduling depends on real-time availability, but the EHR only offers nightly flat-file exports, so online bookings could show stale slots and cause double-booking or patient frustration.",
+       "domain": "Integrations",
+       "severity": "high",
+       "evidence": "Client said the vendor supports only nightly flat-file exports with no real-time API, and that patients need accurate availability.",
+       "mitigation": "Ask the EHR vendor in writing about write-back, scheduling APIs, and add-on modules. Pilot a read-only or delayed-availability design, and define acceptable staleness before scoping self-scheduling."
+      },
+      {
+       "risk": "Integration options are unconfirmed, so the project may be scoped or funded before the technical path is known.",
+       "domain": "Integrations",
+       "severity": "high",
+       "evidence": "Client said nobody has formally asked about write-back or add-on modules, and it is not confirmed that the nightly export is the only option.",
+       "mitigation": "Make a formal written vendor inquiry a pre-scoping gate. Include IT in the questions."
+      },
+      {
+       "risk": "EHR contract timing and leverage are unknown, which affects the cost and timing of any integration work.",
+       "domain": "Stakeholders & governance",
+       "severity": "medium",
+       "evidence": "Client does not know the renewal date and will check on it and any leverage.",
+       "mitigation": "Confirm renewal date and terms before integration scoping. Bring the CFO in early on cost options."
+      },
+      {
+       "risk": "No-show and call-volume targets are not set, so success may be hard to measure at six months.",
+       "domain": "Scope & goals",
+       "severity": "medium",
+       "evidence": "Client said targets are not locked in and asked for benchmark input.",
+       "mitigation": "Capture baseline no-show rate, call volume, and online booking share now. Set targets with the CFO and clinic leads before kickoff."
+      }
+     ],
+     "next_question": {
+      "text": "Which systems and patient-facing channels are in scope for the first phase, and does the patient portal already exist, or is it part of what you're buying?",
+      "domain": "Integrations",
+      "why": "Patient portal and phone system are not yet scoped, and it's unclear whether the portal is a new dependency that would add integration work."
+     },
+     "done": false
+    },
+    {
+     "domain_scores": [
+      {
+       "domain": "Scope & goals",
+       "risk": 3,
+       "confidence": "medium",
+       "evidence": "Client wants fewer no-shows, lower front-desk phone volume, and online self-scheduling. No exact targets yet ('We haven't locked in exact targets yet'). Phase one proposed as online self-scheduling, digital intake tied to EHR, and reminders; phone and other channels deferred."
+      },
+      {
+       "domain": "Integrations",
+       "risk": 5,
+       "confidence": "high",
+       "evidence": "EHR is 'an older system' with 'nightly flat-file exports' and 'no real-time API.' Client needs 'accurate availability' for self-scheduling. Write-back, add-on modules, and other supported options have not been confirmed with the vendor. Patient portal status unknown and may be replaced."
+      },
+      {
+       "domain": "Data & compliance",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed. Patient data handling, privacy requirements, and intake data flows are unknown."
+      },
+      {
+       "domain": "Stakeholders & governance",
+       "risk": 2,
+       "confidence": "medium",
+       "evidence": "Client is the Director of Clinic Operations and owns the decision to pursue integration. CFO is executive sponsor and signs off on cost. IT team manages day-to-day EHR vendor relationship. Leadership wants online self-scheduling."
+      },
+      {
+       "domain": "Timeline & resourcing",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "EHR contract renewal timing unknown ('I don't know the contract renewal timing off the top of my head'). Integration approach and vendor leverage not yet determined. No go-live date discussed."
+      },
+      {
+       "domain": "Change readiness & training",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed. Front-desk staff impact (phone volume reduction, workflow change) is implied but training readiness and staff buy-in are unknown."
+      }
+     ],
+     "top_risks": [
+      {
+       "risk": "Self-scheduling may show inaccurate availability because the EHR only offers nightly flat-file exports with no real-time API",
+       "domain": "Integrations",
+       "severity": "high",
+       "evidence": "'nightly flat-file exports, with no real-time API'; client needs 'patients will need to see accurate availability'",
+       "mitigation": "Confirm in writing with the EHR vendor whether any write-back, scheduling API, or add-on module exists; if not, design a booking model that tolerates up to 24-hour staleness (e.g., reserved slots, request-to-book with confirmation) and test it before committing."
+      },
+      {
+       "risk": "Patient portal status unknown; may need replacement, adding scope and cost",
+       "domain": "Integrations",
+       "severity": "medium",
+       "evidence": "'I need to confirm with IT exactly what we have today and whether it would stay in place or be replaced.'",
+       "mitigation": "Get an inventory of the current portal and its EHR connection from IT before finalizing phase one scope."
+      },
+      {
+       "risk": "EHR contract renewal timing and leverage unknown, which could constrain integration options or budget",
+       "domain": "Timeline & resourcing",
+       "severity": "medium",
+       "evidence": "'I don't know the contract renewal timing off the top of my head, so I'll check on that and on whether there's any leverage there.'",
+       "mitigation": "Confirm renewal date and any negotiation window with the CFO and IT before scoping integration spend."
+      }
+     ],
+     "next_question": {
+      "text": "What does your current no-show rate look like, and do you know roughly how many inbound scheduling calls your front desk takes per day?",
+      "domain": "Scope & goals",
+      "why": "Baseline metrics are needed to set realistic targets and judge whether the project worked six months after go-live."
+     },
+     "done": false,
+     "kickoff_plan": []
+    },
+    {
+     "domain_scores": [
+      {
+       "domain": "Scope & goals",
+       "risk": 3,
+       "confidence": "medium",
+       "evidence": "Goals are clear directionally: fewer no-shows, less front desk phone time, and online self-scheduling. Phase one is defined as self-scheduling, digital intake, and reminders tied to the EHR. No targets are set yet, and baseline data is not yet pulled (no-show rate 'somewhere in the high teens', call volume unknown)."
+      },
+      {
+       "domain": "Integrations",
+       "risk": 5,
+       "confidence": "high",
+       "evidence": "EHR is 'an older system' where scheduling lives, with only nightly flat-file exports and no real-time API. Patients need 'accurate availability', which this conflicts with. Write-back and add-on options have not been confirmed with the vendor. Patient portal status is unknown and may be replaced or kept."
+      },
+      {
+       "domain": "Data & compliance",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed. Intake will carry patient data, but no questions have covered privacy, consent, data residency, or BAA requirements."
+      },
+      {
+       "domain": "Stakeholders & governance",
+       "risk": 3,
+       "confidence": "medium",
+       "evidence": "Client is Director of Clinic Operations and the decision route runs through them. CFO is executive sponsor and signs off on cost. IT manages the day-to-day EHR vendor relationship. Leadership wants online self-scheduling. IT's involvement in integration decisions is not yet defined."
+      },
+      {
+       "domain": "Timeline & resourcing",
+       "risk": 4,
+       "confidence": "low",
+       "evidence": "EHR contract renewal timing is unknown and the client will check on it, along with whether there is leverage. No timeline or internal resourcing has been discussed. Vendor-side constraints could extend the schedule."
+      },
+      {
+       "domain": "Change readiness & training",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed. Front desk staff are the most affected group, since their call workload is a stated goal, but their readiness and training needs are unknown. 240 staff across 6 clinics."
+      }
+     ],
+     "top_risks": [
+      {
+       "risk": "EHR has no real-time API, so self-scheduling may show stale availability and cause double-bookings or patient frustration",
+       "domain": "Integrations",
+       "severity": "high",
+       "evidence": "Vendor supports only nightly flat-file exports; client says patients 'will need to see accurate availability'.",
+       "mitigation": "Confirm in writing with the EHR vendor whether write-back, an API, or an add-on exists. Design the self-scheduling model around the nightly-sync limit (e.g., restricted slot inventory or booking requests) until then."
+      },
+      {
+       "risk": "Success metrics and baselines are not yet defined, so the project cannot be measured at six months",
+       "domain": "Scope & goals",
+       "severity": "medium",
+       "evidence": "No targets set; no-show rate is 'high teens' with no clinic-level baseline; call volume not pulled.",
+       "mitigation": "Pull 3 to 6 months of no-show and call-volume data by clinic before finalizing targets."
+      },
+      {
+       "risk": "EHR contract timing and patient portal status unknown, which may affect scope and budget",
+       "domain": "Timeline & resourcing",
+       "severity": "medium",
+       "evidence": "Client does not know renewal timing and has not confirmed whether the portal stays or is replaced.",
+       "mitigation": "Get renewal date and portal inventory from IT before scoping and budget approval."
+      }
+     ],
+     "next_question": {
+      "text": "Who on your IT team would own the EHR integration work, and how much of their time could realistically be set aside over the next few months?",
+      "domain": "Timeline & resourcing",
+      "why": "Integration depends on IT capacity and an EHR-knowledgeable owner, and resourcing is still unknown. This also gets the IT contact identified for the portal and vendor questions."
+     },
+     "done": false
+    },
+    {
+     "domain_scores": [
+      {
+       "domain": "Scope & goals",
+       "risk": 3,
+       "confidence": "medium",
+       "evidence": "Primary goals are fewer no-shows and less front-desk phone time, plus online self-scheduling. No exact targets yet; wants input on realistic outcomes. Phase 1 proposed as online self-scheduling and digital intake tied to EHR, with reminders; phone and other channels deferred. Baseline no-show data (high teens, varies by clinic) and call volume not yet pulled."
+      },
+      {
+       "domain": "Integrations",
+       "risk": 5,
+       "confidence": "high",
+       "evidence": "Core EHR is older and only supports nightly flat-file exports, no real-time API. Patients need accurate availability for self-scheduling. Vendor has not been formally asked about write-back or add-on modules. Patient portal existence/replacement status unknown and pending IT confirmation."
+      },
+      {
+       "domain": "Data & compliance",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed. Digital intake and patient scheduling imply PHI handling, but no questions on privacy, security, consent, or data residency have been asked or answered."
+      },
+      {
+       "domain": "Stakeholders & governance",
+       "risk": 3,
+       "confidence": "medium",
+       "evidence": "Director of Clinic Operations is decision-maker for integration options; CFO is executive sponsor who signs off on cost; IT manages day-to-day EHR vendor relationship. No IT owner named yet. Leadership wants online self-scheduling."
+      },
+      {
+       "domain": "Timeline & resourcing",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "EHR contract renewal timing unknown, to be checked. No IT integration owner named and their available hours unconfirmed: 'I haven't confirmed how much of their time is available either.' No target dates discussed."
+      },
+      {
+       "domain": "Change readiness & training",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed. Front desk currently handles heavy phone scheduling, so workflow change is likely, but staff readiness and training plans have not been explored."
+      }
+     ],
+     "top_risks": [
+      {
+       "risk": "EHR has no real-time API; self-scheduling needs accurate availability but only nightly flat-file exports are supported, risking double-bookings or stale slots.",
+       "domain": "Integrations",
+       "severity": "high",
+       "evidence": "'The vendor only supports nightly flat-file exports, with no real-time API.' Write-back and add-on options not formally confirmed.",
+       "mitigation": "Formally ask the EHR vendor about write-back, add-on scheduling modules, and FHIR/API roadmap; design a scheduling model (e.g., reserved slot blocks, buffer, real-time booking limits) that tolerates nightly sync latency."
+      },
+      {
+       "risk": "No named IT owner or confirmed capacity for integration work.",
+       "domain": "Timeline & resourcing",
+       "severity": "high",
+       "evidence": "'I haven't yet named a specific person to own this integration work... I haven't confirmed how much of their time is available either.'",
+       "mitigation": "Name an IT integration owner and confirm weekly hours before scoping; get CFO sign-off on the resourcing request."
+      },
+      {
+       "risk": "EHR contract renewal timing and leverage unknown, which could constrain integration options or cost.",
+       "domain": "Stakeholders & governance",
+       "severity": "medium",
+       "evidence": "'I don't know the contract renewal timing off the top of my head.'",
+       "mitigation": "Confirm renewal date and any change-of-scope terms with IT and procurement before committing to an integration path."
+      },
+      {
+       "risk": "Patient portal status (existing vs. replaced) unknown, affecting scope and integration points.",
+       "domain": "Scope & goals",
+       "severity": "medium",
+       "evidence": "'I need to confirm with IT exactly what we have today and whether it would stay in place or be replaced.'",
+       "mitigation": "Inventory the portal, its vendor, and its EHR connection with IT before finalizing phase 1 scope."
+      },
+      {
+       "risk": "No baseline metrics yet for no-show rate by clinic or inbound call volume.",
+       "domain": "Scope & goals",
+       "severity": "medium",
+       "evidence": "No-show rate 'somewhere in the high teens'; call volume not measured per day.",
+       "mitigation": "Pull 3 months of no-show and call data by clinic from phone and EHR reports before setting targets."
+      }
+     ],
+     "done": true
+    }
+   ]
+  },
+  {
+   "client_id": "northgate",
+   "name": "Northgate Supply Co.",
+   "profile": "Regional distributor of industrial parts, about 900 employees across 4 warehouses. Implementing a cloud procurement and supplier management platform.",
+   "contact_role": "VP of Procurement",
+   "turns": [
+    {
+     "question": "What is the main business problem you want this platform to solve? For example, supplier onboarding, purchase approvals, spend visibility, or something else?",
+     "domain": "Scope & goals",
+     "why": "Scope and goals are the foundation for every other decision, and nothing about them has been discussed yet.",
+     "answer": "It's two things, really. We want one consistent purchasing process across all four warehouses, and we want real visibility into what we spend with each supplier. Right now each site does things a little differently, and a lot of approvals are still on paper, so it's hard to see the full picture or enforce anything consistently. If we get a single process and clean spend reporting, I'd call that a success."
+    },
+    {
+     "question": "Which systems hold your purchasing and supplier data today, such as an ERP, accounting system, or spreadsheets, and will the new platform need to pull from or push data back to them?",
+     "domain": "Integrations",
+     "why": "Integration scope is the largest unknown and strongly affects timeline, cost, and whether clean spend reporting is achievable.",
+     "answer": "Our supplier and purchasing data sits in three separate ERPs we inherited through acquisitions. The same supplier often shows up under different names and IDs in each one, so reconciling that will matter for spend reporting. We'd want the platform to pull data from all three and push approved POs back. The ERPs have usable APIs, and our IT team is small but experienced with integrations."
+    },
+    {
+     "question": "Who besides you needs to sign off on a single purchasing process across the four warehouses, and have those site leaders already agreed to standardize?",
+     "domain": "Stakeholders & governance",
+     "why": "Site-level variation and paper approvals point to distributed decision-making, and governance is the biggest unknown that could stall a single process.",
+     "answer": "Our COO is the executive sponsor and the final sign-off. She's retiring in about two months and no successor has been named yet. The warehouse managers are mostly enthusiastic since they're tired of paper approvals, but leadership has also asked for a few custom approval workflows per warehouse to keep everyone happy. So I'd say they're on board with the goal, but not fully aligned on how standardized it will be."
+    },
+    {
+     "question": "Who is the likely interim or permanent successor for the COO's sponsor role, and have they agreed to take on the final sign-off on the process design?",
+     "domain": "Stakeholders & governance",
+     "why": "The sponsor gap is the highest-severity risk, and it directly affects whether the standardization decision can be made before kickoff.",
+     "answer": "We don't know yet. No successor has been named, so nobody has agreed to take on the sign-off. I don't want to guess at who it will be. I'll push to get an interim sponsor identified, ideally before the process design is finalized, so we're not building on a decision that gets revisited later. If you have a way to structure the early design work that holds up through that transition, I'd like to hear it."
+    },
+    {
+     "question": "Once you have an interim sponsor, what is the single decision you most need them to make first, and do you have a fallback if no one steps in before kickoff?",
+     "domain": "Stakeholders & governance",
+     "why": "Sponsor vacancy is the highest risk. Knowing the first decision and the fallback tells us whether design work can start safely now or must wait.",
+     "answer": "The first decision I'd need is how standardized the process will be: one core approval workflow for all four sites, and how much per-warehouse variation we allow on top of it. Leadership has asked for custom workflows per warehouse, and those aren't in the signed scope, so the sponsor needs to either approve them as a change or hold the line. If nobody steps in before kickoff, my fallback is to ask the CEO to formally delegate interim sign-off, possibly to me. In the meantime we'd start with the pieces nobody disputes, like the core approval flow, the supplier data cleanup, and the ERP integrations, and park the custom workflows until a sponsor is in place."
+    }
+   ],
+   "steps": [
+    {
+     "domain_scores": [
+      {
+       "domain": "Scope & goals",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Client profile only: regional industrial parts distributor, ~900 employees, 4 warehouses, implementing a cloud procurement and supplier management platform. Specific goals and scope not yet discussed."
+      },
+      {
+       "domain": "Integrations",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed. Unknown which ERP, warehouse, or supplier systems the platform must connect to."
+      },
+      {
+       "domain": "Data & compliance",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed. Unknown data migration needs, supplier data quality, or compliance obligations."
+      },
+      {
+       "domain": "Stakeholders & governance",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Client is the VP of Procurement, which suggests a clear executive sponsor. Wider stakeholder and approval structure is unknown."
+      },
+      {
+       "domain": "Timeline & resourcing",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed. Target go-live date and internal resourcing are unknown."
+      },
+      {
+       "domain": "Change readiness & training",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed. Unknown how warehouse and buyer teams will adapt to the new process."
+      }
+     ],
+     "top_risks": [
+      {
+       "risk": "Unclear scope and success criteria for a multi-site procurement rollout",
+       "domain": "Scope & goals",
+       "severity": "medium",
+       "evidence": "Only the high-level profile is known so far.",
+       "mitigation": "Define in-scope processes, sites, and measurable goals before design begins."
+      }
+     ],
+     "next_question": {
+      "text": "What is the main business problem you want this platform to solve? For example, supplier onboarding, purchase approvals, spend visibility, or something else?",
+      "domain": "Scope & goals",
+      "why": "Scope and goals are the foundation for every other decision, and nothing about them has been discussed yet."
+     },
+     "done": false
+    },
+    {
+     "domain_scores": [
+      {
+       "domain": "Scope & goals",
+       "risk": 3,
+       "confidence": "medium",
+       "evidence": "Client wants 'one consistent purchasing process across all four warehouses' and 'real visibility into what we spend with each supplier.' Success defined as a single process plus clean spend reporting. Goals are clear, but it's unclear how much each site's current process differs or how much they will accept standardizing."
+      },
+      {
+       "domain": "Integrations",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not discussed. Unknown whether the platform must connect to ERP, accounting, or warehouse systems for spend reporting."
+      },
+      {
+       "domain": "Data & compliance",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not discussed. Client mentioned paper approvals, so supplier and approval data is likely not digitized. Data quality and compliance needs are unknown."
+      },
+      {
+       "domain": "Stakeholders & governance",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Client is VP of Procurement and is pushing for consistent enforcement across sites. Site leadership buy-in and approval authority are not yet known."
+      },
+      {
+       "domain": "Timeline & resourcing",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not discussed. No target date or internal resourcing information yet."
+      },
+      {
+       "domain": "Change readiness & training",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Client says 'each site does things a little differently' and approvals are on paper. This suggests change effort across four sites, but readiness is not yet assessed."
+      }
+     ],
+     "top_risks": [
+      {
+       "risk": "Four sites currently run different purchasing processes, so standardizing may meet local resistance",
+       "domain": "Change readiness & training",
+       "severity": "high",
+       "evidence": "'Each site does things a little differently' and 'a lot of approvals are still on paper.'",
+       "mitigation": "Document current-state process per site early and get agreement on a single global standard with named site owners."
+      },
+      {
+       "risk": "Spend visibility depends on clean supplier and transaction data that may not be digitized today",
+       "domain": "Data & compliance",
+       "severity": "medium",
+       "evidence": "Paper approvals limit visibility into 'the full picture.'",
+       "mitigation": "Run a data readiness assessment on supplier master and historical spend before design."
+      },
+      {
+       "risk": "Unknown integration needs for spend reporting",
+       "domain": "Integrations",
+       "severity": "medium",
+       "evidence": "Not yet discussed; spend reporting usually depends on finance and ERP data.",
+       "mitigation": "Ask about current ERP and finance systems in next discovery round."
+      }
+     ],
+     "next_question": {
+      "text": "Which systems hold your purchasing and supplier data today, such as an ERP, accounting system, or spreadsheets, and will the new platform need to pull from or push data back to them?",
+      "domain": "Integrations",
+      "why": "Integration scope is the largest unknown and strongly affects timeline, cost, and whether clean spend reporting is achievable."
+     },
+     "done": false
+    },
+    {
+     "domain_scores": [
+      {
+       "domain": "Scope & goals",
+       "risk": 2,
+       "confidence": "medium",
+       "evidence": "Client wants one consistent purchasing process across all four warehouses and real visibility into spend by supplier. Success defined as a single process and clean spend reporting. Approvals currently paper-based and inconsistent by site."
+      },
+      {
+       "domain": "Integrations",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Three inherited ERPs with usable APIs. Client wants to pull data from all three and push approved POs back. Same supplier appears under different names and IDs across systems, so reconciliation is required. Small but experienced IT team."
+      },
+      {
+       "domain": "Data & compliance",
+       "risk": 4,
+       "confidence": "low",
+       "evidence": "Supplier master data is duplicated and inconsistent across three ERPs. No information yet on data cleansing ownership, data residency, or compliance requirements."
+      },
+      {
+       "domain": "Stakeholders & governance",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Client is VP of Procurement. Four warehouses currently run processes differently, suggesting site-level resistance or autonomy. Not yet discussed who owns decisions or sign-off."
+      },
+      {
+       "domain": "Timeline & resourcing",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Small IT team described as experienced. No timeline, budget, or dedicated resource commitments discussed yet."
+      },
+      {
+       "domain": "Change readiness & training",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Paper-based approvals and site-specific practices mean a process shift is needed. Training and adoption plans not yet discussed."
+      }
+     ],
+     "top_risks": [
+      {
+       "risk": "Supplier master data duplicated and inconsistent across three ERPs, which will undermine spend reporting and matching",
+       "domain": "Data & compliance",
+       "severity": "high",
+       "evidence": "Same supplier appears under different names and IDs in each ERP. Client expects reconciliation to matter for spend reporting.",
+       "mitigation": "Run a supplier master data cleansing and deduplication workstream before integration design; agree a golden supplier ID and survivorship rules."
+      },
+      {
+       "risk": "Three-ERP integration (bidirectional PO flow) with a small IT team",
+       "domain": "Integrations",
+       "severity": "high",
+       "evidence": "Pull from three ERPs and push approved POs back. Small but experienced IT team.",
+       "mitigation": "Scope integration phases by ERP; confirm API limits, data volumes, and IT capacity; consider phasing pull-only first."
+      },
+      {
+       "risk": "Site-level process variation and paper approvals may resist a single standard process",
+       "domain": "Change readiness & training",
+       "severity": "medium",
+       "evidence": "Each site does things a little differently; approvals still on paper.",
+       "mitigation": "Engage site leads early, define a global standard with limited local variants, and plan training per site."
+      },
+      {
+       "risk": "Unclear governance and decision ownership across four warehouses",
+       "domain": "Stakeholders & governance",
+       "severity": "medium",
+       "evidence": "Not yet discussed; inconsistency across sites implies distributed decision-making.",
+       "mitigation": "Confirm executive sponsor, process owner, and decision rights before design."
+      }
+     ],
+     "next_question": {
+      "text": "Who besides you needs to sign off on a single purchasing process across the four warehouses, and have those site leaders already agreed to standardize?",
+      "domain": "Stakeholders & governance",
+      "why": "Site-level variation and paper approvals point to distributed decision-making, and governance is the biggest unknown that could stall a single process."
+     },
+     "done": false
+    },
+    {
+     "domain_scores": [
+      {
+       "domain": "Scope & goals",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Client wants one consistent purchasing process across 4 warehouses and clean supplier spend visibility. But leadership asked for custom approval workflows per warehouse, so the client said they are 'on board with the goal, but not fully aligned on how standardized it will be.'"
+      },
+      {
+       "domain": "Integrations",
+       "risk": 3,
+       "confidence": "medium",
+       "evidence": "Three inherited ERPs with usable APIs; platform must pull from all three and push approved POs back. Same supplier appears under different names and IDs, so master data reconciliation is needed. Small but experienced IT team."
+      },
+      {
+       "domain": "Data & compliance",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Supplier master data is duplicated and inconsistent across ERPs. No information yet on data privacy, compliance, audit, or approval-policy requirements."
+      },
+      {
+       "domain": "Stakeholders & governance",
+       "risk": 5,
+       "confidence": "high",
+       "evidence": "Executive sponsor and final sign-off is the COO, who is retiring in about two months with no successor named. Warehouse managers are enthusiastic but leadership wants custom per-site workflows, so standardization is not agreed."
+      },
+      {
+       "domain": "Timeline & resourcing",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "No timeline, budget, or resourcing discussed yet. The COO's departure in two months is a schedule risk tied to governance."
+      },
+      {
+       "domain": "Change readiness & training",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Warehouse managers are 'mostly enthusiastic' and tired of paper approvals. Each site currently works differently. No training plan discussed yet."
+      }
+     ],
+     "top_risks": [
+      {
+       "risk": "Executive sponsor transition: COO retiring in ~2 months with no successor named, and she holds final sign-off",
+       "domain": "Stakeholders & governance",
+       "severity": "high",
+       "evidence": "\"She's retiring in about two months and no successor has been named yet.\"",
+       "mitigation": "Get the COO to name or confirm an interim sponsor with decision rights before kickoff, and lock the key design decisions with her before she leaves."
+      },
+      {
+       "risk": "Standardization vs. per-site customization conflict",
+       "domain": "Scope & goals",
+       "severity": "high",
+       "evidence": "Leadership has asked for 'a few custom approval workflows per warehouse'; the client says stakeholders are 'not fully aligned on how standardized it will be.'",
+       "mitigation": "Define a single global process with a small, documented set of approved variations, and get signed agreement on that boundary before design begins."
+      },
+      {
+       "risk": "Supplier master data duplication across three ERPs",
+       "domain": "Integrations",
+       "severity": "medium",
+       "evidence": "\"The same supplier often shows up under different names and IDs in each one, so reconciling that will matter for spend reporting.\"",
+       "mitigation": "Plan a supplier master data cleanse and match-and-merge step as an early workstream, with ownership assigned to procurement."
+      },
+      {
+       "risk": "Unknown compliance, audit, and approval-policy requirements",
+       "domain": "Data & compliance",
+       "severity": "medium",
+       "evidence": "Not yet discussed; only known that approvals are currently on paper and enforcement is inconsistent.",
+       "mitigation": "Ask about audit, delegation-of-authority, and data-privacy requirements in the next discovery round."
+      }
+     ],
+     "next_question": {
+      "text": "Who is the likely interim or permanent successor for the COO's sponsor role, and have they agreed to take on the final sign-off on the process design?",
+      "domain": "Stakeholders & governance",
+      "why": "The sponsor gap is the highest-severity risk, and it directly affects whether the standardization decision can be made before kickoff."
+     },
+     "done": false,
+     "kickoff_plan": []
+    },
+    {
+     "domain_scores": [
+      {
+       "domain": "Scope & goals",
+       "risk": 3,
+       "confidence": "medium",
+       "evidence": "Clear goals: one consistent purchasing process across 4 warehouses and supplier-level spend visibility. But warehouse managers 'not fully aligned on how standardized it will be', and leadership wants 'a few custom approval workflows per warehouse', which conflicts with standardization."
+      },
+      {
+       "domain": "Integrations",
+       "risk": 3,
+       "confidence": "medium",
+       "evidence": "Three inherited ERPs with usable APIs; need to pull data from all three and push approved POs back. Same supplier appears under different names and IDs, so reconciliation (master data matching) is required. IT team is small but experienced."
+      },
+      {
+       "domain": "Data & compliance",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Supplier duplicates across ERPs are a known data quality issue. Compliance, data residency, approval-control requirements, and audit needs were not discussed."
+      },
+      {
+       "domain": "Stakeholders & governance",
+       "risk": 5,
+       "confidence": "high",
+       "evidence": "Executive sponsor and final signer, the COO, retires in about two months with no successor named. Nobody has agreed to take on sign-off. Warehouse managers supportive of goal but not aligned on standardization level."
+      },
+      {
+       "domain": "Timeline & resourcing",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Sponsor transition timing (about two months) is a known constraint. Project timeline, budget, and dedicated resourcing were not discussed. IT team described as small."
+      },
+      {
+       "domain": "Change readiness & training",
+       "risk": 3,
+       "confidence": "medium",
+       "evidence": "Warehouse managers 'mostly enthusiastic' because they are tired of paper approvals. Training needs, end-user readiness, and how sites will adopt a single process were not discussed."
+      }
+     ],
+     "top_risks": [
+      {
+       "risk": "No executive sponsor or final signer after the COO retires in about two months",
+       "domain": "Stakeholders & governance",
+       "severity": "high",
+       "evidence": "'She's retiring in about two months and no successor has been named yet.' 'Nobody has agreed to take on the sign-off.'",
+       "mitigation": "Get an interim sponsor named before process design is locked. Until then, limit design work to decisions that are reversible and document the open decisions for the new sponsor."
+      },
+      {
+       "risk": "Conflict between standardization and per-warehouse custom approval workflows",
+       "domain": "Scope & goals",
+       "severity": "high",
+       "evidence": "Goal is 'one consistent purchasing process across all four warehouses,' but leadership asked for 'a few custom approval workflows per warehouse.' Warehouse managers 'not fully aligned on how standardized it will be.'",
+       "mitigation": "Define a single global process with a short, documented list of approved local variants. Get written agreement on that list from the sponsor when one is named."
+      },
+      {
+       "risk": "Duplicate supplier records across three ERPs undermine spend visibility",
+       "domain": "Integrations",
+       "severity": "medium",
+       "evidence": "'The same supplier often shows up under different names and IDs in each one.' Spend reporting depends on reconciling these.",
+       "mitigation": "Run a supplier master-data matching exercise on the three ERP extracts early, and agree on a golden-record owner and matching rules."
+      },
+      {
+       "risk": "Compliance, audit, and data requirements not yet known",
+       "domain": "Data & compliance",
+       "severity": "medium",
+       "evidence": "Not discussed. Only known fact: data sits in three inherited ERPs and approvals are on paper.",
+       "mitigation": "Ask about approval control and audit requirements in the next discovery round."
+      }
+     ],
+     "next_question": {
+      "text": "Once you have an interim sponsor, what is the single decision you most need them to make first, and do you have a fallback if no one steps in before kickoff?",
+      "domain": "Stakeholders & governance",
+      "why": "Sponsor vacancy is the highest risk. Knowing the first decision and the fallback tells us whether design work can start safely now or must wait."
+     },
+     "done": false,
+     "kickoff_plan": []
+    },
+    {
+     "domain_scores": [
+      {
+       "domain": "Scope & goals",
+       "risk": 4,
+       "confidence": "high",
+       "evidence": "Goal is one consistent purchasing process across four warehouses plus supplier-level spend visibility. Leadership has asked for custom per-warehouse approval workflows that are not in the signed scope; sponsor must either approve them as a change or hold the line. Client plans to park custom workflows until a sponsor exists."
+      },
+      {
+       "domain": "Integrations",
+       "risk": 3,
+       "confidence": "medium",
+       "evidence": "Three inherited ERPs with usable APIs; need to pull data from all three and push approved POs back. Small but experienced IT team. Same supplier appears under different names and IDs across ERPs, so reconciliation (master data matching) is required for spend reporting. Integration mechanics not yet detailed."
+      },
+      {
+       "domain": "Data & compliance",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Supplier records duplicated across three ERPs with different names and IDs; supplier data cleanup is a prerequisite for accurate spend reporting. No discussion yet of data ownership, compliance requirements, or approval audit trail needs."
+      },
+      {
+       "domain": "Stakeholders & governance",
+       "risk": 5,
+       "confidence": "high",
+       "evidence": "COO is executive sponsor and final sign-off, retiring in about two months, no successor named. Warehouse managers enthusiastic but not aligned on standardization level. Client's fallback is asking CEO to delegate interim sign-off, possibly to the VP of Procurement."
+      },
+      {
+       "domain": "Timeline & resourcing",
+       "risk": 4,
+       "confidence": "low",
+       "evidence": "Sponsor transition in about two months may collide with kickoff and design decisions. No timeline, budget, or resourcing levels discussed yet."
+      },
+      {
+       "domain": "Change readiness & training",
+       "risk": 3,
+       "confidence": "medium",
+       "evidence": "Warehouse managers 'mostly enthusiastic' because they are tired of paper approvals, but 'not fully aligned' on how standardized the process should be. Training and adoption plans not yet discussed."
+      }
+     ],
+     "done": true
+    }
+   ]
+  },
+  {
+   "client_id": "riverbend",
+   "name": "Riverbend State University",
+   "profile": "Public university with 18,000 students. Implementing a student advising and case management platform for 120 advisors.",
+   "contact_role": "Associate Provost for Student Success",
+   "turns": [
+    {
+     "question": "To start, what is the main problem you need this platform to solve for your advisors and students?",
+     "domain": "Scope & goals",
+     "why": "The primary goal sets the scope and tells us which other risks matter most. Nothing has been confirmed yet, so this is the biggest unknown.",
+     "answer": "Right now our advisors have to piece together a picture of each student from several different systems, and by the time someone looks like they're struggling, we've often lost weeks we could have used to reach out. We want one consolidated view of each student for our 120 advisors, plus early flags for at-risk students so they can intervene sooner. Ultimately it's about improving retention and giving students more timely, coordinated support."
+    },
+    {
+     "question": "Which systems do advisors currently pull from to build that picture of a student, and who owns each one?",
+     "domain": "Integrations",
+     "why": "Integrations is the highest-risk domain and the source systems are still unknown. Naming them and their owners will show the integration effort and who we need to involve.",
+     "answer": "The main one is our student information system, which holds enrollment, grades, and academic standing. Advisors also check the learning management system for course activity and keep their own notes in spreadsheets or local files. The SIS is managed through central IT with the registrar as the data owner. I can get you a complete list with the specific owners from my team, but those are the core sources."
+    },
+    {
+     "question": "Who in your organization will be the final decision-maker on data access for student records, and how do you expect the registrar and central IT to be involved in that approval?",
+     "domain": "Stakeholders & governance",
+     "why": "Data ownership is split between central IT and the registrar, and student data access carries privacy and compliance requirements. Clarifying who signs off reduces the risk of delays once integration work starts.",
+     "answer": "The registrar is the data owner for the SIS, so I expect them to have the final say on what student data the platform can access. Central IT would handle the technical side, meaning the integration and access provisioning. Because this involves FERPA-covered records, our privacy office should also be part of the approval, and I haven't brought them in yet. I'll need to do that soon and confirm how the three groups sign off together."
+    },
+    {
+     "question": "What does your timeline look like, and is there a fixed date, such as the start of a term, that the platform needs to be live by?",
+     "domain": "Timeline & resourcing",
+     "why": "Timeline and resourcing are still unknown, and the FERPA approval steps in the data domain will affect how realistic the schedule is.",
+     "answer": "We're targeting a mid-July go-live. It isn't tied to the start of a term, but we want the platform running well before fall so we have a full cycle of data and outcomes to show for the accreditation review next spring. Many advisors are on reduced summer schedules in July, so training and rollout timing is something I'm watching. I also need to check that date against a couple of lead-time items, like the central IT queue for single sign-on and the notice our advisor union contract requires for workflow changes."
+    }
+   ],
+   "steps": [
+    {
+     "domain_scores": [
+      {
+       "domain": "Scope & goals",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Client profile only: implementing a student advising and case management platform for 120 advisors at a public university with 18,000 students. Specific goals and must-have features not yet discussed."
+      },
+      {
+       "domain": "Integrations",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed. Unknown which student information system, LMS, or other campus systems the platform must connect to."
+      },
+      {
+       "domain": "Data & compliance",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed. Student records at a public university likely involve FERPA and state rules, but the client has not said so."
+      },
+      {
+       "domain": "Stakeholders & governance",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Client role is Associate Provost for Student Success. Other sponsors, approvers, and decision rights are not yet known."
+      },
+      {
+       "domain": "Timeline & resourcing",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed. Target go-live date, budget, and internal staffing are unknown."
+      },
+      {
+       "domain": "Change readiness & training",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed. Advisor readiness and current ways of working are unknown."
+      }
+     ],
+     "top_risks": [
+      {
+       "risk": "Unknown success criteria and scope boundaries for a 120-advisor rollout",
+       "domain": "Scope & goals",
+       "severity": "medium",
+       "evidence": "Only the high-level profile has been shared so far.",
+       "mitigation": "Confirm the top 3 outcomes the university needs from the platform and which features are must-have versus later."
+      }
+     ],
+     "next_question": {
+      "text": "To start, what is the main problem you need this platform to solve for your advisors and students?",
+      "domain": "Scope & goals",
+      "why": "The primary goal sets the scope and tells us which other risks matter most. Nothing has been confirmed yet, so this is the biggest unknown."
+     },
+     "done": false
+    },
+    {
+     "domain_scores": [
+      {
+       "domain": "Scope & goals",
+       "risk": 2,
+       "confidence": "medium",
+       "evidence": "Client wants one consolidated view of each student for 120 advisors, plus early at-risk flags to intervene sooner, with the ultimate aim of improving retention and more timely, coordinated support. Goals are clear and outcome-focused, though 'early flags' criteria are not yet defined."
+      },
+      {
+       "domain": "Integrations",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Advisors 'have to piece together a picture of each student from several different systems.' The number and type of source systems are not yet known, and consolidating them is the core requirement."
+      },
+      {
+       "domain": "Data & compliance",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not discussed. Student records involve sensitive data, so FERPA and data access rules are unknown."
+      },
+      {
+       "domain": "Stakeholders & governance",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Client is the Associate Provost for Student Success, which indicates a senior sponsor. Other stakeholders (IT, registrar, advising leadership) and decision rights are unknown."
+      },
+      {
+       "domain": "Timeline & resourcing",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not discussed. Timeline, budget, and internal staffing are unknown."
+      },
+      {
+       "domain": "Change readiness & training",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not discussed. Current advisor adoption, workflow change, and training needs are unknown."
+      }
+     ],
+     "top_risks": [
+      {
+       "risk": "Consolidating data from multiple undefined source systems into one student view",
+       "domain": "Integrations",
+       "severity": "high",
+       "evidence": "Advisors 'have to piece together a picture of each student from several different systems.'",
+       "mitigation": "Inventory every source system, its owner, data types, and access method in the first discovery sprint."
+      },
+      {
+       "risk": "Early-alert logic depends on undefined risk criteria and data quality",
+       "domain": "Scope & goals",
+       "severity": "medium",
+       "evidence": "Client wants 'early flags for at-risk students' so advisors can intervene sooner; the criteria are not yet defined.",
+       "mitigation": "Agree on the initial flag definitions and the data each one needs before design begins."
+      }
+     ],
+     "next_question": {
+      "text": "Which systems do advisors currently pull from to build that picture of a student, and who owns each one?",
+      "domain": "Integrations",
+      "why": "Integrations is the highest-risk domain and the source systems are still unknown. Naming them and their owners will show the integration effort and who we need to involve."
+     },
+     "done": false
+    },
+    {
+     "domain_scores": [
+      {
+       "domain": "Scope & goals",
+       "risk": 2,
+       "confidence": "medium",
+       "evidence": "Client wants one consolidated view per student for 120 advisors, early at-risk flags for earlier intervention, and improved retention with more timely, coordinated support. Problem is clearly defined: advisors piece together data from several systems and lose weeks before reaching out."
+      },
+      {
+       "domain": "Integrations",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Core sources identified: student information system (enrollment, grades, academic standing; central IT managed, registrar data owner) and learning management system (course activity). Advisors also keep notes in spreadsheets and local files. Client says a full source list with owners is still to come, so other systems are unconfirmed."
+      },
+      {
+       "domain": "Data & compliance",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Client has not yet discussed data governance, student privacy (e.g., FERPA), data access rules, or handling of advisor notes kept in local files. Unknown."
+      },
+      {
+       "domain": "Stakeholders & governance",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Client is Associate Provost for Student Success. Registrar is SIS data owner and central IT manages SIS. Decision-making and sign-off structure not yet discussed. Unknown."
+      },
+      {
+       "domain": "Timeline & resourcing",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "No timeline, budget, or internal team capacity discussed yet. Unknown."
+      },
+      {
+       "domain": "Change readiness & training",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Advisors currently use spreadsheets and local files for notes; no discussion yet of adoption, training, or readiness. Unknown."
+      }
+     ],
+     "top_risks": [
+      {
+       "risk": "Integration scope may be larger than known: the client has confirmed only the SIS and LMS, and advisors' own spreadsheets and local files may hold data that has to be migrated or connected.",
+       "domain": "Integrations",
+       "severity": "high",
+       "evidence": "Client said: 'I can get you a complete list with the specific owners from my team, but those are the core sources.' Advisors keep 'their own notes in spreadsheets or local files.'",
+       "mitigation": "Get the complete system inventory with data owners before estimating integration work. Decide early how advisor-held notes will be handled."
+      },
+      {
+       "risk": "Data ownership is split across central IT and the registrar, which could slow access approvals and data-definition decisions.",
+       "domain": "Stakeholders & governance",
+       "severity": "medium",
+       "evidence": "Client said: 'The SIS is managed through central IT with the registrar as the data owner.'",
+       "mitigation": "Identify a single accountable decision-maker for data access and get the registrar and central IT involved in kickoff."
+      },
+      {
+       "risk": "Early-flag goal depends on data quality and timeliness that have not been verified.",
+       "domain": "Data & compliance",
+       "severity": "medium",
+       "evidence": "Client wants 'early flags for at-risk students' but the frequency and quality of SIS and LMS data feeds have not been discussed.",
+       "mitigation": "Ask about data refresh frequency and known data quality issues in the next discovery round."
+      }
+     ],
+     "next_question": {
+      "text": "Who in your organization will be the final decision-maker on data access for student records, and how do you expect the registrar and central IT to be involved in that approval?",
+      "domain": "Stakeholders & governance",
+      "why": "Data ownership is split between central IT and the registrar, and student data access carries privacy and compliance requirements. Clarifying who signs off reduces the risk of delays once integration work starts."
+     },
+     "done": false
+    },
+    {
+     "domain_scores": [
+      {
+       "domain": "Scope & goals",
+       "risk": 2,
+       "confidence": "medium",
+       "evidence": "Client wants one consolidated student view for 120 advisors plus early at-risk flags, aimed at retention and timely, coordinated support. Goals are clear and tied to a business outcome."
+      },
+      {
+       "domain": "Integrations",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Core sources are the SIS (enrollment, grades, standing; central IT managed, registrar owns data) and the LMS (course activity). Advisors also keep notes in spreadsheets and local files. Client says a full source list with owners is still to come."
+      },
+      {
+       "domain": "Data & compliance",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Records are FERPA-covered. The privacy office has not been brought in yet. Client expects registrar to have final say on data access, central IT on provisioning, and privacy office to join approval, with the sign-off process not yet confirmed."
+      },
+      {
+       "domain": "Stakeholders & governance",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Three approval groups (registrar, central IT, privacy office) must align, and the privacy office has not been engaged. Client is still defining how sign-off works together."
+      },
+      {
+       "domain": "Timeline & resourcing",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed. Timeline, budget, and team capacity are unknown."
+      },
+      {
+       "domain": "Change readiness & training",
+       "risk": 3,
+       "confidence": "low",
+       "evidence": "Not yet discussed. Advisor readiness and training needs are unknown. Advisors currently rely on personal spreadsheets and local files."
+      }
+     ],
+     "top_risks": [
+      {
+       "risk": "Data access approval is not yet defined across registrar, central IT, and privacy office, and privacy office is not yet engaged",
+       "domain": "Data & compliance",
+       "severity": "high",
+       "evidence": "Client: 'our privacy office should also be part of the approval, and I haven't brought them in yet... confirm how the three groups sign off together.'",
+       "mitigation": "Engage the privacy office now. Agree on a written RACI and sign-off sequence for FERPA data access before design begins."
+      },
+      {
+       "risk": "Source system inventory and owners are incomplete",
+       "domain": "Integrations",
+       "severity": "medium",
+       "evidence": "Client: 'I can get you a complete list with the specific owners from my team, but those are the core sources.' Advisor spreadsheets and local files are also in use.",
+       "mitigation": "Request the full source inventory with named data owners and a data-quality check of the SIS and LMS feeds before scoping integrations."
+      },
+      {
+       "risk": "Unmanaged advisor notes in spreadsheets and local files may hold sensitive data that needs migration or governance",
+       "domain": "Data & compliance",
+       "severity": "medium",
+       "evidence": "Client: advisors 'keep their own notes in spreadsheets or local files.'",
+       "mitigation": "Ask how notes are stored and what they contain, then define a migration and retention policy with the privacy office."
+      }
+     ],
+     "next_question": {
+      "text": "What does your timeline look like, and is there a fixed date, such as the start of a term, that the platform needs to be live by?",
+      "domain": "Timeline & resourcing",
+      "why": "Timeline and resourcing are still unknown, and the FERPA approval steps in the data domain will affect how realistic the schedule is."
+     },
+     "done": false
+    },
+    {
+     "domain_scores": [
+      {
+       "domain": "Scope & goals",
+       "risk": 2,
+       "confidence": "medium",
+       "evidence": "Client clearly stated goals: one consolidated student view for 120 advisors, early at-risk flags, and improved retention with more timely, coordinated support. Problem is well defined, though specific success metrics were not yet discussed."
+      },
+      {
+       "domain": "Integrations",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Core sources are the SIS (central IT managed, registrar owns data), the LMS for course activity, and advisor notes in spreadsheets or local files. Client will provide a full source list later. Central IT single sign-on queue is an unconfirmed lead-time item."
+      },
+      {
+       "domain": "Data & compliance",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Data includes FERPA-covered records. Privacy office has not yet been brought in. Client expects registrar final say, central IT on provisioning, and has not confirmed how the three groups sign off together. Advisor notes in local files may be uncontrolled data."
+      },
+      {
+       "domain": "Stakeholders & governance",
+       "risk": 4,
+       "confidence": "medium",
+       "evidence": "Registrar, central IT, and privacy office all need to be in approval, but privacy office is not yet engaged and the joint sign-off process is unconfirmed. Advisor union contract requires notice for workflow changes."
+      },
+      {
+       "domain": "Timeline & resourcing",
+       "risk": 5,
+       "confidence": "high",
+       "evidence": "Mid-July go-live target, not tied to a term start, but wanted before fall for a full data cycle ahead of next spring's accreditation review. Advisors are on reduced summer schedules. Central IT SSO queue and union notice lead times not yet checked against the date."
+      },
+      {
+       "domain": "Change readiness & training",
+       "risk": 4,
+       "confidence": "low",
+       "evidence": "Client is watching training and rollout timing given reduced July advisor schedules. Union notice requirement for workflow changes applies. Advisor readiness and training plan not yet discussed."
+      }
+     ],
+     "top_risks": [
+      {
+       "risk": "Mid-July go-live may be infeasible given unchecked lead times for central IT SSO queue and union-required workflow change notice",
+       "domain": "Timeline & resourcing",
+       "severity": "high",
+       "evidence": "Client said the date must be checked against SSO queue and union notice lead times, which have not yet been confirmed. Advisors are on reduced summer schedules.",
+       "mitigation": "Get written lead times from central IT (SSO) and labor relations (union notice) this week, then back-schedule from the accreditation review date to set a go-live that clears them."
+      },
+      {
+       "risk": "Privacy office not yet engaged on FERPA-covered data access",
+       "domain": "Data & compliance",
+       "severity": "high",
+       "evidence": "Client said 'I haven't brought them in yet' and will 'confirm how the three groups sign off together.'",
+       "mitigation": "Bring privacy office in now. Agree a single written sign-off path among registrar, central IT, and privacy office before design work on data access."
+      },
+      {
+       "risk": "Unclear decision rights across registrar, central IT, and privacy office",
+       "domain": "Stakeholders & governance",
+       "severity": "high",
+       "evidence": "Registrar expected to have 'final say,' central IT handles provisioning, and the joint approval process is not yet defined.",
+       "mitigation": "Create a RACI for data access decisions and name one accountable executive who can resolve disagreements."
+      },
+      {
+       "risk": "Integration scope incomplete, including advisor-maintained local files",
+       "domain": "Integrations",
+       "severity": "medium",
+       "evidence": "Core sources named are SIS, LMS, and advisor spreadsheets or local files. Full list and owners still pending.",
+       "mitigation": "Get the complete source inventory with owners and data sensitivity labels. Decide whether local advisor notes migrate, stay out of scope, or move to a controlled location."
+      },
+      {
+       "risk": "Advisor training and adoption during reduced summer schedules",
+       "domain": "Change readiness & training",
+       "severity": "medium",
+       "evidence": "Client is 'watching training and rollout timing' with many advisors on reduced July schedules, and union notice applies to workflow changes.",
+       "mitigation": "Plan training windows around advisor availability and union notice periods, and involve union representatives early."
+      }
+     ],
+     "done": true
+    }
+   ]
+  }
+ ]
+}

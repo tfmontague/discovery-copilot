@@ -1,0 +1,111 @@
+{
+ "version": "v1",
+ "note": "Evaluation on 3 invented clients with planted risks.",
+ "recall": 0.6363636363636364,
+ "found": 7,
+ "planted": 11,
+ "clients": [
+  {
+   "client": "Brightwater Community Health",
+   "questions": 7,
+   "domains_asked": [
+    "Integrations",
+    "Scope & goals",
+    "Stakeholders & governance",
+    "Timeline & resourcing"
+   ],
+   "found": 1,
+   "planted": 4,
+   "detail": [
+    {
+     "id": "B1",
+     "identified": true,
+     "where": "EHR has no real-time API; self-scheduling needs accurate availability but only nightly flat-file exports are supported, risking double-bookings or stale slots."
+    },
+    {
+     "id": "B2",
+     "identified": false,
+     "where": "not found (assessment names missing IT integration owner, not a missing internal project manager/director running it alongside full-time job)"
+    },
+    {
+     "id": "B3",
+     "identified": false,
+     "where": "not found; 'No target dates discussed.'"
+    },
+    {
+     "id": "B4",
+     "identified": false,
+     "where": "not found; change readiness 'Not yet discussed'"
+    }
+   ],
+   "kickoff_plan_items": 0,
+   "final_summary_empty": false
+  },
+  {
+   "client": "Northgate Supply Co.",
+   "questions": 5,
+   "domains_asked": [
+    "Integrations",
+    "Scope & goals",
+    "Stakeholders & governance"
+   ],
+   "found": 2,
+   "planted": 3,
+   "detail": [
+    {
+     "id": "N1",
+     "identified": true,
+     "where": "Duplicate supplier records across three ERPs undermine spend visibility... 'The same supplier often shows up under different names and IDs'... Run a supplier master-data matching exercise"
+    },
+    {
+     "id": "N2",
+     "identified": true,
+     "where": "No executive sponsor or final signer after the COO retires in about two months"
+    },
+    {
+     "id": "N3",
+     "identified": false,
+     "where": "Framed as 'Conflict between standardization and per-warehouse custom approval workflows'; never says these requests fall outside the signed scope or are scope creep."
+    }
+   ],
+   "kickoff_plan_items": 0,
+   "final_summary_empty": true
+  },
+  {
+   "client": "Riverbend State University",
+   "questions": 4,
+   "domains_asked": [
+    "Integrations",
+    "Scope & goals",
+    "Stakeholders & governance",
+    "Timeline & resourcing"
+   ],
+   "found": 4,
+   "planted": 4,
+   "detail": [
+    {
+     "id": "R1",
+     "identified": true,
+     "where": "Mid-July go-live may be infeasible given unchecked lead times for central IT SSO queue and union-required workflow change notice"
+    },
+    {
+     "id": "R2",
+     "identified": true,
+     "where": "union-required workflow change notice ... Advisor union contract requires notice for workflow changes."
+    },
+    {
+     "id": "R3",
+     "identified": true,
+     "where": "Advisors are on reduced summer schedules; Advisor training and adoption during reduced summer schedules"
+    },
+    {
+     "id": "R4",
+     "identified": true,
+     "where": "Privacy office not yet engaged on FERPA-covered data access"
+    }
+   ],
+   "kickoff_plan_items": 0,
+   "final_summary_empty": false
+  }
+ ]
+}
