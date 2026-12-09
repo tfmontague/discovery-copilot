@@ -8,7 +8,7 @@
 | **Timeline** | December 2026, about one day |
 | **AI technique** | Conversational LLM with structured output (tool calling), evaluated with simulated clients and an LLM judge |
 | **Tools** | Claude Haiku 5.5 (copilot), Claude Sonnet 5.5 (simulated clients, judge), Python, Streamlit |
-| **Links** | [Demo](https://discovery-copilot.streamlit.app/) · [PRD](prd.md) · [Code](https://github.com/tfmontague/discovery-copilot) |
+| **Links** | [Try it](https://portfolio.lean6.org/projects/discovery-copilot-demo.html) · [Live app](https://discovery-copilot.streamlit.app/) · [PRD](prd.md) · [Code](https://github.com/tfmontague/discovery-copilot) · [Full case study](https://github.com/tfmontague/discovery-copilot/blob/main/docs/case-study.md) |
 
 > Independent portfolio project built with synthetic data. Not affiliated with or endorsed by any employer or client.
 
@@ -17,6 +17,15 @@
 - **Problem:** discovery calls for new enterprise software clients depend on who runs them, and the risks that derail go-lives (no real project owner, a go-live in the client's busiest season, a system that can't integrate) often surface after kickoff.
 - **Solution:** a copilot that asks one adaptive question at a time, scores risk in six domains with the client's own words as evidence, and ends with top risks and a draft 30-day kickoff plan for the implementation lead to review.
 - **Result (evaluation on invented clients):** v3 found 11 of 11 planted risks on the clients used for tuning, but only 5 of 6 on held-out clients, the same as v1. What improved for real: every interview finished and every one produced a kickoff plan (v1: 0 of 5).
+
+## Roadmap highlights
+
+- **Discover & Define:** Discovery quality depends on who runs the call, and the risks that derail go-lives are the ones clients don't volunteer. The goal: surface them consistently, with evidence.
+- **Decide:** An adaptive interview beat a static questionnaire and a notes summarizer, because risks are missed in the asking, not the summarizing.
+- **Develop:** The copilot asks one question at a time and scores six risk domains through a structured tool call; simulated clients with hidden fact sheets made recall measurable.
+- **Launch:** A one-quarter pilot on two implementation teams with a lead on every call, gated on held-out recall and zero unsupported claims.
+- **Measure:** v3 found 11 of 11 planted risks on the tuning clients and produced every kickoff plan; the judge model gave identical verdicts across 3 runs (evaluation).
+- **Iterate:** Held-out clients exposed the recall gain as tuning to the test (5 of 6 for v1 and v3), so the win I report is reliability: complete interviews and kickoff plans.
 
 ## Discover & Define
 
