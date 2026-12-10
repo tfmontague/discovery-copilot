@@ -19,6 +19,8 @@ MAX_PROFILE = 600
 HERE = Path(__file__).parent
 RISK_COLORS = {1: "#2EC4B6", 2: "#7FD8C9", 3: "#F5A524", 4: "#F07B3F", 5: "#D64545"}
 
+from site_header import site_header  # noqa: E402
+
 st.set_page_config(page_title="Implementation Discovery Copilot", page_icon=str(Path(__file__).parent / "static" / "favicon.png"), layout="wide")
 
 
@@ -83,6 +85,7 @@ def to_markdown(name, turns, a):
 
 
 # ---------- layout ----------
+site_header()
 st.caption(DISCLAIMER)
 st.title("Implementation Discovery Copilot")
 st.write("An AI-guided discovery interview for a new enterprise software client. It asks one "
