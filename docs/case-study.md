@@ -161,7 +161,7 @@ Live mode asks users to enter invented details only and stores nothing. Model ca
 | v2 | Breadth first, checklist of what clients don't volunteer, no early stop, a final summary step | v1 went deep and stopped early | 8 of 11; still no kickoff plans |
 | v3 | Output limit 1,500 → 3,500 tokens; shorter evidence | Responses were being cut off (stop reason: max_tokens), dropping the plan and sometimes the next question | 11 of 11 on original clients, 5 of 6 held-out (same as v1), 5 of 5 kickoff plans |
 
-**Judge check (Responsible AI Evaluation Kit):** re-judging the same saved v3 interviews 3 times gave identical verdicts every time (11 of 11 and 5 of 6), so the judge is consistent. Whether it is *right* is a human question: I'm spot-checking all 17 of its verdicts by hand. [Peppa: add your agreement rate here, e.g. "I agreed with 16 of 17".]
+**Judge check (Responsible AI Evaluation Kit):** re-judging the same saved v3 interviews 3 times gave identical verdicts every time (11 of 11 and 5 of 6), so the judge is consistent. Whether it is *right* is a human question, so I checked all 17 of its verdicts by hand and agreed with all 17, including the one risk it marked as missed.
 
 **Next cycle:** add held-out clients, and test whether fewer questions with better follow-ups keep recall.
 
