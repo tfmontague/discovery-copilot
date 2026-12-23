@@ -7,7 +7,7 @@ An AI-guided discovery interview for a new enterprise software client. It asks o
 | | |
 | --- | --- |
 | **AI technique** | Conversational LLM with structured output (tool calling) |
-| **Demo** | Instant replay on the [portfolio](https://portfolio.lean6.org/projects.html) · Streamlit app (demo + capped live mode) |
+| **Demo** | [Live app](https://portfolio.lean6.org/app/discovery-copilot/) on the portfolio (saved results, never sleeps) · [Streamlit app](https://discovery-copilot.streamlit.app/) to run your own interview (capped live mode) |
 | **Case study** | [docs/case-study.md](docs/case-study.md) |
 | **PRD** | [docs/prd.md](docs/prd.md) |
 

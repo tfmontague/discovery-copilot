@@ -17,7 +17,7 @@ LIVE_CAP = 10           # model calls per browser session (one interview = up to
 MAX_ANSWER = 1200       # characters per answer
 MAX_PROFILE = 600
 HERE = Path(__file__).parent
-RISK_COLORS = {1: "#2EC4B6", 2: "#7FD8C9", 3: "#F5A524", 4: "#F07B3F", 5: "#D64545"}
+RISK_COLORS = {1: "#2EC4B6", 2: "#98B9F2", 3: "#6F9CEB", 4: "#0F9ED5", 5: "#918EF4"}
 
 from site_header import site_header  # noqa: E402
 
@@ -92,7 +92,7 @@ st.write("An AI-guided discovery interview for a new enterprise software client.
          "question at a time, scores risk across six domains as it learns, and ends with the "
          "top risks and a draft kickoff plan. A person reviews everything before it is used.")
 
-mode = st.radio("Mode", ["Demo: replay a saved interview", "Live: try it with your own answers"],
+mode = st.radio("Mode", ["Demo: replay a saved interview", "Live: try it with your own answers"], index=1,
                 horizontal=True, label_visibility="collapsed")
 
 if mode.startswith("Demo"):

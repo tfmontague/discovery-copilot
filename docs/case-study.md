@@ -8,7 +8,7 @@
 | **Timeline** | December 2026, about one day |
 | **AI technique** | Conversational LLM with structured output (tool calling), evaluated with simulated clients and an LLM judge |
 | **Tools** | Claude Haiku 5.5 (copilot), Claude Sonnet 5.5 (simulated clients, judge), Python, Streamlit |
-| **Links** | [Try it](https://portfolio.lean6.org/projects/discovery-copilot-demo.html) · [Live app](https://discovery-copilot.streamlit.app/) · [PRD](prd.md) · [Code](https://github.com/tfmontague/discovery-copilot) · [Full case study](https://github.com/tfmontague/discovery-copilot/blob/main/docs/case-study.md) |
+| **Links** | [Live app](https://portfolio.lean6.org/app/discovery-copilot/) · [PRD](prd.md) · [Code](https://github.com/tfmontague/discovery-copilot) · [Full case study](https://github.com/tfmontague/discovery-copilot/blob/main/docs/case-study.md) |
 
 > Independent portfolio project built with synthetic data. Not affiliated with or endorsed by any employer or client.
 
